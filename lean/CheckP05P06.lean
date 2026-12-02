@@ -78,3 +78,17 @@ import Math22
 #print axioms Math22.P06.cancel_hypercubeFactor_with_scalar
 #print axioms Math22.P06.spectralSeries_injective
 #print axioms Math22.P06.cancel_hypercube_spectra
+
+#print axioms Math22.P06.shortArm_two_copyCount_path
+#print axioms Math22.P06.shortArm_copyCount_path
+#print axioms Math22.P06.shortArm_copyCount_secondDiff
+#print axioms Math22.P06.spectralSeries_convolution
+#print axioms Math22.P06.spectralSeries_cubeSpectrum
+#print axioms Math22.P06.convolution_cube_injective
+
+#print axioms Math22.P06.shortArm_branching_copyCount_const
+#print axioms Math22.P06.shortArm_branching_copyCount_secondDiff
+
+#print axioms Math22.P06.shortArm_tree_copyCount_secondDiff
+#print axioms Math22.P05.HTree.vertexCard
+#print axioms Math22.P05.HTree.graph_connected

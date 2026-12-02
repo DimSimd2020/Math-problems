@@ -29,3 +29,11 @@ import Math22.P05_HTreeTailRecovery
 
 import Math22.P06_ShortArmCounts
 import Math22.P06_HypercubeDeconvolution
+
+import Math22.P06_ShortArmGraphCounts
+import Math22.P06_SpectralConvolution
+
+import Math22.P06_ShortArmBranching
+
+import Math22.P06_ShortArmTreeSupport
+import Math22.P05_HTreeGraph
