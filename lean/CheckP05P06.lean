@@ -47,3 +47,10 @@ import Math22
 #print axioms Math22.P05.transpositionCayley_connected_iff_preconnected
 #print axioms Math22.P05.cayleySpectrum_eq_of_iso
 #print axioms Math22.P05.tree_of_branchDegrees_singleton_iso_spider
+
+#print axioms Math22.P05.cayleyCumulant_two
+#print axioms Math22.P05.cayleyCumulant_four
+#print axioms Math22.P05.cayleyCumulant_six_triangleFree
+#print axioms Math22.P05.branchDegrees_eq_of_cayleySpectrum_eq_triangleFree
+#print axioms Math22.P05.isTree_and_branchDegrees_eq_of_cayleySpectrum_eq
+#print axioms Math22.P05.pathGraph_iso_of_cayleySpectrum_eq
