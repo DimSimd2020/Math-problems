@@ -22,3 +22,5 @@ import Math22.P05_LowCumulantsAndRigidity
 
 import Math22.P05_LowCumulantsReconstruction
 import Math22.P05_HTreeCancellation
+
+import Math22.P05_HTreeFirstObstruction

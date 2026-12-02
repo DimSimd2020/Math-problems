@@ -57,3 +57,10 @@ import Math22
 
 #print axioms Math22.P05.spider_iso_of_cayleySpectrum_eq_unconditional
 #print axioms Math22.P05.hTreeReducedDifference_ne_zero
+
+#print axioms Math22.P05.HTreePairings.AB_diagonal_eq_pairSum_coefficient
+#print axioms Math22.P05.HTreePairings.AC_diagonal_eq_pairSum_coefficient
+#print axioms Math22.P05.HTreePairings.BC_diagonal_eq_pairSum_coefficient
+#print axioms Math22.P05.AB_first_obstruction
+#print axioms Math22.P05.AC_first_obstruction
+#print axioms Math22.P05.BC_first_obstruction
