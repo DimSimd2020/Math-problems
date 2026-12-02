@@ -17,3 +17,10 @@ import Math22
 #print axioms Math22.P05.HTreePairings.pairingA_sub_pairingB
 #print axioms Math22.P05.HTreePairings.pairingB_sub_pairingC
 #print axioms Math22.P05.HTreePairings.pairingC_le_pairingB_le_pairingA
+
+#print axioms Math22.P05.Spider.arms_eq_of_path_profile_eq
+#print axioms Math22.P05.Spider.graph_isTree
+#print axioms Math22.P05.Spider.graph_iso_of_armLengths_eq
+#print axioms Math22.P05.Spider.depth_dist_center
+#print axioms Math22.P05.Spider.branching_copyCount_eq_of_prefix
+#print axioms Math22.P05.Spider.pathCopyEndpointEquiv

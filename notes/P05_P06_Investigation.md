@@ -791,3 +791,11 @@ $$\operatorname{girth}(G_1) = \operatorname{girth}(G_2) =: g \qquad \text{и} \q
 - `P05_HTreePairings.lean`: точные факторизованные разности исправленного одностороннего вклада для трёх спариваний и теорема `pairingC_le_pairingB_le_pairingA`. Формализована монотонность, но не полный диагональный анализ и не полная реконструкция H-деревьев.
 
 Оба модуля подключены к `Math22.lean`. Итоговый `lake build`: 7674 jobs, exit 0. Расширенный `CheckP05P06.lean`: 13 проверенных теорем, только стандартные аксиомы, exit 0. Журналы: `notes/build_step2_full.log` и `notes/audit_step2.log`.
+
+### Spider reconstruction formalization (02.12.2026)
+
+- `P05_SpiderReconstruction.lean`: injectivity of the second-difference arm profile for d >= 3, equality of truncated arm multisets from equal short multiplicities, and recovery of arms from a path profile satisfying the exact centered difference formula.
+- `P05_SpiderGraph.lean`: concrete spider graph, proof it is a tree, distances to center, isomorphism from arm multisets, and the graph-level theorem `branching_copyCount_eq_of_prefix`: if arms agree at lengths below L and arm counts agree, every connected graph with a degree-at-least-three vertex and at most L+3 vertices has the same copy count in both spiders.
+- `P05_SpiderPaths.lean`: `pathCopyEndpointEquiv` identifies labelled copies of paths in arbitrary trees with ordered pairs of vertices at the corresponding distance.
+
+These are checked intermediate results. The actual path-count difference formula, classification of nonbranching connected tree supports as paths, and final spectral-to-isomorphism implication are still to be completed.
