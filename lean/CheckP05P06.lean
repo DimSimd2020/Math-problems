@@ -24,3 +24,20 @@ import Math22
 #print axioms Math22.P05.Spider.depth_dist_center
 #print axioms Math22.P05.Spider.branching_copyCount_eq_of_prefix
 #print axioms Math22.P05.Spider.pathCopyEndpointEquiv
+#print axioms Math22.P05.Spider.card_endpointPairs_spider
+#print axioms Math22.P05.Spider.spider_path_secondDiff
+#print axioms Math22.P05.Spider.path_copyCount_ne_at_first_diff
+#print axioms Math22.P05.Spider.isTree_of_deg_le_two_iso_pathGraph
+#print axioms Math22.P05.Spider.spider_iso_of_cayleySpectrum_eq
+
+#check Math22.P05.Spider.spider_iso_of_cayleySpectrum_eq
+
+#print axioms Math22.P05.HTreePairings.threshold_AB
+#print axioms Math22.P05.HTreePairings.threshold_AC
+#print axioms Math22.P05.HTreePairings.threshold_BC
+#print axioms Math22.P05.HTreePairings.diagonal_AB
+#print axioms Math22.P05.HTreePairings.diagonal_AC
+#print axioms Math22.P05.HTreePairings.diagonal_BC
+#print axioms Math22.P05.HTreePairings.pairSum_AB
+#print axioms Math22.P05.HTreePairings.pairSum_AC
+#print axioms Math22.P05.HTreePairings.pairSum_BC

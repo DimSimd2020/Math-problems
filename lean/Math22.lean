@@ -4,9 +4,12 @@ import Math22.P05_RegularGirth
 import Math22.P05_GirthReconstruction
 import Math22.P05_ProfileSeparation
 import Math22.P05_SpiderPaths
+import Math22.P05_SpiderSpectralReconstruction
 import Math22.P05_HTreePairings
 import Math22.P06_RegularSpectrum
 import Math22.P05_TreeCumulants
 import Math22.P05_TreeReconstruction
 import Math22.P06_ArithmeticHooks
 import Math22.P06_MomentObstruction
+
+import Math22.P05_HTreeDiagonal
