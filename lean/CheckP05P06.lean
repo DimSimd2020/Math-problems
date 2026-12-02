@@ -64,3 +64,17 @@ import Math22
 #print axioms Math22.P05.AB_first_obstruction
 #print axioms Math22.P05.AC_first_obstruction
 #print axioms Math22.P05.BC_first_obstruction
+
+#print axioms Math22.P05.HTreePairings.crossArmCount_eq_interval
+#print axioms Math22.P05.HTreePairings.hFinitePathSlots_eq_hPathProfile
+#print axioms Math22.P05.HTreePairings.hFinitePathSlots_secondDiff
+#print axioms Math22.P05.HTreePairings.fourTail_eq_of_endSpiderProfile_eq
+#print axioms Math22.P05.HTreePairings.armMultiplicity_eq_of_endSpiderProfile_eq
+
+#print axioms Math22.P05.HTreePairings.bridge_gap_forces_tail_difference
+#print axioms Math22.P05.HTreePairings.bridge_gap_forces_two_missing_arms
+#print axioms Math22.P06.shortArmFinitePathSlots_formula
+#print axioms Math22.P06.shortArmFinitePathSlots_secondDiff
+#print axioms Math22.P06.cancel_hypercubeFactor_with_scalar
+#print axioms Math22.P06.spectralSeries_injective
+#print axioms Math22.P06.cancel_hypercube_spectra

@@ -24,3 +24,8 @@ import Math22.P05_LowCumulantsReconstruction
 import Math22.P05_HTreeCancellation
 
 import Math22.P05_HTreeFirstObstruction
+
+import Math22.P05_HTreeTailRecovery
+
+import Math22.P06_ShortArmCounts
+import Math22.P06_HypercubeDeconvolution
