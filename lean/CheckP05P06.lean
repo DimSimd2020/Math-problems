@@ -92,3 +92,14 @@ import Math22
 #print axioms Math22.P06.shortArm_tree_copyCount_secondDiff
 #print axioms Math22.P05.HTree.vertexCard
 #print axioms Math22.P05.HTree.graph_connected
+
+#print axioms Math22.P05.acyclic_of_unique_lower_neighbor
+#print axioms Math22.P05.HTree.graph_acyclic
+#print axioms Math22.P05.HTree.graph_isTree
+#print axioms Math22.P05.HTree.edgeCount
+#print axioms Math22.P05.HTree.copyCount_path2_eq_edgeCount
+#print axioms Math22.P05.HTree.copyCount_path2_eq_slots
+#print axioms Math22.P06.RootedWedge.connected
+#print axioms Math22.P06.RootedWedge.vertexCard
+#print axioms Math22.P06.RootedWedge.rootDegree
+#print axioms Math22.P06.exists_prime_padding

@@ -37,3 +37,6 @@ import Math22.P06_ShortArmBranching
 
 import Math22.P06_ShortArmTreeSupport
 import Math22.P05_HTreeGraph
+
+import Math22.P05_HTreePathGraphBase
+import Math22.P06_PrimePadding
