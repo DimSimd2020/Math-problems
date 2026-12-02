@@ -1,0 +1,11 @@
+/cache/
+/lean/.lake/
+/lean/Math22/.p05-06-check/
+**/__pycache__/
+*.pyc
+*.exe
+*.olean
+*.ilean
+*.log
+*.bak
+/lean/Math22/*.txt

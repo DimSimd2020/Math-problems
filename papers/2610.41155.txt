@@ -1,0 +1,2100 @@
+ 
+
+ Changing parameters in Hall-Littlewood functions 
+
+ Skip to main content 
+
+ Report GitHub Issue 
+ × 
+
+ Title: 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+
+ Submit without GitHub 
+ Submit in GitHub 
+
+ Why HTML? 
+
+ Report Issue 
+
+ Back to Abstract 
+
+ Download PDF 
+
+ Contents 
+
+ Reading mode 
+
+ Colour theme 
+
+ Abstract. 
+ 1 Introduction 
+
+ 1.1 The transition coefficients $b_{\lambda,\mu}(q,t)$ 
+ 1.2 A tableaux formula for hook shapes 
+ 1.3 A positivity conjecture and further results 
+ 1.4 Positivity for $(q,t)=(t+n,n)$ 
+ 1.5 A positivity philosophy 
+
+ 2 Preliminaries 
+
+ 2.1 $q$ -binomial coefficients 
+ 2.2 Partitions 
+ 2.3 Symmetric functions and plethysm 
+ 2.4 Cauchy identity 
+ 2.5 Hall–Littlewood functions 
+ 2.6 The principal specialization formula for Hall–Littlewood polynomials 
+ 2.7 Raising operators 
+ 2.8 Monomial expansion 
+ 2.9 Kostka–Foulkes polynomials 
+ 2.10 Charge 
+
+ 3 Basic properties of $b_{\lambda,\mu}(q,t)$ 
+
+ 3.1 Definition and triangularity 
+ 3.2 Proof of positivity for $(q,t)=(t+n,n)$ 
+
+ 4 Stability and reduction principles 
+
+ 4.1 A constant term expression 
+ 4.2 Stability 
+ 4.3 Reduction principles 
+
+ 5 Single row and single column cases 
+
+ 5.1 $\lambda$ a single row 
+ 5.2 $\mu$ a single column 
+
+ 6 A tableaux formula for hook shapes 
+
+ 6.1 The Pieri recursion 
+ 6.2 The case when $\mu$ is not a single column 
+ 6.3 The case when $\mu$ is a single column 
+
+ 7 Two-column shapes 
+ 8 Some small cases 
+ 9 The expansion of $Q^{\prime}_{(n,k,1)}(q)$ 
+ 10 Open questions 
+ References 
+
+ License: CC BY 4.0
+
+arXiv:2610.41155v1 [math.CO] 30 Oct 2026 
+
+ Changing parameters in Hall-Littlewood functions 
+
+ Aritra Bhattacharya
+
+ Address:  School of Mathematics and Statistics, Beijing Institute of Technology, Beijing 102400, China
+
+ Email address: matharitra@gmail.com 
+
+ , 
+ Ziyi Dai
+
+ Address:  Department of Mathematics, Peking University, Beijing, 100871, China.
+
+ Email address: 1909506735@qq.com 
+
+ , 
+ Qilin Hou
+
+ Address:  Department of Mathematics, Southern University of Science and Technology, Shenzhen, 518055, China.
+
+ Email address: houql2023@mail.sustech.edu.cn 
+
+ and 
+ Edward Tong
+
+ Address:  Department of Mathematics, University of Michigan, Ann Arbor, MI 48109, USA
+
+ Email address: edtong@umich.edu 
+
+ Date: October 30, 2026 
+
+ Abstract. 
+
+ We study the transition coefficients $b_{\lambda,\mu}(q,t)$ of the Hall–Littlewood $P$ -functions $P_{\lambda}(t)$ expanded in the basis $P_{\mu}(q)$ . We find a tableaux formula when $\lambda$ is a hook shape which generalizes term-by-term Lascoux-Schutzenberger’s charge formula as well as Macdonald’s monomial expansion formula for Hall-Littlewood functions. We conjecture that $b_{\lambda,\mu}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ and prove it when $\lambda$ is a hook shape, when $\lambda$ has two-columns and some more simple cases. We prove that $b_{\lambda,\mu}(t+n,n)\in\mathbb{Z}_{\geq 0}[t]$ for every $n\in\mathbb{Z}_{\geq 0}$ , extending work of Alexandersson, and we record a stability property and some reduction principles. 
+
+ Key words and phrases:  Hall–Littlewood functions, Kostka–Foulkes polynomials, charge, symmetric functions, Macdonald polynomials
+
+ 2020 Mathematics Subject Classification 05E05 (Primary), 05A30 (Secondary)
+
+ 1. Introduction 
+
+ The Hall–Littlewood $P$ -functions $P_{\lambda}(u)$ are a one-parameter family of symmetric functions depending on a parameter $u$ and indexed by integer partitions $\lambda$ . These functions interpolate between two important bases of the space of symmetric functions: the Schur functions $s_{\lambda}=P_{\lambda}(0)$ and the monomial symmetric functions $m_{\lambda}=P_{\lambda}(1)$ . 
+
+ The transition matrix coefficients expressing the Schur functions in terms of the monomial symmetric functions are the Kostka numbers $K_{\lambda,\mu}$ , 
+
+ $\displaystyle s_{\lambda}=\sum_{\mu}K_{\lambda,\mu}m_{\mu}.$ 
+
+ (1.1) 
+
+ This equation is a direct shadow of the weight space decomposition of the irreducible $GL_{n}(\mathbb{C})$ representations (for large enough $n$ ), and Kostka numbers are the dimensions of the weight spaces of irreducible $GL_{n}(\mathbb{C})$ -representations. There are many combinatorial models which enumerate these Kostka numbers, one of the most popular being the semistandard Young tableaux: $K_{\lambda,\mu}$ is the number of semistandard Young tableaux of shape $\lambda$ and content $\mu$ . 
+
+ A $u$ -analogue of the above picture is obtained by considering the transition matrix coefficients from the Schur functions expanded in the Hall–Littlewood $P$ -basis; the coefficients $K_{\lambda,\mu}(u)$ are called the Kostka–Foulkes polynomials. 
+
+ $\displaystyle s_{\lambda}=\sum_{\mu}K_{\lambda,\mu}(u)P_{\mu}(u).$ 
+
+ (1.2) 
+
+ Under the Satake isomorphism this equation is a shadow of the change of basis between the canonical and standard bases of the spherical Hecke algebra, and the polynomials $K_{\lambda,\mu}(u)$ are certain Kazhdan–Lusztig polynomials, encoding the Poincaré polynomials of certain intersection cohomology. From this standpoint $K_{\lambda,\mu}(u)\in\mathbb{Z}_{\geq 0}[u]$ , polynomials with positive integral coefficients. Lascoux and Schützenberger developed a subtle statistic on semistandard Young tableaux, called charge and denoted $\mathrm{ch}$ in this paper, which serves to give a combinatorial interpretation of these coefficients: 
+
+ $\displaystyle K_{\lambda,\mu}(u)=\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}u^{\mathrm{ch}(T)},$ 
+
+ (1.3) 
+
+ where $\mathrm{SSYT}(\lambda,\mu)$ denotes the set of semistandard Young tableaux of shape $\lambda$ and content $\mu$ . 
+
+ In another direction, one can generalize ( 1.1 ) by changing the Schur function side to Hall–Littlewood $P$ -functions; in this case Macdonald [ Mac95 ] has an expansion formula by summing over semistandard Young tableaux again: 
+
+ $\displaystyle P_{\lambda}(u)=\sum_{\mu}\bigg(\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}\psi_{T}(u)\bigg)m_{\mu},$ 
+
+ (1.4) 
+
+ where $\psi_{T}(u)\in\mathbb{Z}[u]$ is explicitly described in § 2.8 . 
+
+ 1.1. The transition coefficients $b_{\lambda,\mu}(q,t)$ 
+
+ In view of the above it is desirable to study the transition matrix between two families of Hall–Littlewood $P$ -functions, parametrized by different parameters. More specifically, consider $\Lambda=\Lambda_{\mathbb{Q}(q,t)}$ , the space of symmetric functions with coefficients from $\mathbb{Q}(q,t)$ . The families $(P_{\lambda}(t))_{\lambda\in\mathrm{Par}}$ and $(P_{\lambda}(q))_{\lambda\in\mathrm{Par}}$ are both $\mathbb{Q}(q,t)$ -bases of $\Lambda$ , where $\mathrm{Par}$ denotes the set of integer partitions. We want to investigate properties of $b_{\lambda,\mu}(q,t)$ defined by 
+
+ $\displaystyle P_{\lambda}(t)=\sum_{\mu\in\mathrm{Par}}b_{\lambda,\mu}(q,t)P_{\mu}(q).$ 
+
+ (1.5) 
+
+ Writing the matrices $b(q,t)=(b_{\lambda,\mu}(q,t))_{\lambda,\mu\in\mathrm{Par}}$ , $K(u)=(K_{\lambda,\mu}(u))_{\lambda,\mu\in\mathrm{Par}}$ , we get 
+
+ $\displaystyle b(q,t)=K(t)^{-1}K(q).$ 
+
+ (1.6) 
+
+ Carbonara [ Car98 ] obtained a combinatorial formula for the entries of the inverse Kostka–Foulkes matrix, thus in principle we have a signed formula for $b_{\lambda,\mu}(q,t)$ . 
+
+ By the above discussion 
+
+ $\displaystyle b_{\lambda,\mu}(q,0)=\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}q^{\mathrm{ch}(T)}\qquad\hbox{ and }\qquad b_{\lambda,\mu}(1,t)=\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}\psi_{T}(t).$ 
+
+ (1.7) 
+
+ 1.2. A tableaux formula for hook shapes 
+
+ It would be very interesting if one could find a formula that attaches a weight to tableaux in such a way that at $t=0$ and $q=1$ the weights specialize to the charge and Macdonald’s monomial expansion weights term-by-term, respectively. We answer this question in the positive for the case when $\lambda$ is a hook shape and some more simple cases. We now describe our result for hook shape. 
+
+ We defer the definition of charge to § 2.10 ; for now we only comment that given a tableau $T\in\mathrm{SSYT}(\lambda,\mu)$ , for some partitions $\lambda,\mu$ , each cell $x$ in the Young diagram of $\lambda$ gets assigned a weight $\mathrm{ch}_{T}(x)$ such that $\mathrm{ch}(T)=\sum_{x\in\lambda}\mathrm{ch}_{T}(x)$ . 
+
+ Suppose $\lambda=(n-k,1^{k})$ , $n-k>1,k\geq 0$ . For $T\in\mathrm{SSYT}(\lambda,\mu)$ we define $\psi_{T}(q,t)\in\mathbb{Z}[q,t]$ below.
+Let 
+
+ $m=\begin{cases}T(1,2)-1,&\hbox{ if }T(1,2)\neq 1,\\
+\qquad 1,&\hbox{ otherwise.}\end{cases}$ 
+
+ Define 
+
+ $\displaystyle\psi_{T}(x;q,t)=\begin{cases}(q^{\mathrm{ch}_{T}(x)}-t),&\hbox{ if }\mathrm{coarm}(x)>0,\hbox{ and }T(\mathrm{Left}(x)) 
+
+ (1.8) 
+
+ where $\mathrm{Left}(x)$ denotes the box immediately on the left of $x$ in the same row.
+Let 
+
+ $\displaystyle\psi_{T}(q,t)=[m]_{t}\cdot\prod_{x\in\lambda}\psi_{T}(x;q,t),$ 
+
+ (1.9) 
+
+ where $[m]_{t}=1+t+\ldots+t^{m-1}$ for $m\in\mathbb{Z}_{>0}$ .
+Then 
+
+ $\psi_{T}(q,0)=q^{\mathrm{ch}(T)}\hbox{ and }\psi_{T}(1,t)=\psi_{T}(t).$ 
+
+ For the unique tableau of shape $(1^{n})$ let $\psi_{T}(q,t)=1$ . Then we prove the following theorem. 
+
+ Theorem 1.1 . 
+
+ For $\lambda=(n-k,1^{k})$ , $n>k\geq 0$ , and $\mu\in\mathrm{Par}$ , 
+
+ $\displaystyle b_{\lambda,\mu}(q,t)=\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}\psi_{T}(q,t).$ 
+
+ (1.10) 
+
+ The proof of Theorem 1.1 is given in § 6 .
+When $\lambda$ is a single row, ( 1.10 ) simplifies to the following product formula (proved in Theorem 5.1 ): 
+
+ $b_{(n),\mu}(q,t)=q^{n(\mu)-\binom{\ell}{2}}\prod_{i=1}^{\ell-1}(q^{i}-t),$ 
+
+ (1.11) 
+
+ where $\ell=\ell(\mu)$ and $n(\mu)=\sum_{i\geq 1}(i-1)\mu_{i}$ . 
+
+ In the final two sections § 8 and § 9 we show that analogous formulas work when $\mu$ is of the form $(n,k,1)$ and small hooks $(n-2,1^{2})$ , $(n-3,1^{3})$ . 
+
+ 1.3. A positivity conjecture and further results 
+
+ Theorem 1.1 immediately implies that in the case that $\lambda$ is of hook shape, we have $b_{\lambda,\mu}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ . We conjecture that this is true for general $\lambda,\mu$ , and have checked it for partitions of size at most $26$ in SageMath . 
+
+ Conjecture 1.2 . 
+
+ For $\lambda,\mu\in\mathrm{Par}$ , $b_{\lambda,\mu}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ . 
+
+ At $t=0$ , this is the positivity of Schur functions in the monomial basis. We note that there is at least a partial positivity even when $t=-1$ : when $\lambda$ is a strict partition, i.e., no two parts are equal, then $P_{\lambda}(-1)$ expands positively in the Schur basis [ Mac95 , Ch. III, (8.17)] . The functions $P_{\lambda}(-1)$ are called Schur $P$ -functions and they play an important role in the projective representation theory of symmetric groups. In a MathOverflow post [ Mak ] I. Makhlin conjectured that $P_{\lambda}(-t)$ is monomial positive when $\lambda_{i}-\lambda_{i+1}\geq 2$ for all $i The symmetric functions catalogue maintained by Alexandersson. 
+
+ In this paper we prove Conjecture 1.2 in a few more cases. 
+
+ Theorem 1.3 . 
+
+ Conjecture 1.2 holds when $\lambda_{1}\leq 2$ , i.e., when $\lambda$ is a two-column shape. 
+
+ The proof is given in § 7 : an explicit alternating formula involving $q$ -binomial coefficients for $b_{(2^{a}1^{b}),(1^{N})}(q,t)$ ( Lemma 7.1 ) is paired up term-by-term and shown to be positive at $q=t+1$ . We have not found a tableaux formula in this case. 
+
+ 1.4. Positivity for $(q,t)=(t+n,n)$ 
+
+ Using the Hall scalar product, which is characterized by the Schur functions being orthonormal, taking dual bases gives 
+
+ $\displaystyle Q^{\prime}_{\mu}(q)=\sum_{\lambda}b_{\lambda,\mu}(q,t)Q^{\prime}_{\lambda}(t),$ 
+
+ (1.12) 
+
+ where $Q^{\prime}_{\lambda}(u)$ denotes the transformed Hall–Littlewood function. 
+
+ From this perspective, Alexandersson [ Ale21 ] proved that $b_{\lambda,\mu}(t+1,1)\in\mathbb{Z}_{\geq 0}[t]$ , or equivalently, $Q^{\prime}_{\mu}(t+1)$ is $h$ -positive, where $h$ denotes the complete homogeneous symmetric function basis. After applying the $\omega$ involution, these are a part of a family of symmetric functions known as vertical strip LLT functions, and Alexandersson’s result also extends to this family. We mimic the argument from [ Ale21 ] to prove 
+
+ Theorem 1.4 . 
+
+ Let $\lambda,\mu\in\mathrm{Par}$ and $n\in\mathbb{Z}_{\geq 0}$ . Then $b_{\lambda,\mu}(t+n,n)\in\mathbb{Z}_{\geq 0}[t].$ 
+
+ In [ AS22 ] a combinatorial formula for $b_{\lambda,\mu}(t+1,1)$ is given by Alexandersson and Sulzgruber; it would be interesting if it can be generalized to $b_{\lambda,\mu}(t+n,n)$ . 
+
+ Finally, we give a formula for $Q^{\prime}_{(n,k,1)}(q)$ in the $Q^{\prime}(t)$ -basis in Theorem 9.1 , and this gives tableaux formulas analogous to the hook case for $b_{\lambda,(n,k,1)}(q,t)$ . 
+
+ 1.5. A positivity philosophy 
+
+ This subsection is only for some more motivation regarding Conjecture 1.2 .
+The Hall–Littlewood $P$ -functions have a two-parameter generalization developed by Macdonald, the Macdonald $P$ -functions $(P_{\lambda}(q,t))_{\lambda\in\mathrm{Par}}$ , which form a basis of $\Lambda_{\mathbb{Q}(q,t)}$ . Thinking of $q$ and $t$ as real variables in the co-ordinate plane with $x=q,y=t$ , we can picture specializations of Macdonald polynomials in the Macdonald square, pictured in Figure 1 , which records the specializations 
+
+ $\displaystyle P_{\lambda}(0,t)=P_{\lambda}(t),\qquad P_{\lambda}(q,0)=W_{\lambda}(q),\qquad P_{\lambda}(1,t)=e_{\lambda^{\prime}}\qquad\hbox{ and }\qquad P_{\lambda}(q,1)=m_{\lambda},$ 
+
+ where $W_{\lambda}(q)=\omega(Q^{\prime}_{\lambda^{\prime}}(q))$ are the $q$ -Whittaker functions. 
+
+ ${\lx@inpgf@ignorespaces{\tiny m_{\lambda}}}$ ${\lx@inpgf@ignorespaces{\tiny P^{(\alpha)}_{\lambda}}}$ ${\lx@inpgf@ignorespaces{\tiny s_{\lambda}}}$ ${\lx@inpgf@ignorespaces{\tiny e_{\lambda^{\prime}}}}$ $\scriptstyle{\color[rgb]{0.502,0.502,0.502}\lx@inpgf@ignorespaces\tiny s_{\lambda}}$ $\scriptstyle{\color[rgb]{0.502,0.502,0.502}\lx@inpgf@ignorespaces\tiny t=q^{k}}$ $\scriptstyle{\color[rgb]{0.502,0.502,0.502}\lx@inpgf@ignorespaces\tiny q=t^{k}}$ $\scriptstyle{\color[rgb]{0.502,0.502,0.502}\lx@inpgf@ignorespaces\tiny m_{\lambda}}$ $\scriptstyle{\color[rgb]{0.502,0.502,0.502}\lx@inpgf@ignorespaces\tiny P_{\lambda}(t)}$ $\scriptstyle{\color[rgb]{0.502,0.502,0.502}\lx@inpgf@ignorespaces\tiny W_{\lambda}(q)}$ $\scriptstyle{\color[rgb]{0.502,0.502,0.502}\lx@inpgf@ignorespaces\tiny e_{\lambda^{\prime}}}$ $\scriptstyle{\color[rgb]{0.8392,0.3608,0.3608}\lx@inpgf@ignorespaces\tiny H^{\prime}}$ $\scriptstyle{\color[rgb]{0.8392,0.3608,0.3608}\lx@inpgf@ignorespaces\tiny H}$ 
+ Figure 1. The Macdonald square. The filled arrows are the known positivity statements; the red dashed arrows are Haglund’s conjecture ( $H$ ) and its dual ( $H^{\prime}$ ); the blue dashed arrows are Conjecture 1.5 together with its dual version. 
+
+ The filled arrows are the known positivity statements, and each records a basis expanding positively in the basis at its tip. The red dashed arrows indicate Haglund’s conjecture ( $H$ ) which asserts that for $k\in\mathbb{Z}_{\geq 1},$ 
+
+ $\displaystyle\dfrac{J_{\lambda}(q,q^{k})}{(1-q)^{|\lambda|}}\qquad\hbox{is Schur positive,}$ 
+
+ and ( $H^{\prime}$ ) is its equivalent dual ( [ Bha23 ] ).
+Here $J_{\lambda}$ denotes the integral form Macdonald polynomials. The blue dashed arrows indicate the following conjecture along with its dual version. 
+
+ Conjecture 1.5 . 
+
+ [ Bha24a , Conjecture 5] 
+The normalized integral form Macdonald polynomials expand positively in the Hall–Littlewood $P$ basis: for $k\in\mathbb{Z}_{\geq 1}$ , 
+
+ $\dfrac{{J_{\lambda}(t^{k},t)}}{(1-t)^{|\lambda|}}\in\mathbb{Z}_{\geq 0}[t]\{P_{\mu}(t):\mu\in\mathrm{Par}\}.$ 
+
+ We have verified Conjecture 1.5 in SageMath for $|\lambda|\leq 14$ and $1\leq k\leq 10$ . In this paper we don’t make further comments on it.
+These conjectures, along with the known statements, serve to illustrate the philosophy that in the first quadrant of the $(q,t)$ -plane, one obtains positivity statements as one moves left and upwards. 
+
+ In fact, Alexandersson [ Ale21 ] proved that $W_{\lambda}(q+1)$ expands positively in the elementary basis, and we prove in this paper ( Theorem 1.4 ) that $P_{\lambda}(t)$ expands positively in the $P(q)$ -basis along $(q,t)=(t+n,n)$ for every $n\in\mathbb{Z}_{\geq 0}$ , which, using Macdonald duality ( [ Mac95 , Ch. VI, (5.1)] ) implies that $W_{\lambda}(t+n)$ is $W_{\lambda}(n)$ -positive. Conjecture 1.2 is another statement in this regard, which says that there is positivity as one moves upward along the positive part of $q=0$ axis, or dually, leftwards along the positive part of $t=0$ axis. 
+
+ Organization of the paper 
+
+ In § 2 we recall preliminaries, especially about Hall–Littlewood functions. In § 3 we prove some properties of $b_{\lambda,\mu}(q,t)$ , and prove positivity for $(q,t)=(t+n,n)$ for $n\in\mathbb{Z}_{\geq 0}$ ( Theorem 1.4 ). In § 4 we prove a stability property and record some reduction principles, which simplifies computations in practice. In § 5 we compute $b_{\lambda,\mu}(q,t)$ when $\lambda$ is a single row and also give a plethystic expression for the case when $\mu$ is a single column. In § 6 we prove Theorem 1.1 , which gives a tableaux formula for $b_{\lambda,\mu}(q,t)$ when $\lambda$ is a hook. In § 7 we prove Conjecture 1.2 for two-column shapes ( Theorem 1.3 ). In § 8 we record some small cases and coefficient data, with more tableaux formulas. In § 9 we give an expansion of $Q^{\prime}_{(n,k,1)}(q)$ in the $Q^{\prime}(t)$ -basis ( Theorem 9.1 ) which can also be viewed as a tableaux formula. We collect open questions in § 10 . 
+
+ 2. Preliminaries 
+
+ In this section we recall known results about $q$ -Pochhammer symbols and $q$ -binomial coefficients, symmetric functions and Hall-Littlewood functions, including their monomial expansion formula and Kostka-Foulkes polynomials. 
+
+ 2.1. $q$ -binomial coefficients 
+
+ For $n\in\mathbb{Z}_{\geq 0}$ , the $q$ -Pochhammer symbols are 
+
+ $\displaystyle(a;q)_{n}=\prod_{i=0}^{n-1}(1-aq^{i})$ 
+
+ with the convention that the empty product is $1$ , so $(a;q)_{0}=1$ . The $q$ -binomial coefficients are defined for $n\in\mathbb{Z}_{\geq 0}$ and $k\in[0,n]$ by 
+
+ $\displaystyle{\genfrac{[}{]}{0.0pt}{}{n}{k}}_{q}=\dfrac{(q;q)_{n}}{(q;q)_{n-k}(q;q)_{k}}.$ 
+
+ For other cases ${{\genfrac{[}{]}{0.0pt}{}{n}{k}}}_{q}=0$ . In particular, the $q$ -integer $[m]_{q}={m\brack 1}_{q}=1+\ldots+q^{m-1}$ for $m\geq 1$ . It turns out that ${\genfrac{[}{]}{0.0pt}{}{n}{k}}_{q}\in\mathbb{Z}_{\geq 0}[q]$ . They satisfy the following $q$ -Pascal identity : 
+
+ $\displaystyle{\genfrac{[}{]}{0.0pt}{}{n}{k}}_{q}={\genfrac{[}{]}{0.0pt}{}{n-1}{k-1}}_{q}+q^{k}{\genfrac{[}{]}{0.0pt}{}{n-1}{k}}_{q}.$ 
+
+ (2.1) 
+
+ We will use the following formula that $q$ -counts subsets: 
+
+ $\displaystyle\sum_{S\in\binom{[n]}{k}}q^{\sum_{s\in S}s}=q^{\binom{k+1}{2}}{\genfrac{[}{]}{0.0pt}{}{n}{k}}_{q}.$ 
+
+ (2.2) 
+
+ 2.2. Partitions 
+
+ A partition is a sequence $\lambda=(\lambda_{1},\lambda_{2},\ldots)$ of non-negative integers which is weakly decreasing and has a finite sum. Let $\mathrm{Par}$ denote the set of all partitions. A partition $\lambda$ may be realized as a set of boxes, upper-left justified and arranged in rows so that there are $\lambda_{i}$ boxes in row $i$ ; this is called the Young diagram of $\lambda$ . For a partition $\lambda$ the conjugate partition $\lambda^{\prime}$ is the partition obtained by interchanging the rows and columns in the diagram of $\lambda$ . The length of a partition $\lambda$ is $\ell(\lambda)=\lambda^{\prime}_{1}$ and the size is $|\lambda|=\sum\lambda_{i}$ . We assign coordinates to the boxes of the diagram so that $(i,j)$ denotes the box in the $i$ th row from the top and the $j$ th column from the left. 
+
+ The set of partitions is partially ordered by the dominance order defined by 
+
+ $\displaystyle\lambda\geq\mu\iff\lambda_{1}+\cdots+\lambda_{i}\geq\mu_{1}+\cdots+\mu_{i}\ \forall\ i\geq 1,\text{ and }\ |\lambda|=|\mu|.$ 
+
+ (2.3) 
+
+ For a box $x=(r,c)$ in the diagram of $\lambda$ , where $r,c$ are the row and column numbers of $x$ , we write $x\in\lambda$ and define the arm length $\mathrm{arm}(x)$ , coarm length $\mathrm{coarm}(x)$ , leg length $\mathrm{leg}(x)$ and coleg length $\mathrm{coleg}(x)$ of $x$ by: 
+
+ $\displaystyle\mathrm{arm}(x)=\lambda_{r}-c$ 
+ $\displaystyle,\quad\mathrm{coarm}(x)=c-1,$ 
+
+ (2.4) 
+
+ $\displaystyle\mathrm{leg}(x)=\lambda^{\prime}_{c}-r$ 
+ $\displaystyle,\quad\mathrm{coleg}(x)=r-1.$ 
+
+ (2.5) 
+
+ $\mathbf{x}$ 
+
+ $\displaystyle\lambda=(8,7,4,4,1),x=(2,4)$ 
+
+ $\displaystyle{\color[rgb]{0,0,1}\mathrm{arm}}(x)=3,{\color[rgb]{1,0,0}\mathrm{coarm}}(x)=3,$ 
+
+ $\displaystyle{\color[rgb]{0.75,0,0.25}\mathrm{leg}}(x)=2,{\color[rgb]{0,0.6,0}\mathrm{coleg}}(x)=1.$ 
+
+ Figure 2. Young diagram for $\lambda=(8,7,4,4,1)$ and arm, coarm, leg, coleg lengths of $x=(2,4)$ 
+
+ We will also frequently use, for $i\geq 1$ , 
+
+ $m_{i}(\lambda)=\#\{j\geq 1\,|\,\lambda_{j}=i\},$ 
+
+ (2.6) 
+
+ the multiplicity of $i$ in $\lambda$ , and the statistic 
+
+ $\displaystyle n(\lambda)=\sum_{i\geq 1}(i-1)\lambda_{i},$ 
+
+ (2.7) 
+
+ so in particular $n(1^{\ell})=\binom{\ell}{2}$ . 
+
+ Let $\lambda,\mu$ be two partitions and $\mu\subseteq\lambda$ , which means the diagram of $\mu$ is contained in the diagram of $\lambda$ , or equivalently, $\mu_{i}\leq\lambda_{i}$ for all $i$ . When $\mu\subseteq\lambda$ the set-theoretic difference $\lambda-\mu$ is a skew diagram . $\theta=\lambda-\mu$ is called a horizontal strip if it has at most one box in each column, i.e., $\theta^{\prime}_{i}\leq 1$ for all $i$ . Note that $\lambda-\mu$ is a horizontal strip if and only if $\mu$ interlaces $\lambda$ : $\lambda_{1}\geq\mu_{1}\geq\lambda_{2}\geq\mu_{2}\geq\cdots$ . Dually, we have the notion of a vertical strip, which means $\lambda^{\prime}-\mu^{\prime}$ is a horizontal strip. If we have a horizontal strip with $n$ boxes then we write $\lambda-\mu\cong(n)$ and for vertical strips we write $\lambda-\mu\cong(1^{n})$ . 
+
+ 2.3. Symmetric functions and plethysm 
+
+ The ring of symmetric functions in variables $x_{1},x_{2},\ldots$ with coefficients in a field $\mathtt{k}$ is 
+
+ $\displaystyle\Lambda=\{f\in\mathtt{k}[[x_{1},x_{2},\ldots]]\,|\,f|_{x_{i}\leftrightarrow x_{j}}=f\,\hbox{ for all }i,j\,\hbox{ and }\mathrm{deg}(f) 
+
+ where $f|_{x_{i}\leftrightarrow x_{j}}$ denotes the operation of interchanging $x_{i}$ and $x_{j}$ in $f$ .
+Since we will be dealing with different sets of parameters $q,t,\ldots,u$ , we let $\mathtt{k}$ be a field containing $\mathbb{Q}(q,t,\ldots,u)$ . The power sums $p_{k}(X)=\sum_{i\geq 1}x_{i}^{k}$ are algebraically independent over $\mathtt{k}$ , and $\Lambda=\mathtt{k}[p_{1}(X),p_{2}(X),\ldots]$ is a polynomial ring in infinitely many commuting indeterminates. Besides the power sums we use the monomial symmetric functions $m_{\lambda}$ , obtained by symmetrizing $x^{\lambda}$ ; the elementary symmetric functions $e_{k}=m_{(1^{k})}$ ; and the complete homogeneous symmetric functions $h_{k}=\sum_{\lambda\vdash k}m_{\lambda}$ . For $\lambda\in\mathrm{Par}$ we set $p_{\lambda}=\prod_{i}p_{\lambda_{i}}$ , and similarly $e_{\lambda},h_{\lambda}$ ; the sets $\{p_{\lambda}\},\{m_{\lambda}\},\{e_{\lambda}\},\{h_{\lambda}\}$ are all bases of $\Lambda$ . 
+
+ The ring $\Lambda$ is the free $\lambda$ -ring on a single generator $X=p_{1}$ ( [ Mac95 , Ch. I, Remark 2.15] , [ Mel20 , Section 2] ), the generator being interchangeable with the power sum $p_{1}$ . In this paper a $\lambda$ -ring may be thought of as a ring with an action of the space of symmetric functions $\Lambda$ on it, and we write the action in plethystic notation $f[A]$ . For us the coefficients of $\Lambda$ will most often come from the ring (or its subrings) $\mathbb{Q}(q,t,\ldots,u)$ , and we set $p_{n}[f(q,t,\ldots,u)]=f(q^{n},t^{n},\ldots,u^{n})$ . The most important examples for us will be 
+
+ $\displaystyle p_{n}\bigg[X\dfrac{1-q}{1-t}\bigg]=\dfrac{1-q^{n}}{1-t^{n}}p_{n}\qquad\hbox{ and }\qquad p_{n}\bigg[\dfrac{1-q}{1-t}\bigg]=\dfrac{1-q^{n}}{1-t^{n}},$ 
+
+ and, for a symmetric function $f$ , 
+
+ $f\bigg[\dfrac{1}{1-q}\bigg]=f(1,q,q^{2},\ldots).$ 
+
+ The $\omega$ involution on $\Lambda$ is the ring homomorphism that interchanges $h_{n}$ and $e_{n}$ for every $n$ . It can also be written as 
+
+ $\omega(f)=f[-uX]|_{u=-1}\qquad\hbox{ for }f\in\Lambda.$ 
+
+ 2.4. Cauchy identity 
+
+ Recall that the Hall scalar product on $\Lambda$ is defined by 
+
+ $\langle h_{\lambda},m_{\mu}\rangle=\delta_{\lambda,\mu}\qquad\hbox{ for }\lambda,\mu\in\mathrm{Par}.$ 
+
+ Let $\mathrm{Exp}=\sum_{n\geq 0}h_{n}\in\widehat{\Lambda}$ , where $\widehat{\Lambda}$ is the completion of $\Lambda$ . Suppose $(u_{\lambda})_{\lambda\in\mathrm{Par}}$ and $(v_{\lambda})_{\lambda\in\mathrm{Par}}$ are bases of $\Lambda$ , dual with respect to the Hall scalar product. The Cauchy identity says that, in the completion of $\Lambda\otimes\Lambda$ (the free $\lambda$ -ring on two generators $X,Y$ ), 
+
+ $\displaystyle\mathrm{Exp}[XY]=\sum_{\lambda\in\mathrm{Par}}u_{\lambda}[X]v_{\lambda}[Y].$ 
+
+ (2.8) 
+
+ If $(u_{\lambda})_{\lambda\vdash n}$ and $(v_{\lambda})_{\lambda\vdash n}$ are dual bases of homogeneous degree $n$ symmetric functions then 
+
+ $h_{n}[XY]=\sum_{\lambda\vdash n}u_{\lambda}[X]v_{\lambda}[Y],$ 
+
+ (2.9) 
+
+ and dualizing with the $\omega$ -involution, we get 
+
+ $e_{n}[XY]=\sum_{\lambda\vdash n}\omega(u_{\lambda})[X]v_{\lambda}[Y].$ 
+
+ (2.10) 
+
+ In Theorem 5.1 we show that the Cauchy identity coupled with plethystic principal specialization gives the single row coefficients $b_{(n),\mu}(q,t)$ for $\mu\vdash n$ . 
+
+ 2.5. Hall–Littlewood functions 
+
+ The $t$ -analogue of the Hall scalar product is defined by 
+
+ $\langle f,g\rangle_{t}=\bigg\langle f,g\bigg[\dfrac{X}{1-t}\bigg]\bigg\rangle\qquad\hbox{ for }f,g\in\Lambda.$ 
+
+ The following theorem serves as a definition of Hall–Littlewood functions. 
+
+ Theorem 2.1 . 
+
+ For $\lambda\in\mathrm{Par}$ , there is a unique symmetric function $P_{\lambda}(t)\in\Lambda[t]$ determined by 
+
+ (1) 
+
+ $P_{\lambda}(t)\in s_{\lambda}+\sum_{\mu 
+
+ (2) 
+
+ $\langle P_{\lambda}(t),P_{\mu}(t)\rangle_{t}=0$ if $\mu\neq\lambda$ . 
+
+ The functions $P_{\lambda}(t)$ are called Hall–Littlewood $P$ -functions , or just Hall–Littlewood functions . 
+
+ The Hall–Littlewood $Q$ -functions are the basis dual to the $P$ -functions with respect to $\langle-,-\rangle_{t}$ , and the Hall–Littlewood $Q^{\prime}$ -functions (also called transformed Hall–Littlewood functions ) are the basis dual to the $P$ -functions with respect to the usual $\langle-,-\rangle$ . With these definitions, 
+
+ $\displaystyle\langle P_{\lambda}(t),Q_{\mu}(t)\rangle_{t}=\langle P_{\lambda}(t),Q^{\prime}_{\mu}(t)\rangle=\delta_{\lambda,\mu}\qquad\hbox{ for }\lambda,\mu\in\mathrm{Par}.$ 
+
+ (2.11) 
+
+ By [ Mac95 , Ch. III, (2.11),(2.12)] , 
+
+ $P_{\lambda}(t)=\dfrac{1}{\prod_{i\geq 1}(t;t)_{m_{i}(\lambda)}}Q_{\lambda}(t)\qquad\hbox{ for }\lambda\in\mathrm{Par}.$ 
+
+ (2.12) 
+
+ Using the plethystic calculus, 
+
+ $\displaystyle Q^{\prime}_{\lambda}(t)=Q_{\lambda}(t)\bigg[\dfrac{X}{1-t}\bigg]\qquad\hbox{ for }\lambda\in\mathrm{Par}.$ 
+
+ (2.13) 
+
+ Note that 
+
+ $\displaystyle Q^{\prime}_{\lambda}(0)=s_{\lambda}\qquad\hbox{ and }\qquad Q^{\prime}_{\lambda}(1)=h_{\lambda}\qquad\hbox{ for }\lambda\in\mathrm{Par}.$ 
+
+ (2.14) 
+
+ It is not hard to deduce from the triangularity and orthogonality that
+ [ Mac95 , Ch. III, (2.13)] : 
+
+ $Q_{(n)}(t)[X]=h_{n}[(1-t)X]\qquad\hbox{ and }\qquad Q^{\prime}_{(n)}(t)=h_{n}\qquad\hbox{ for }n\in\mathbb{Z}_{\geq 0}.$ 
+
+ (2.15) 
+
+ By ( 2.12 ) and ( 2.15 ) we get 
+
+ $P_{(n)}(t)[X]=\dfrac{1}{(1-t)}h_{n}[(1-t)X]\qquad\hbox{ for }n\in\mathbb{Z}_{\geq 1}.$ 
+
+ (2.16) 
+
+ 2.6. The principal specialization formula for Hall–Littlewood polynomials 
+
+ For lack of a better reference, we deduce the principal specialization formula for Hall–Littlewood functions from that of the Macdonald functions. Macdonald introduced [ Mac95 , Ch. VI] a family of symmetric functions $P_{\lambda}(q,t)$ depending on two parameters $q$ and $t$ , which specialize to the Hall–Littlewood $P$ functions at $q=0$ . By [ Mac95 , Ch. VI, (6.17)] , 
+
+ $\displaystyle P_{\lambda}(q,t)\bigg[\dfrac{1-u}{1-t}\bigg]=\prod_{x\in\lambda}\dfrac{t^{\mathrm{coleg}(x)}-q^{\mathrm{coarm}(x)}u}{1-q^{\mathrm{arm}(x)}t^{\mathrm{leg}(x)+1}},$ 
+
+ which at $q=0$ , using that the boxes with $\mathrm{coarm}=0$ are the ones in the first column while the boxes with $\mathrm{arm}=0$ are the boxes in the right boundary, gives 
+
+ $\displaystyle P_{\lambda}(t)\bigg[\dfrac{1-u}{1-t}\bigg]=t^{n(\lambda)}\prod_{i\geq 1}\dfrac{1}{(t;t)_{m_{i}(\lambda)}}(u;t^{-1})_{\ell(\lambda)},$ 
+
+ and hence 
+
+ $\displaystyle Q_{\lambda}(t)\bigg[\dfrac{1-u}{1-t}\bigg]=t^{n(\lambda)}(u;t^{-1})_{\ell(\lambda)}.$ 
+
+ (2.17) 
+
+ 2.7. Raising operators 
+
+ We recall the construction of $Q^{\prime}_{\mu}(t)$ in terms of raising operators, this will be used in the proof of positivity of $b_{\lambda,\mu}(t+n,n)$ for $n\in\mathbb{Z}_{\geq 0}$ in Theorem 1.4 . 
+
+ Let $\widehat{\Lambda}$ denote the completion of the ring of symmetric functions, i.e, infinite linear combinations of $(h_{\lambda})_{\lambda\in\mathrm{Par}}$ . Let $n\in\mathbb{Z}_{\geq 1}$ and define $\mathtt{k}$ -linear maps 
+
+ $\mathbf{h}^{n}:\mathtt{k}[[x_{1}^{\pm 1},\ldots,x_{n}^{\pm 1}]]\to\widehat{\Lambda}$ 
+
+ by 
+
+ $\mathbf{h}^{n}\bigg(\sum_{\alpha\in\mathbb{Z}^{n}}c_{\alpha}x^{\alpha}\bigg)=\sum_{\alpha\in\mathbb{Z}_{\geq 0}^{n}}c_{\alpha}h_{\alpha},$ 
+
+ for coefficients $c_{\alpha}\in\mathtt{k}.$ 
+When $n$ is clear from the context we remove the $n$ from the notation. 
+
+ For a partition $\mu$ with $\ell(\mu)\leq n$ , set $R^{n}_{+}=\{\varepsilon_{i}-\varepsilon_{j}\,|\,1\leq i [ Las05 , (2)] , [ Mac95 , Ch. III, ( $2.15^{\prime}$ )] says 
+
+ $\displaystyle Q^{\prime}_{\mu}(t)=\mathbf{h}\bigg(\prod_{\alpha\in R^{n}_{+}}\dfrac{1-x^{\alpha}}{1-tx^{\alpha}}x^{\mu}\bigg)$ 
+
+ (2.18) 
+
+ where $\dfrac{1}{1-tx^{\alpha}}=\sum_{n\in\mathbb{Z}_{\geq 0}}t^{n}x^{n\alpha}$ as an element of the formal power series ring. Since the elements of $R^{n}_{+}$ are of degree $0$ , the right hand side of ( 2.18 ) lands in homogeneous symmetric functions of degree $|\mu|$ , in particular, it is an element of $\Lambda.$ 
+
+ Note that the above can be used to define $Q^{\prime}_{\mu}(t)$ for any $\mu\in\mathbb{Z}^{n}$ . By [ Las05 , (3)] , [ Mac95 , Ch. III.2, Ex. 2] they satisfy the straightening rules 
+
+ $\displaystyle Q^{\prime}_{(\ldots,s,r,\ldots)}(t)=tQ^{\prime}_{(\ldots,r,s,\ldots)}(t)-Q^{\prime}_{(\ldots,r-1,s+1,\ldots)}(t)+tQ^{\prime}_{(\ldots,s+1,r-1,\ldots)}(t).$ 
+
+ These can be iterated to give 
+
+ Proposition 2.2 . 
+
+ [ Mac95 , Ch. III.2, Ex. 2] 
+Let $s 
+
+ $\displaystyle Q^{\prime}_{(s,r)}(t)$ 
+ $\displaystyle=tQ^{\prime}_{(r,s)}(t)+\sum_{i=1}^{m}(t^{i+1}-t^{i-1})Q^{\prime}_{(r-i,s+i)}(t);$ 
+
+ (2.19) 
+ if $r-s=2m$ , then 
+
+ $\displaystyle Q^{\prime}_{(s,r)}(t)$ 
+ $\displaystyle=tQ^{\prime}_{(r,s)}(t)+\sum_{i=1}^{m-1}(t^{i+1}-t^{i-1})Q^{\prime}_{(r-i,s+i)}(t)+(t^{m}-t^{m-1})Q^{\prime}_{(r-m,s+m)}(t);$ 
+
+ (2.20) 
+
+ and the same holds for any two consecutive indices of $Q^{\prime}$ . 
+
+ 2.8. Monomial expansion 
+
+ Recall that a semistandard Young tableau $T$ of shape $\lambda\in\mathrm{Par}$ is a filling of the Young diagram of $\lambda$ with numbers in $\mathbb{Z}_{>0}$ such that the entries in each row weakly increase from left to right and the entries in each column strictly increase from top to bottom. The content of such a tableau is the sequence whose $i$ th term is the number of $i$ ’s in the tableau. The set of semistandard Young tableaux of shape $\lambda$ and content $\mu$ is denoted by $\mathrm{SSYT}(\lambda,\mu)$ . 
+
+ Next, we recall Macdonald’s monomial expansion formula for $P_{\lambda}(t)$ . We remark that how we write the formula is the box-by-box version of the one found in [ Mac95 , Ch. III, (5.9 ′ )] , and the connection may be found in [ Bha24b , §4] . 
+
+ For a box $x\in\lambda$ , let $\mathrm{Leg}(x,\lambda)$ denote the set of all boxes below $x$ in the same column. Let $T$ be a semistandard Young tableau of shape $\lambda$ . Let $\mathrm{leg}_{T}(x, 
+
+ For example, in Figure 3 , the gray boxes denote the set $\mathrm{Leg}(x,\lambda)$ for the bulleted box $x=(2,2)$ and $\lambda=(4,3,3,2,1)$ . The diagram on the right shows a semistandard Young tableau $T\in\mathrm{SSYT}(\lambda,\mu)$ with $\mu=(3,3,2,2,2,1)$ . There
+ $\mathrm{leg}_{T}(x, 
+
+ $\bullet$ 
+
+ $T=\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$1$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$1$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$1$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$2$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$2$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\hbox{\pagecolor{gray}\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$2$\hss}\vss}}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$3$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$3$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$4$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$5$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$4$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$5$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$6$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr}}\kern 426.50482pt}}$}\,,$  
+
+ $2$  
+
+ $2$  
+
+ $3$  
+
+ $3$  
+
+ $5$  
+
+ $4$  
+
+ $5$  
+
+ $6$  
+
+   , T=\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$1$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$1$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$1$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$2$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$2$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\hbox{\pagecolor{gray}\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$2$\hss}\vss}}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$3$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$3$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$4$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$5$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$4$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}&\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$5$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr\lower 0.39993pt\vbox{\kern 0.19997pt\hbox{\kern 0.39993pt\vbox to15.39995pt{\vss\hbox to15.00002pt{\hss$6$\hss}\vss}\kern-15.39995pt\vrule height=15.39995pt,width=0.39993pt\kern 15.00002pt\vrule height=15.39995pt,width=0.39993pt}\kern-0.19997pt\kern-15.39995pt\hrule width=15.79988pt,height=0.39993pt\kern 15.00002pt\hrule width=15.79988pt,height=0.39993pt}\cr}}\kern 426.50482pt}}$}\,, 
+
+ Figure 3. Example of $\mathrm{leg}_{T}(x, 
+
+ For a box $x=(r,c)\in\lambda$ define 
+
+ $\psi_{T}(x;t)=\begin{cases}1-t^{\mathrm{leg}_{T}(x, 
+
+ (2.21) 
+
+ When $c=\lambda_{r}$ , $\psi_{T}(x;t)=1$ .
+Define 
+
+ $\psi_{T}(t)=\prod_{x\in\lambda}\psi_{T}(x;t).$ 
+
+ (2.22) 
+
+ Then 
+
+ Theorem 2.3 . 
+
+ [ Mac95 , Ch. III, (5.11 ′ )] 
+For $\lambda\in\mathrm{Par}$ , 
+
+ $P_{\lambda}(t)=\sum_{\mu\leq\lambda}\bigg(\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}\psi_{T}(t)\bigg)m_{\mu}.$ 
+
+ (2.23) 
+
+ In particular, if $\lambda$ is of hook shape, i.e., $\lambda=(n,1^{k})$ for some $n\in\mathbb{Z}_{>1}$ and $k\in\mathbb{Z}_{\geq 0}$ , then for any $T$ of shape $\lambda$ whose content is a partition, 
+
+ $\psi_{T}(t)=[m]_{t}(1-t)^{r-1}$ 
+
+ where $r$ is the number of distinct entries in the first row of $T$ , and 
+
+ $m=\begin{cases}T(1,2)-1,&\hbox{ if }T(1,2)\neq 1,\\
+\qquad 1,&\hbox{ otherwise.}\end{cases}$ 
+
+ For example, 
+
+ giving
+
+ P
+
+ (
+ 2
+ ,
+ 1
+ )
+
+ (
+ t
+ )
+ =
+ m
+
+ (
+ 2
+ ,
+ 1
+ )
+
+ +
+ (
+ (
+ 1
+ -
+ t
+ )
+ +
+ (
+ 1
+ -
+ t
+
+ 2
+
+ )
+ )
+ m
+
+ (
+ 1
+
+ 3
+
+ )
+
+ .
+
+ Wegeneralizethisformulafor b_ λ , μ (q,t) $when$ λ $isahookshapein\lx@sectionsign\ref{sec:hook}.\par\par$ 
+
+ 2.9. Kostka–Foulkes polynomials 
+
+ Write 
+
+ $s_{\lambda}=\sum_{\mu\in\mathrm{Par}}K_{\lambda,\mu}(t)P_{\mu}(t).$ 
+
+ Note that $K_{\lambda,\lambda}(t)=1$ and $K_{\lambda,\mu}(t)=0$ unless $\mu\leq\lambda$ . 
+
+ Theorem 2.4 . 
+
+ [ LS78 ] 
+For $\lambda,\mu\in\mathrm{Par}$ , $K_{\lambda,\mu}(t)\in\mathbb{Z}_{\geq 0}[t]$ . 
+
+ Lascoux and Schützenberger found a statistic charge $\mathrm{ch}:\mathrm{SSYT}\to\mathbb{Z}_{\geq 0}$ and proved that 
+
+ $K_{\lambda,\mu}(t)=\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}t^{\mathrm{ch}(T)}.$ 
+
+ 2.10. Charge 
+
+ We give a brief description of charge; some better references are [ Mac95 , Ch. III.6] , [ Lot11 , Ch. 5] . 
+
+ For $\lambda,\mu\in\mathrm{Par}$ and $T\in\mathrm{SSYT}(\lambda,\mu)$ , the charge $\mathrm{ch}(T)\in\mathbb{Z}_{\geq 0}$ is defined as follows. 
+
+ First, form the reverse reading word $w$ by reading the rows of $T$ from right to left, starting with the top row and proceeding to the bottom. 
+
+ Next, from this word, we extract a sequence of standard subwords $w^{1},w^{2},\ldots,w^{\mu_{1}}$ . To construct $w^{1}$ : begin by selecting the first occurrence of $1$ in the word (from the left). After selecting $i$ , choose the first occurrence of $i+1$ that appears to its right; if none exists, then circle back and start from the beginning of the word. Continue this process until the maximum letter is reached. Once $w^{1}$ is formed, remove its letters from the word and repeat on the remaining sequence to obtain $w^{2},w^{3},\ldots$ in turn. 
+
+ The charge of $w$ is then the sum of the charges of its standard subwords. For a standard subword, assign to each letter $i$ an index: set $I(1)=0$ , and for $i\geq 1$ , 
+
+ $\displaystyle I(i+1)=\begin{cases}I(i),&\text{if }i+1\text{ appears to the right of }i,\\
+I(i)+1,&\text{if }i+1\text{ appears to the left of }i.\end{cases}$ 
+
+ The charge of the subword is $\sum_{i}I(i)$ , the sum of the indices of all of its letters. 
+
+ For example, for the tableau $T$ from Figure 3 , $w=2111322543546$ . The standard subwords are $w^{1}=125346,w^{2}=13245,w^{3}=21$ with charges $2,3,1$ respectively, giving $\mathrm{ch}(T)=2+3+1=6$ . 
+
+ Note that this construction assigns to each box $x$ of the Young diagram of $T$ a weight $\mathrm{ch}_{T}(x)$ (namely, the index of the letter occupying $x$ within its standard subword), and the total charge $\mathrm{ch}(T)$ is the sum of these weights. Our weights $\psi_{T}(q,t)$ in § 6 and § 8 , § 9 are based on this box-by-box version of charge. 
+
+ 3. Basic properties of $b_{\lambda,\mu}(q,t)$ 
+
+ In this section we recall our main object of study, the $b_{\lambda,\mu}(q,t)$ ’s. We prove that $b_{\lambda,\mu}(t+n,n)\in\mathbb{Z}_{\geq 0}[t]$ by using raising operator techniques. 
+
+ 3.1. Definition and triangularity 
+
+ We recall the definition of $b_{\lambda,\mu}(q,t)$ from § 1 . 
+
+ Definition 3.1 . 
+
+ For $\lambda,\mu\in\mathrm{Par}$ , define $b_{\lambda,\mu}(q,t)\in\mathbb{Z}[q,t]$ by one of the following equivalent equations: 
+
+ (1) 
+
+ $P_{\lambda}(t)=\sum_{\mu}b_{\lambda,\mu}(q,t)P_{\mu}(q)$ , 
+
+ (2) 
+
+ $Q^{\prime}_{\mu}(q)=\sum_{\lambda}b_{\lambda,\mu}(q,t)Q^{\prime}_{\lambda}(t)$ , 
+
+ (3) 
+
+ $b_{\lambda,\mu}(q,t)=\langle P_{\lambda}(t),Q^{\prime}_{\mu}(q)\rangle$  , 
+
+ where $\langle-,-\rangle$ denotes the Hall scalar product. 
+
+ Proof of equivalence. 
+
+ The equivalence of all three is a consequence of $(P_{\lambda}(q))_{\lambda\in\mathrm{Par}}$ and $(Q^{\prime}_{\lambda}(q))_{\lambda\in\mathrm{Par}}$ being dual bases with respect to the Hall scalar product.
+∎ 
+
+ Proposition 3.2 (Triangularity) . 
+
+ Let $\lambda,\mu\in\mathrm{Par}$ . Then
+ $b_{\lambda,\mu}(q,t)=0$ unless $\mu\leq\lambda$ in dominance order, and $b_{\lambda,\lambda}(q,t)=1$ . 
+
+ Proof. 
+
+ The Kostka–Foulkes matrix $K(u)$ is upper-unitriangular with respect to dominance order (§ 2.9 ), hence so is its inverse. Since $b(q,t)=K(t)^{-1}K(q)$ is a product of two unitriangular matrices, it is upper-unitriangular as well.
+∎ 
+
+ We also note that $b_{\lambda,\mu}(t,t)=\delta_{\lambda,\mu}$ , since $b(t,t)=K(t)^{-1}K(t)=\mathrm{Id}$ . 
+
+ In this paper we would like to advertise the following conjecture, already stated in the introduction ( Conjecture 1.2 ). 
+
+ Conjecture 3.3 . 
+
+ For $\lambda,\mu\in\mathrm{Par}$ , $b_{\lambda,\mu}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ . 
+
+ We have verified this conjecture in SageMath for all partitions of size $\leq 26$ . We prove it when $\lambda$ is a hook ( Theorem 1.1 ) and when $\lambda_{1}\leq 2$ ( ), when $\mu=(n,k,1)$ for $n\geq k+1\geq 3$ ( Theorem 9.1 ), and some more simple cases in § 8 . 
+
+ 3.2. Proof of positivity for $(q,t)=(t+n,n)$ 
+
+ We use standard notation for root systems of type $A$ . Let $\varepsilon_{i}$ denote the vector in $\mathbb{Z}^{m}$ with all coordinates $0$ except the $i$ th coordinate, which is $1$ . The positive roots are $R^{m}_{+}=\{\varepsilon_{i}-\varepsilon_{j}\,|\,1\leq i 
+
+ $\displaystyle\mathcal{P}(\mu;q,t)=\sum_{\kappa}(q-t)^{\#\kappa}q^{|\kappa|-\#\kappa},$ 
+
+ where the sum runs over all Kostant partitions $\kappa$ of $\mu$ .
+Then 
+
+ $\displaystyle\prod_{\alpha\in R^{m}_{+}}\dfrac{1-tx^{\alpha}}{1-qx^{\alpha}}=\prod_{\alpha\in R^{m}_{+}}\bigg(1+(q-t)\sum_{n\in\mathbb{Z}_{\geq 1}}q^{n-1}x^{n\alpha}\bigg)=\sum_{\mu\in Q^{m}_{+}}\mathcal{P}(\mu;q,t)x^{\mu}$ 
+
+ (3.1) 
+
+ Theorem 3.4 . 
+
+ $b_{\lambda,\mu}(t+n,n)\in\mathbb{Z}_{\geq 0}[t]$ for every $n\in\mathbb{Z}_{\geq 0}$ . 
+
+ Proof. 
+
+ For $\mu\in\mathrm{Par}$ , taking $m\geq\ell(\mu)$ , we can consider $\mu=(\mu_{1},\ldots,\mu_{m})\in\mathbb{Z}^{m}$ . Using ( 2.18 ) and ( 3.1 ), for $m$ variables, 
+
+ $\displaystyle Q^{\prime}_{\mu}(q)$ 
+ $\displaystyle=\mathbf{h}\bigg(\prod_{\alpha\in R^{m}_{+}}\dfrac{1-x^{\alpha}}{1-qx^{\alpha}}x^{\mu}\bigg)$ 
+
+ $\displaystyle=\mathbf{h}\bigg(\bigg(\sum_{\nu\in Q^{m}_{+}}\mathcal{P}(\nu;q,t)x^{\nu}\bigg)\prod_{\alpha\in R^{m}_{+}}\dfrac{1-x^{\alpha}}{1-tx^{\alpha}}x^{\mu}\bigg)$ 
+
+ $\displaystyle=\sum_{\nu\in Q^{m}_{+}}\mathcal{P}(\nu;q,t)Q^{\prime}_{\mu+\nu}(t).$ 
+
+ (3.2) 
+
+ By Proposition 2.2 , if $t=n\in\mathbb{Z}_{\geq 1}$ , then for any $\nu\in\mathbb{Z}^{m}$ , $Q^{\prime}_{\nu}(n)$ is a non-negative integer combination of the $Q^{\prime}_{\lambda}(n)$ for $\lambda\in\mathrm{Par}$ (see [ Mac95 , Ch. III.2, Ex. 2] ). Then for $q=t+n$ , since $\mathcal{P}(\nu;t+n,n)\in\mathbb{Z}_{\geq 0}[t]$ , we get that $b_{\lambda,\mu}(t+n,n)\in\mathbb{Z}_{\geq 0}[t]$ . 
+
+ Already, for $n=0$ , $b_{\lambda,\mu}(t,0)=K_{\lambda,\mu}(t)\in\mathbb{Z}_{\geq 0}[t]$ . This proves the statement for all $n\in\mathbb{Z}_{\geq 0}$ .
+∎ 
+
+ 4. Stability and reduction principles 
+
+ Computation of $b_{\lambda,\mu}(q,t)$ can often be reduced to smaller shapes in particular cases. For example if $\lambda,\mu$ both have the same first part, then one can consider the pair with the first part removed and compute it. In this section we record some more of such properties. 
+
+ 4.1. A constant term expression 
+
+ We recall the main result from [ Zab98 ] , to get an expression for $b_{\lambda,\mu}(q,t)$ . Let 
+
+ $\Delta_{t}[Z_{k}]=\prod_{1\leq i 
+
+ (4.1) 
+
+ Then for $k\geq\ell(\mu)$ , 
+
+ $\displaystyle Q^{\prime}_{\mu}(t)[X]=[z^{\mu}]\mathrm{Exp}[XZ_{k}]\Delta_{t}[Z_{k}],$ 
+
+ (4.2) 
+
+ where the right hand side is the coefficient of $z^{\mu}$ in $\mathrm{Exp}[XZ_{k}]\Delta_{t}[Z_{k}]$ . Here we are identifying $X=x_{1}+x_{2}+\ldots$ as before.
+Then, using $\langle\mathrm{Exp}[AX],f[X]\rangle=f[A]$ (see [ Hai99 , (2.6)] ) and (3) of Definition 3.1 we get 
+
+ $\displaystyle b_{\lambda,\mu}(q,t)$ 
+ $\displaystyle=[z^{\mu}]\Delta_{q}[Z_{k}]P_{\lambda}(t)[Z_{k}].$ 
+
+ (4.3) 
+
+ 4.2. Stability 
+
+ Note that the Kostka–Foulkes polynomials satisfy the following stability property. 
+
+ Proposition 4.1 . 
+
+ Suppose $\lambda\geq\mu$ are two partitions. If $\mu_{1}\geq\lambda_{2}$ then $K_{\lambda,\mu}(t)=K_{\lambda+(r),\mu+(r)}(t)$ where $\lambda+(r)=(\lambda_{1}+r,\lambda_{2},\ldots)$ and $r\geq 0$ . 
+
+ Proof. 
+
+ There is a bijection $\mathrm{SSYT}(\lambda,\mu)\to\mathrm{SSYT}(\lambda+(r),\mu+(r))$ where a tableau $T$ maps to the tableau obtained by moving the top row $r$ squares to the right and inserting $r$ $1$ ’s in the squares vacated. This preserves charge, because the new standard subwords are just singleton $1$ , and the old subwords are unchanged.
+∎ 
+
+ We now prove a generalization of this for the $b_{\lambda,\mu}(q,t)$ ’s. 
+
+ Proposition 4.2 . 
+
+ Suppose $\lambda\geq\mu$ are two partitions. If $\mu_{1}>\lambda_{2}$ then $b_{\lambda,\mu}(q,t)=b_{\lambda+(r),\mu+(r)}(q,t)$ . 
+
+ Proof. 
+
+ It suffices to treat the case $r=1$ ; the general case follows by induction. From ( 4.3 ), writing $\Delta_{q}[Z_{k}]=\sum_{\kappa}\mathcal{P^{\prime}}(\kappa;q)z^{\kappa}$ , where $\mathcal{P^{\prime}}(\kappa;q)$ denotes the coefficient of $z^{\kappa}$ in the expansion of $\Delta_{q}[Z_{k}]$ , and extracting the coefficient of $z^{\mu+(1)}$ gives 
+
+ $\displaystyle b_{\lambda+(1),\mu+(1)}(q,t)$ 
+ $\displaystyle=\sum_{\kappa\in\mathbb{Z}^{k}}\mathcal{P^{\prime}}(\kappa;q)\cdot[z^{\mu+(1)-\kappa}]P_{\lambda+(1)}(t)[Z_{k}].$ 
+
+ Note that $\mu-\kappa$ may not be a partition. However, since in $\Delta_{q}[Z_{k}]$ only negative powers of $z_{1}$ appears, the sum only runs over $\kappa$ with $\kappa_{1}\leq 0$ , and so $(\mu-\kappa)_{1}=\mu_{1}-\kappa_{1}>\lambda_{2}$ . So it suffices to prove $[z^{\alpha+(1)}]P_{\lambda+(1)}(t)[Z_{k}]=[z^{\alpha}]P_{\lambda}(t)[Z_{k}]$ for a composition $\alpha$ when $\alpha_{1}>\lambda_{2}$ . But this follows from the $\psi_{T}$ formula ( 2.21 ), since the extra box containing $1$ has no leg.
+∎ 
+
+ Remark 4.3 . 
+
+ Proposition 4.2 says that whenever $\mu_{1}>\lambda_{2}$ , the coefficient $b_{\lambda,\mu}(q,t)$ depends only on the reduced pair $(\lambda-(r),\mu-(r))$ where $r=\mu_{1}-\max(\lambda_{2}+1,\mu_{2})$ . In particular, any infinite family of identities (or positivities) with fixed reduced pair and $\mu_{1}>\lambda_{2}$ reduces to a single finite computation. We use this repeatedly in § 8 . 
+
+ Since 
+
+ $Q^{\prime}_{\lambda}(q)|_{h_{\mu}}=b_{\mu,\lambda}(q,1),$ 
+
+ the above implies 
+
+ Corollary 4.4 . 
+
+ Let $\lambda,\mu\in\mathrm{Par}$ such that $\lambda_{1}>\mu_{2}$ . Then 
+
+ $\displaystyle Q^{\prime}_{\lambda}(q)|_{h_{\mu}}=Q^{\prime}_{\lambda+(1)}(q)|_{h_{\mu+(1)}}.$ 
+
+ The strict inequality is necessary: the statement fails when $\lambda_{1}=\mu_{2}$ . For example, if $\lambda=(2,2,1),\mu=(3,2)$ then $Q^{\prime}_{(2,2,1)}(q)|_{h_{(3,2)}}=q^{2}-1$ and $Q^{\prime}_{(3,2,1)}(q)|_{h_{(4,2)}}=q^{2}-q$ . 
+
+ 4.3. Reduction principles 
+
+ The statements analogous to [ Bha23 ] hold true, since each of these statements is true for the Kostka–Foulkes and inverse Kostka–Foulkes matrices. 
+
+ Proposition 4.5 . 
+
+ Let $\lambda,\mu\in\mathrm{Par}$ with $\lambda\geq\mu$ . Then 
+
+ (1) 
+
+ If $\lambda_{1}+\cdots+\lambda_{k}=\mu_{1}+\cdots+\mu_{k}$ then 
+
+ $\displaystyle b_{\lambda,\mu}(q,t)=b_{(\lambda_{1},\ldots,\lambda_{k}),(\mu_{1},\ldots,\mu_{k})}(q,t)\cdot b_{(\lambda_{k+1},\lambda_{k+2},\ldots),(\mu_{k+1},\mu_{k+2},\ldots)}(q,t).$ 
+
+ (2) 
+
+ If $\lambda^{\prime}_{1}+\cdots+\lambda^{\prime}_{k}=\mu^{\prime}_{1}+\cdots+\mu^{\prime}_{k}$ then 
+
+ $\displaystyle b_{\lambda,\mu}(q,t)=b_{(\lambda^{\prime}_{1},\ldots,\lambda^{\prime}_{k})^{\prime},(\mu^{\prime}_{1},\ldots,\mu^{\prime}_{k})^{\prime}}(q,t)\cdot b_{(\lambda^{\prime}_{k+1},\lambda^{\prime}_{k+2},\ldots)^{\prime},(\mu^{\prime}_{k+1},\mu^{\prime}_{k+2},\ldots)^{\prime}}(q,t).$ 
+
+ (3) 
+
+ If $\lambda,\mu\subseteq(m^{k})$ and $\lambda^{c},\mu^{c}$ are the complementary partitions to $\lambda,\mu$ inside the rectangle $(m^{k})$ , then 
+
+ $\displaystyle b_{\lambda,\mu}(q,t)=b_{\lambda^{c},\mu^{c}}(q,t).$ 
+
+ 5. Single row and single column cases 
+
+ In this short section we find a formula for $b_{\lambda,\mu}(q,t)$ when $\lambda$ is a single row, by combining the Cauchy identity and the principal specialization formula. We also show that the same technique produces an expression for the case when $\mu$ is a single column. 
+
+ 5.1. $\lambda$ a single row 
+
+ Theorem 5.1 . 
+
+ Let $n\in\mathbb{Z}_{\geq 1}$ and $\mu\vdash n$ . Let $\ell=\ell(\mu)$ . Then 
+
+ $b_{(n),\mu}(q,t)=q^{n(\mu)-\binom{\ell}{2}}\prod_{i=1}^{\ell-1}(q^{i}-t)$ 
+
+ (5.1) 
+
+ Proof. 
+
+ By ( 2.16 ), $P_{(n)}(t)=\dfrac{1}{1-t}h_{n}[X(1-t)]$ and by the Cauchy identity ( 2.9 ) gives 
+
+ $\displaystyle h_{n}[X(1-t)]=\sum_{\lambda\vdash n}Q^{\prime}_{\lambda}(q)[1-t]P_{\lambda}(q)[X].$ 
+
+ Hence 
+
+ $\displaystyle b_{(n),\lambda}(q,t)=\dfrac{1}{1-t}Q^{\prime}_{\lambda}(q)[1-t]=\dfrac{1}{1-t}Q_{\lambda}(q)\bigg[\dfrac{1-t}{1-q}\bigg]=\dfrac{1}{1-t}q^{n(\lambda)}(t;q^{-1})_{\ell(\lambda)},$ 
+
+ by ( 2.13 ) and ( 2.17 ). This gives the stated form of $b_{(n),\lambda}(q,t)$ .
+∎ 
+
+ Corollary 5.2 . 
+
+ Let $\lambda,\mu\in\mathrm{Par}$ such that $K_{\lambda,\mu}=1$ . Then $b_{\lambda,\mu}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ . 
+
+ Proof. 
+
+ This is analogous to the argument from [ Bha23 ] . The classification of pairs $(\lambda,\mu)$ with $K_{\lambda,\mu}=1$ , due to Berenshteĭn and Zelevinskiĭ [ BZ90 ] , says that after using the reduction principles from Proposition 4.5 , it suffices to consider the case when $\lambda$ is a single row, which is proved above.
+∎ 
+
+ 5.2. $\mu$ a single column 
+
+ We can use the same trick to give a plethystic expression for $b_{\lambda,(1^{n})}(q,t)$ , although we have at present not found a more explicit/combinatorial expression.
+We have [ Mel20 , Remark 2.6] 
+
+ $\displaystyle Q^{\prime}_{(1^{n})}(q)=q^{\binom{n}{2}}\dfrac{e_{n}\bigg[\dfrac{X}{1-q}\bigg]}{e_{n}\bigg[\dfrac{1}{1-q}\bigg]}=(q;q)_{n}\,e_{n}\bigg[\dfrac{X}{1-q}\bigg].$ 
+
+ (5.2) 
+
+ By the dual Cauchy formula ( 2.10 ), 
+
+ $e_{n}\bigg[\dfrac{X}{1-q}\bigg]=\sum_{\lambda\vdash n}(\omega P_{\lambda}(t))\bigg[\dfrac{1}{1-q}\bigg]Q^{\prime}_{\lambda}(t)[X],$ 
+
+ so for $\lambda\vdash n$ , 
+
+ $b_{\lambda,(1^{n})}(q,t)=(q;q)_{n}\,(\omega P_{\lambda}(t))\bigg[\dfrac{1}{1-q}\bigg].$ 
+
+ (5.3) 
+
+ 6. A tableaux formula for hook shapes 
+
+ In this section we prove Theorem 1.1 . Throughout, $\lambda=(n-k,1^{k})$ with $n-k>1$ and $k\geq 0$ . For $T\in\mathrm{SSYT}(\lambda,\mu)$ we recall the weight $\psi_{T}(q,t)\in\mathbb{Z}[q,t]$ from the introduction: 
+
+ $\displaystyle\psi_{T}(x;q,t)=\begin{cases}(q^{\mathrm{ch}_{T}(x)}-t),&\hbox{ if }\mathrm{coarm}(x)>0,\hbox{ and }T(\mathrm{Left}(x)) 
+
+ (6.1) 
+
+ Let 
+
+ $m=\begin{cases}T(1,2)-1,&\hbox{ if }T(1,2)\neq 1,\\
+\qquad 1,&\hbox{ otherwise.}\end{cases}$ 
+
+ (6.2) 
+
+ Define 
+
+ $\displaystyle\psi_{T}(q,t)=[m]_{t}\cdot\prod_{x\in\lambda}\psi_{T}(x;q,t).$ 
+
+ (6.3) 
+
+ Note that 
+
+ $\psi_{T}(q,0)=q^{\mathrm{ch}(T)}\qquad\hbox{ and }\psi_{T}(1,t)=\psi_{T}(t).$ 
+
+ We now restate Theorem 1.1 . 
+
+ Theorem 6.1 . 
+
+ Let $\lambda=(n-k,1^{k})$ with $n-k>1$ and $k\geq 0$ . Then for all $\mu\in\mathrm{Par}$ , 
+
+ $b_{\lambda,\mu}(q,t)=\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}\psi_{T}(q,t).$ 
+
+ (6.4) 
+
+ Remark 6.2 . 
+
+ We note that even though most of the notation used in this paper is consistent with Macdonald’s book [ Mac95 ] , our $\psi_{T}(q,t)$ is different from the one in their Chapter VI. 
+
+ Example 6.3 . 
+
+ Let $\lambda=(3,1)$ . The partitions dominated by $\lambda$ are $(3,1)$ , $(2,2)$ , $(2,1,1)$ and $(1,1,1,1)$ . For each $\mu$ we list the tableaux $T\in\mathrm{SSYT}(\lambda,\mu)$ together with their weights $\psi_{T}(q,t)$ from Theorem 6.1 , and the resulting coefficient $b_{\lambda,\mu}(q,t)$ . 
+
+ For $\mu=(3,1)$ there is a single tableau: 
+
+ Forμ = (2,2) $:\begin{aligned} \psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=q-t,\qquad b_{(3,1),(2,2)}(q,t)=q-t.\end{aligned}\par For$  
+
+ $\scriptstyle 2$  
+
+ $\scriptstyle 2$  
+
+   ( q , t ) = q − t , b ( 3 , 1 ) , ( 2 , 2 ) ( q , t ) = q − t . ​ F ​ o ​ r :\begin{aligned} \psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=q-t,\qquad b_{(3,1),(2,2)}(q,t)=q-t.\end{aligned}\par For μ = (2,1,1) $:\begin{aligned} \psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=(q-t)q,\qquad\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=q-t,\end{aligned}\begin{aligned} b_{(3,1),(2,1,1)}(q,t)=(q-t)q+(q-t).\end{aligned}\par For$  
+
+ $\scriptstyle 2$  
+
+ $\scriptstyle 3$  
+
+   ( q , t ) = ( q − t ) q , ψ 
+
+ $\scriptstyle 1$  
+
+ $\scriptstyle 3$  
+
+ $\scriptstyle 2$  
+
+   ( q , t ) = q − t , ​ b ( 3 , 1 ) , ( 2 , 1 , 1 ) ​ ( q , t ) = ( q − t ) ​ q + ( q − t ) . ​ F ​ o ​ r :\begin{aligned} \psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=(q-t)q,\qquad\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=q-t,\end{aligned}\begin{aligned} b_{(3,1),(2,1,1)}(q,t)=(q-t)q+(q-t).\end{aligned}\par For μ = (1,1,1,1) $:\begin{aligned} \psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)&=(q^{2}-t)(q-t)q^{2},\\
+\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)&=(q^{2}-t)(q-t)q,\\
+\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)&=(q^{2}-t)(q-t)(t+1),\end{aligned}\begin{aligned} b_{(3,1),(1,1,1,1)}(q,t)&=(q-t)(q^{2}-t)(1+q+q^{2}+t),\end{aligned}wherethelastfactorizationistheformulaof\autoref{prop:Cnk}.\end{example}\par Weprove\autoref{thm:mainlocal}intwocases,dependingonwhether$  
+
+ $\scriptstyle 3$  
+
+ $\scriptstyle 4$  
+
+   ​ ( q , t ) = ( q 2 − t ) ​ ( q − t ) ​ q 2 , ψ 
+
+ $\scriptstyle 1$  
+
+ $\scriptstyle 4$  
+
+ $\scriptstyle 3$  
+
+   ​ ( q , t ) = ( q 2 − t ) ​ ( q − t ) ​ q , ψ 
+
+ $\scriptstyle 1$  
+
+ $\scriptstyle 4$  
+
+ $\scriptstyle 2$  
+
+   ​ ( q , t ) = ( q 2 − t ) ​ ( q − t ) ​ ( t + 1 ) , ​ b ( 3 , 1 ) , ( 1 , 1 , 1 , 1 ) ​ ( q , t ) = ( q − t ) ​ ( q 2 − t ) ​ ( 1 + q + q 2 + t ) , ​ w ​ h ​ e ​ r ​ e ​ t ​ h ​ e ​ l ​ a ​ s ​ t ​ f ​ a ​ c ​ t ​ o ​ r ​ i ​ z ​ a ​ t ​ i ​ o ​ n ​ i ​ s ​ t ​ h ​ e ​ f ​ o ​ r ​ m ​ u ​ l ​ a ​ o ​ f ​ Proposition 6.12 . W ​ e ​ p ​ r ​ o ​ v ​ e ​ Theorem 6.1 ​ i ​ n ​ t ​ w ​ o ​ c ​ a ​ s ​ e ​ s , d ​ e ​ p ​ e ​ n ​ d ​ i ​ n ​ g ​ o ​ n ​ w ​ h ​ e ​ t ​ h ​ e ​ r :\begin{aligned} \psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)&=(q^{2}-t)(q-t)q^{2},\\
+\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)&=(q^{2}-t)(q-t)q,\\
+\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)&=(q^{2}-t)(q-t)(t+1),\end{aligned}\begin{aligned} b_{(3,1),(1,1,1,1)}(q,t)&=(q-t)(q^{2}-t)(1+q+q^{2}+t),\end{aligned}wherethelastfactorizationistheformulaof\autoref{prop:Cnk}.\end{example}\par Weprove\autoref{thm:mainlocal}intwocases,dependingonwhether μ $isasinglecolumnornot;inbothcasestheargumentrestsonthePierirecursionforhookswhichwederivefirst.\par$ 
+
+ 6.1. The Pieri recursion 
+
+ The proof of Theorem 6.1 has two steps. First, we derive a recursion that determines all hook coefficients $b_{(n-k,1^{k}),\lambda}(q,t)$ from the single-row coefficients, which are known explicitly by Theorem 5.1 ; this is ( 6.9 ) below. Second, and this is the main work, we show that the tableau sum satisfies the same recursion. 
+
+ We first recall the vertical strip Pieri rule for Hall-Littlewood polynomials. From the Pieri rule for Macdonald polynomials [ Mac95 , Ch. VI, (6.24)] for the product $P_{\nu}(q,t)e_{r}$ , specialized to $q=0$ , we have for $\nu\in\mathrm{Par}$ and $m\in\mathbb{Z}_{\geq 0}$ , 
+
+ $P_{\nu}(t)e_{m}=\sum_{\lambda-\nu\cong(1^{m})}\psi^{\prime}_{\lambda/\nu}(0,t)P_{\lambda}(t),$ 
+
+ (6.5) 
+
+ where, $\lambda-\nu$ is a vertical strip of size $m$ and 
+
+ $\psi^{\prime}_{\lambda/\nu}(0,t)=\prod_{i}{\genfrac{[}{]}{0.0pt}{}{\lambda'_i - \lambda'_{i+1}}{\lambda'_i - \nu'_i}}_{t}.$ 
+
+ (6.6) 
+
+ In particular, for $n-k>1$ and $k\geq 1$ , 
+
+ $\displaystyle P_{(n-k)}(t)e_{k}=P_{(n-k,1^{k})}(t)+P_{(n-k+1,1^{k-1})}(t).$ 
+
+ (6.7) 
+
+ On the other hand, expanding $P_{(n-k)}(t)$ first into the $P(q)$ -basis and then applying the Pieri rule gives for $n-k>1$ , 
+
+ $\displaystyle P_{(n-k)}(t)e_{k}=\sum_{\mu\vdash n-k}b_{(n-k),\mu}(q,t)P_{\mu}(q)e_{k}=\sum_{\mu\vdash n-k}b_{(n-k),\mu}(q,t)\sum_{\lambda-\mu\cong(1^{k})}\psi^{\prime}_{\lambda/\mu}(0,q)P_{\lambda}(q).$ 
+
+ (6.8) 
+
+ Comparing coefficients of $P_{\lambda}(q)$ in the two expressions, namely ( 6.7 ) expanded in the $P(q)$ -basis and ( 6.8 ), we obtain for every $\lambda\vdash n$ the recursion 
+
+ $\displaystyle b_{(n-k+1,1^{k-1}),\lambda}(q,t)+b_{(n-k,1^{k}),\lambda}(q,t)=\sum_{\begin{subarray}{c}\mu\vdash n-k\\
+\lambda-\mu\cong(1^{k})\end{subarray}}b_{(n-k),\mu}(q,t)\prod_{i\geq 1}{\genfrac{[}{]}{0.0pt}{}{\lambda'_i - \lambda'_{i+1}}{\lambda'_i - \mu'_i}}_{q}.$ 
+
+ (6.9) 
+
+ 6.2. The case when $\mu$ is not a single column 
+
+ Fix $n\geq 1$ , $\mu\vdash n$ with $\mu\neq(1^{n})$ , and set $\ell=\ell(\mu)$ . For $i\in\mathbb{Z}_{\geq 1}$ , let $m_{i}=\#\{j\,|\,\mu_{j}=i\}$ , the multiplicity of $i$ in $\mu$ . We abbreviate 
+
+ $\displaystyle L:=\ell-m_{1}$ 
+
+ (6.10) 
+
+ (the number of parts of $\mu$ that are at least $2$ ), and use this notation throughout the subsection. 
+
+ Our goal is to prove that 
+
+ $\widehat{b}_{(n-k,1^{k}),\mu}(q,t):=\sum_{T\in\mathrm{SSYT}((n-k,1^{k}),\mu)}\psi_{T}(q,t)$ 
+
+ (6.11) 
+
+ satisfies the recursion in ( 6.9 ). To rewrite the recursion in generating function form, define 
+
+ $\displaystyle\mathcal{R}_{\mu}(z):=\sum_{\nu:\mu-\nu\cong(1^{*})}\psi^{\prime}_{\mu/\nu}(0,q)\,b_{(|\nu|),\nu}(q,t)\,z^{|\mu-\nu|}\in\mathbb{Z}[q,t,z],$ 
+
+ (6.12) 
+
+ where the sum is over all $\nu$ such that $\mu/\nu$ is a vertical strip,
+and 
+
+ $\displaystyle\mathcal{L}_{\mu}(z):=\sum_{k=0}^{n-1}\sum_{T\in\mathrm{SSYT}((n-k,1^{k}),\mu)}\psi_{T}(q,t)z^{k}\in\mathbb{Z}[q,t,z].$ 
+
+ (6.13) 
+
+ Then proving ( 6.9 ) for $\widehat{b}_{(n-k,1^{k}),\mu}(q,t)$ is equivalent to proving that 
+
+ $\displaystyle\mathcal{R}_{\mu}(z)=(1+z)\mathcal{L}_{\mu}(z).$ 
+
+ (6.14) 
+
+ The rest of the subsection is a computation of the two sides of this identity, and it is organized as follows. Both sides turn out to have a common factor $q^{n(\mu)}(q^{-1}t;q^{-1})_{\ell-m_{1}-1}$ ; after removing it, what remains is an identity between two explicit $q$ -binomial generating functions $F$ and $S$ ( 6.23 ), which we prove by induction on $m_{1}$ using matching recurrences ( Lemma 6.9 and Lemma 6.10 ). 
+
+ Since $\mu\neq(1^{n})$ we have $\mu_{1}>1$ , and hence $m=1$ for every $T\in\mathrm{SSYT}((n-k,1^{k}),\mu)$ ; consequently 
+
+ $\displaystyle\psi_{T}(q,t)=q^{\mathrm{ch}(T)}\prod_{x\in D(T)}(1-q^{-\mathrm{ch}_{T}(x)}t),$ 
+
+ (6.15) 
+
+ where 
+
+ $D(T)=\{(1,c)\in(n-k,1^{k})\,|\,c>1\hbox{ and }T(1,c-1) 
+
+ (6.16) 
+
+ is the set of boxes in the first row that contribute $(q^{\mathrm{ch}_{T}(x)}-t)$ in the original formulation. 
+
+ Throughout the section let 
+
+ $C=\{T(2,1),\ldots,T(k+1,1)\},$ 
+
+ (6.17) 
+
+ the set of entries in the first column of $T$ excluding the corner $(1,1)$ box. For $k\in\mathbb{Z}$ , we denote the entries of $C$ smaller or equal to $k$ by $C_{\leq k}=C\cap\mathbb{Z}_{\leq k}$ , and similarly for elements of $C$ greater equal $k$ write $C_{\geq k}=C\cap\mathbb{Z}_{\geq k}$ etc. 
+
+ The first step is to make the weights $\psi_{T}(q,t)$ explicit. In the next two lemmas we rewrite $\psi_{T}(q,t)$ as a product of $q$ -pochhammer symbols, which goes towards simplifying $\mathcal{L}_{\mu}(z)$ : the boxes where the weight picks up a $(q^{\mathrm{ch}_{T}(x)}-t)$ -factor, and the charges of those boxes, are determined by the column $C$ alone. 
+
+ Lemma 6.4 . 
+
+ With the notations from above, set
+ $\alpha=\#C_{\leq\ell-m_{1}}$ and $\beta=\#C_{\geq\ell-m_{1}+1}$ .
+Then 
+
+ $\displaystyle\psi_{T}(q,t)=q^{\mathrm{ch}(T)}(q^{-1}t;q^{-1})_{\ell-m_{1}-1}(q^{-(\ell-m_{1}-\alpha)}t;q^{-1})_{m_{1}-\beta}$ 
+
+ (6.18) 
+
+ Proof. 
+
+ Suppose $(1,c)\in D(T)$ . If $T(1,c)=i$ and $i$ appears more than once in $T$ , i.e., $\mu_{i}>1$ , then the $i$ coming from $T(1,c)$ does not appear in the first standard subword, hence $\mathrm{ch}_{T}((1,c))=i-1$ in that case. Thus for such boxes, the charge contributions form a consecutive sequence $[1,\ell-m_{1}-1]$ . 
+
+ Suppose $(1,c)\in D(T)$ , $T(1,c)=i$ and $\mu_{i}=1$ . Then 
+
+ $\mathrm{ch}_{T}((1,c))=\#\{v\in[2,i]:v\text{ appears in row }1\}=(i-1)-\#\big([2,i]\cap C\big).$ 
+
+ Since $i\in\{\ell-m_{1}+1,\ldots,\ell\}$ , the minimum charge of such boxes is $\ell-m_{1}-\alpha$ . The charge contributions for these types of boxes again form a consecutive sequence and there are $m_{1}-\beta$ such boxes. 
+
+ Thus 
+
+ $\displaystyle\psi_{T}(q,t)=q^{\mathrm{ch}(T)}(q^{-1}t;q^{-1})_{\ell-m_{1}-1}(q^{-(\ell-m_{1}-\alpha)}t;q^{-1})_{m_{1}-\beta}.$ 
+
+ ∎ 
+
+ We will also need the total charge of a hook tableau, which again depends only on the column: 
+
+ Lemma 6.5 . 
+
+ With the notations from above, 
+
+ $\displaystyle\mathrm{ch}(T)=n(\mu)-\ell k+\sum_{e\in C}(e-1).$ 
+
+ Proof. 
+
+ Note that all the entries of $C$ get picked up in the first standard subword; the rest of the standard subwords contribute $n(\widetilde{\mu})$ where $\widetilde{\mu}=(\mu_{1}-1,\mu_{2}-1,\ldots)$ . The contribution from the first standard subword gives $\binom{\mu_{1}^{\prime}}{2}-\sum_{e\in C}(\ell-e+1)$ . Since $\binom{\mu_{1}^{\prime}}{2}+n(\widetilde{\mu})=n(\mu)$ , we get the result.
+∎ 
+
+ With the weights in hand, we compute $\mathcal{L}_{\mu}(z)$ : grouping tableaux by how many singleton values sit in the column turns it into a double $q$ -binomial sum, and after pulling out the common factor what remains is the following generating function. Define, for $r\in\mathbb{Z}_{\geq 1}$ and $s\in\mathbb{Z}_{\geq 0}$ , 
+
+ $\displaystyle F(r,s,z):=\sum_{\begin{subarray}{c}s\geq\beta\geq 0\\
+r-1\geq\alpha\geq 0\end{subarray}}(q^{-(r-\alpha)}t;q^{-1})_{s-\beta}\,q^{\binom{\alpha+1}{2}-\alpha(r+s)+\binom{\beta}{2}-\beta s}{\genfrac{[}{]}{0.0pt}{}{r-1}{\alpha}}_{q}{\genfrac{[}{]}{0.0pt}{}{s}{\beta}}_{q}z^{\alpha+\beta}.$ 
+
+ (6.19) 
+
+ Lemma 6.6 . 
+
+ With the above notations, 
+
+ $\displaystyle\mathcal{L}_{\mu}(z)=q^{n(\mu)}(q^{-1}t;q^{-1})_{\ell-m_{1}-1}\cdot F(\ell-m_{1},m_{1},z).$ 
+
+ Proof. 
+
+ For a set $S$ of natural numbers, let 
+
+ $\Sigma(S)=\sum_{e\in S}(e-1).$ 
+
+ By Lemma 6.4 , for every $T\in\mathrm{SSYT}((n-k,1^{k}),\mu)$ the weight $\psi_{T}(q,t)$ is divisible by $(q^{-1}t;q^{-1})_{\ell-m_{1}-1}$ .
+Also $\mathrm{ch}(T)=n(\mu)-\ell k+\sum_{e\in C}(e-1)$ by Lemma 6.5 , where $C$ denotes the column of $T$ ; hence 
+
+ $\displaystyle\widehat{b}_{(n-k,1^{k}),\mu}(q,t):=\sum_{\begin{subarray}{c}T\in\mathrm{SSYT}((n-k,1^{k}),\mu)\end{subarray}}\psi_{T}(q,t)$ 
+
+ $\displaystyle=q^{n(\mu)-\ell k}(q^{-1}t;q^{-1})_{\ell-m_{1}-1}\sum_{T\in\mathrm{SSYT}((n-k,1^{k}),\mu)}q^{\Sigma(C)}(q^{-(\ell-m_{1}-\alpha)}t;q^{-1})_{m_{1}-\beta},$ 
+
+ where $\beta$ is the number of values in the column of $T$ which do not appear in the row of $T$ . Now we can break the sum over $\mathrm{SSYT}((n-k,1^{k}),\mu)$ by grouping together terms that give the same $\beta=\#C_{\geq\ell-m_{1}+1}$ .
+Note that $\Sigma(C)=\Sigma(C_{\leq\ell-m_{1}})+\Sigma(C_{>\ell-m_{1}})$ and $\#C_{\leq\ell-m_{1}}+\#C_{>\ell-m_{1}}=k$ . For a fixed $\beta$ , since we can choose a pair consisting of a subset of $\{2,\ldots,\ell-m_{1}\}$ and a subset of $\{\ell-m_{1}+1,\ldots,\ell\}$ independently, and this gives a unique $C$ and a corresponding unique $T$ , we have, by ( 2.2 ), 
+
+ $\displaystyle\sum_{S\in\binom{[2,\ell-m_{1}]}{\alpha}}q^{\Sigma(S)}=q^{\binom{\alpha+1}{2}}{\genfrac{[}{]}{0.0pt}{}{\ell-m_1-1}{\alpha}}_{q},$ 
+
+ and 
+
+ $\displaystyle\sum_{S\in\binom{[\ell-m_{1}+1,\ell]}{\beta}}q^{\Sigma(S)}=q^{(\ell-m_{1}-1)\beta}\cdot q^{\binom{\beta+1}{2}}{\genfrac{[}{]}{0.0pt}{}{m_1}{\beta}}_{q}.$ 
+
+ Therefore, 
+
+ $\displaystyle\sum_{\begin{subarray}{c}T\in\mathrm{SSYT}((n-k,1^{k}),\mu)\\
+\#C_{\leq\ell-m_{1}}=\alpha\\
+\#C_{>\ell-m_{1}}=\beta\end{subarray}}q^{\Sigma(C_{\leq\ell-m_{1}})}q^{\Sigma(C_{>\ell-m_{1}})}=q^{\binom{\alpha+1}{2}}{\genfrac{[}{]}{0.0pt}{}{\ell-m_1-1}{\alpha}}_{q}q^{(\ell-m_{1}-1)\beta}q^{\binom{\beta+1}{2}}{\genfrac{[}{]}{0.0pt}{}{m_1}{\beta}}_{q}.$ 
+
+ Thus, summing over all $\beta$ , and using $\alpha+\beta=k$ and the identity 
+
+ $\displaystyle-\ell k+(\ell-m_{1}-1)\beta+\binom{\beta+1}{2}=-\alpha\ell-m_{1}\beta+\binom{\beta}{2},$ 
+
+ we get the statement.
+∎ 
+
+ For the right hand side we need the dual bookkeeping: removing a vertical strip from $\mu$ removes a final segment from each column of $\mu$ , and the following lemma records the resulting $q$ -binomial generating function. 
+
+ Lemma 6.7 . 
+
+ Let $a\leq b$ , $a,b\in\mathbb{Z}_{\geq 0}$ and $m=b-a$ . Let $D_{r}=[b-r+1,b]\subseteq[a+1,b]$ for $r\in[0,m]$ . Then 
+
+ $\displaystyle\sum_{r=0}^{m}q^{-\sum_{i\in D_{r}}(i-1)}{}{\genfrac{[}{]}{0.0pt}{}{m}{r}}_{q}z^{r}=\prod_{j=a}^{b-1}(1+q^{-j}z).$ 
+
+ Proof. 
+
+ By definition of the elementary symmetric functions $e_{r}$ , the right hand side is $\sum_{r}e_{r}(q^{-a},\dots,q^{-(b-1)})z^{r}$ . Using [ Mac95 , Ch. I.2 Ex. 3] 
+
+ $\displaystyle e_{r}(1,q,\dots,q^{m-1})=q^{\binom{r}{2}}\genfrac{[}{]}{0.0pt}{}{m}{r}_{q},$ 
+
+ (6.20) 
+
+ we get 
+
+ $\displaystyle e_{r}(q^{-a},\dots,q^{-(b-1)})=q^{-(b-1)r}e_{r}(1,q,\ldots,q^{m-1})=q^{\binom{r+1}{2}-br}\genfrac{[}{]}{0.0pt}{}{m}{r}_{q}.$ 
+
+ (6.21) 
+
+ Using 
+
+ $\displaystyle\sum_{i\in D_{r}}(i-1)=r(b-r)+\binom{r}{2}=br-\binom{r+1}{2}$ 
+
+ we get the result. 
+
+ ∎ 
+
+ We now compute the right hand side $\mathcal{R}_{\mu}(z)$ ; using the single-row formula ( 1.11 ) and the vertical strip bookkeeping above, it factors into a product of linear terms times a reduced sum. 
+
+ Define 
+
+ $\displaystyle S(n,m,z):=\sum_{r=0}^{m}{\genfrac{[}{]}{0.0pt}{}{m}{r}}_{q}(q^{-1}t;q^{-1})_{n+m-r-1}\,q^{\binom{r+1}{2}-r(n+m)}z^{r}.$ 
+
+ (6.22) 
+
+ Lemma 6.8 . 
+
+ With the above notations, 
+
+ $\mathcal{R}_{\mu}(z)=q^{n(\mu)}\prod_{j=0}^{L-1}(1+zq^{-j})\cdot S(L,m_{1},z),$ 
+
+ where $L=\ell-m_{1}$ . 
+
+ Proof. 
+
+ Write $\nu=\mu-\sum_{i\in D}\varepsilon_{i}$ , where $D$ is the set of parts removed from $\mu$ and $\varepsilon_{i}$ are the standard basis vectors of $\mathbb{Z}^{\ell(\mu)}$ .
+Let $D_{i}=\{j\in D\mid\mu_{j}=i\}$ .
+Let $r=\#D_{1}$ .
+Note that $D_{1}=\{\ell-r+1,\ldots,\ell\}$ . The contribution from $D_{1}$ in $\psi^{\prime}$ is ${\genfrac{[}{]}{0.0pt}{}{m_1}{r}}_{q}$ .
+Note that $\ell(\nu)=\ell-r$ .
+Then, by ( 1.11 ), 
+
+ $\displaystyle b_{(|\nu|),\nu}(q,t)=q^{n(\nu)}(q^{-1}t;q^{-1})_{\ell-r-1},$ 
+
+ and 
+
+ $\displaystyle n(\mu)-n(\nu)$ 
+ $\displaystyle=\sum_{i\in D}(i-1)=\sum_{i\in D\setminus D_{1}}(i-1)+r(\ell-r)+\binom{r}{2}.$ 
+
+ Then 
+
+ $\displaystyle\mathcal{R}_{\mu}(z)$ 
+ $\displaystyle=q^{n(\mu)}\bigg(\sum_{r=0}^{m_{1}}{\genfrac{[}{]}{0.0pt}{}{m_1}{r}}_{q}(q^{-1}t;q^{-1})_{\ell-r-1}q^{-\binom{r}{2}-r(\ell-r)}z^{r}\bigg)$ 
+
+ $\displaystyle\qquad\cdot\bigg(\sum_{\begin{subarray}{c}(r_{2},r_{3},\ldots)\\
+r_{i}=\#D_{i}\end{subarray}}q^{-\sum_{i\in D\setminus D_{1}}(i-1)}\prod_{i\geq 2}{\genfrac{[}{]}{0.0pt}{}{m_i}{r_i}}_{q}z^{r_{2}+r_{3}+\cdots}\bigg)$ 
+
+ Now, the second factor factors as $\prod_{i\geq 2}\bigg(\sum_{r_{i}\geq 0}q^{-\sum_{j\in D_{i}}(j-1)}{\genfrac{[}{]}{0.0pt}{}{m_i}{r_i}}_{q}z^{r_{i}}\bigg)$ .
+Note that $D_{i}=\{\mu^{\prime}_{i}-r_{i}+1,\ldots,\mu^{\prime}_{i}\}\subseteq\{\mu^{\prime}_{i}-m_{i}+1,\ldots,\mu^{\prime}_{i}\}$ , so using Lemma 6.7 we get 
+
+ $\displaystyle\sum_{r_{i}=0}^{m_{i}}q^{-\sum_{j\in D_{i}}(j-1)}{\genfrac{[}{]}{0.0pt}{}{m_i}{r_i}}_{q}z^{r_{i}}=\prod_{j=\mu^{\prime}_{i+1}}^{\mu_{i}^{\prime}-1}(1+q^{-j}z).$ 
+
+ Then 
+
+ $\displaystyle\mathcal{R}_{\mu}(z)$ 
+ $\displaystyle=q^{n(\mu)}\bigg(\sum_{r=0}^{m_{1}}{\genfrac{[}{]}{0.0pt}{}{m_1}{r}}_{q}(q^{-1}t;q^{-1})_{\ell-r-1}q^{\binom{r+1}{2}-r\ell}z^{r}\bigg)\prod_{j=0}^{\ell-m_{1}-1}(1+q^{-j}z)$ 
+
+ $\displaystyle=(1+z)\,q^{n(\mu)}\bigg(\sum_{r=0}^{m_{1}}{\genfrac{[}{]}{0.0pt}{}{m_1}{r}}_{q}(q^{-1}t;q^{-1})_{\ell-r-1}q^{\binom{r+1}{2}-r\ell}z^{r}\bigg)\prod_{j=1}^{\ell-m_{1}-1}(1+q^{-j}z),$ 
+
+ which, since $L=\ell-m_{1}$ , is the stated form.
+∎ 
+
+ By Lemma 6.6 and Lemma 6.8 , proving $\mathcal{R}_{\mu}(z)=(1+z)\mathcal{L}_{\mu}(z)$ is equivalent to proving 
+
+ $\displaystyle(q^{-1}t;q^{-1})_{L-1}\cdot F(L,m_{1},z)=S(L,m_{1},z)\cdot\prod_{j=1}^{L-1}(1+q^{-j}z),$ 
+
+ (6.23) 
+
+ where we write $L=\ell-m_{1}$ as above. We prove ( 6.23 ) by induction on $m_{1}$ : the base case $m_{1}=0$ is the $q$ -binomial theorem, and the induction step applies the same $q$ -Pascal identity to both sides, producing the following two recurrences, which are matched in Proposition 6.11 . First, the recurrence on the tableau side is as follows. 
+
+ Lemma 6.9 . 
+
+ For $n\in\mathbb{Z}_{\geq 1}$ and $m\in\mathbb{Z}_{\geq 0}$ , 
+
+ $\displaystyle F(n,m+1,z)=(1+q^{-1}z)F(n,m,q^{-1}z)-q^{-(n+m)}tF(n,m,z)$ 
+
+ Proof. 
+
+ Recall from ( 6.19 ) that 
+
+ $\displaystyle F(n,m,z):=\sum_{\begin{subarray}{c}m\geq\beta\geq 0\\
+n-1\geq\alpha\geq 0\end{subarray}}(q^{-(n-\alpha)}t;q^{-1})_{m-\beta}\,q^{\binom{\alpha+1}{2}-\alpha(n+m)+\binom{\beta}{2}-\beta m}{\genfrac{[}{]}{0.0pt}{}{n-1}{\alpha}}_{q}{\genfrac{[}{]}{0.0pt}{}{m}{\beta}}_{q}z^{\alpha+\beta}.$ 
+
+ (6.24) 
+
+ Using the $q$ -Pascal identity ( 2.1 ) 
+
+ $\displaystyle{\genfrac{[}{]}{0.0pt}{}{m+1}{\beta}}_{q}={\genfrac{[}{]}{0.0pt}{}{m}{\beta}}_{q}+q^{m-\beta+1}{\genfrac{[}{]}{0.0pt}{}{m}{\beta-1}}_{q},$ 
+
+ we get 
+
+ $\displaystyle F(n,m+1,z)=F_{1}+F_{2}$ 
+
+ where since ${m\brack m+1}_{q}=0$ , the first term is 
+
+ $\displaystyle F_{1}=\sum_{\begin{subarray}{c}m\geq\beta\geq 0\\
+n-1\geq\alpha\geq 0\end{subarray}}(q^{-(n-\alpha)}t;q^{-1})_{m+1-\beta}q^{\binom{\alpha+1}{2}-\alpha(n+m+1)+\binom{\beta}{2}-\beta(m+1)}{\genfrac{[}{]}{0.0pt}{}{n-1}{\alpha}}_{q}{\genfrac{[}{]}{0.0pt}{}{m}{\beta}}_{q}z^{\alpha+\beta}.$ 
+
+ Using $(a;q^{-1})_{m+1-\beta}=(1-aq^{-(m-\beta)})(a;q^{-1})_{m-\beta}$ with $a=q^{-(n-\alpha)}t$ , we get that 
+
+ $\displaystyle F_{1}=F(n,m,q^{-1}z)-q^{-(n+m)}tF(n,m,z),$ 
+
+ and in the second term shift $\beta\mapsto\beta+1$ to get 
+
+ $\displaystyle F_{2}=q^{-1}zF(n,m,q^{-1}z).$ 
+
+ ∎ 
+
+ The recurrence on the right hand side, proved by the same computation is as follows. 
+
+ Lemma 6.10 . 
+
+ For $n\in\mathbb{Z}_{\geq 1}$ and $m\in\mathbb{Z}_{\geq 0}$ , 
+
+ $\displaystyle S(n,m+1,z)=(1+zq^{-n})S(n,m,q^{-1}z)-q^{-(n+m)}tS(n,m,z).$ 
+
+ Proof. 
+
+ Recall from ( 6.22 ) that 
+
+ $\displaystyle S(n,m,z):=\sum_{r=0}^{m}{\genfrac{[}{]}{0.0pt}{}{m}{r}}_{q}(q^{-1}t;q^{-1})_{n+m-r-1}\,q^{\binom{r+1}{2}-r(n+m)}z^{r}.$ 
+
+ (6.25) 
+
+ Using the same $q$ -Pascal identity as in Lemma 6.9 , 
+
+ $\displaystyle S(n,m+1,z)$ 
+ $\displaystyle=\sum_{r=0}^{m+1}{\genfrac{[}{]}{0.0pt}{}{m+1}{r}}_{q}(q^{-1}t;q^{-1})_{n+m-r}\,q^{\binom{r+1}{2}-r(n+m+1)}z^{r}$ 
+
+ $\displaystyle=\sum_{r=0}^{m}{\genfrac{[}{]}{0.0pt}{}{m}{r}}_{q}(q^{-1}t;q^{-1})_{n+m-r}\,q^{\binom{r+1}{2}-r(n+m+1)}z^{r}$ 
+
+ $\displaystyle\qquad+\sum_{r=1}^{m+1}q^{m+1-r}{\genfrac{[}{]}{0.0pt}{}{m}{r-1}}_{q}(q^{-1}t;q^{-1})_{n+m-r}\,q^{\binom{r+1}{2}-r(n+m+1)}z^{r}$ 
+
+ For $0\leq r\leq m$ we have $n+m-r\geq n\geq 1$ , so we may write 
+
+ $(q^{-1}t;q^{-1})_{n+m-r}=(1-q^{-(n+m-r)}t)(q^{-1}t;q^{-1})_{n+m-r-1}.$ 
+
+ In the second sum set $s=r-1$ . Then 
+
+ $\displaystyle S(n,m+1,z)$ 
+ $\displaystyle=\sum_{r=0}^{m}{\genfrac{[}{]}{0.0pt}{}{m}{r}}_{q}(1-q^{-(n+m-r)}t)(q^{-1}t;q^{-1})_{n+m-r-1}q^{\binom{r+1}{2}-r(n+m+1)}z^{r}$ 
+
+ $\displaystyle\qquad+\sum_{s=0}^{m}q^{m-s}{\genfrac{[}{]}{0.0pt}{}{m}{s}}_{q}(q^{-1}t;q^{-1})_{n+m-s-1}\,q^{\binom{s+2}{2}-(s+1)(n+m+1)}z^{s+1}$ 
+
+ $\displaystyle=S(n,m,q^{-1}z)-q^{-(n+m)}tS(n,m,z)+zq^{-n}S(n,m,q^{-1}z).$ 
+
+ ∎ 
+
+ Now the two recurrences assemble into the desired identity. 
+
+ Proposition 6.11 . 
+
+ $\displaystyle(1+z)\mathcal{L}_{\mu}(z)=\mathcal{R}_{\mu}(z).$ 
+
+ Proof. 
+
+ The statement is equivalent to proving ( 6.23 ). When $m=0$ , by ( 6.21 ), 
+
+ $\displaystyle\prod_{j=1}^{L-1}(1+q^{-j}z)=\sum_{j\geq 0}q^{\binom{j}{2}-j(L-1)}{\genfrac{[}{]}{0.0pt}{}{L-1}{j}}_{q}z^{j}=\sum_{j=0}^{L-1}q^{\binom{j+1}{2}-jL}{\genfrac{[}{]}{0.0pt}{}{L-1}{j}}_{q}z^{j},$ 
+
+ so both sides of ( 6.23 ) equal $(q^{-1}t;q^{-1})_{L-1}\cdot\prod_{j=1}^{L-1}(1+q^{-j}z)$ . For the induction step, 
+
+ $\displaystyle(q^{-1}t;q^{-1})_{L-1}\cdot F(L,m+1,z)$ 
+
+ $\displaystyle=(q^{-1}t;q^{-1})_{L-1}\cdot\big((1+q^{-1}z)F(L,m,q^{-1}z)-q^{-(L+m)}tF(L,m,z)\big)$ 
+
+ $\displaystyle=(1+q^{-1}z)\prod_{j=2}^{L}(1+q^{-j}z)\,S(L,m,q^{-1}z)-q^{-(L+m)}t\prod_{j=1}^{L-1}(1+q^{-j}z)\,S(L,m,z)$ 
+
+ $\displaystyle=\prod_{j=1}^{L-1}(1+q^{-j}z)\cdot\bigg((1+q^{-L}z)S(L,m,q^{-1}z)-q^{-(L+m)}tS(L,m,z)\bigg)$ 
+
+ $\displaystyle=\prod_{j=1}^{L-1}(1+q^{-j}z)\cdot S(L,m+1,z),$ 
+
+ where the second equality uses the induction hypothesis and the last equality uses Lemma 6.10 .
+∎ 
+
+ This completes the proof of Theorem 6.1 when $\mu$ is not a single column. 
+
+ 6.3. The case when $\mu$ is a single column 
+
+ When $\mu=(1^{n})$ the situation is different in two ways: all entries of $T$ are distinct, so the factor $[m]_{t}$ is no longer trivial and Lemma 6.4 does not apply; on the other hand, the recursion ( 6.9 ) has only one term on the right-hand side, and it is simple enough to solve explicitly. 
+
+ Define 
+
+ $\displaystyle C_{n,k}:=b_{(n-k,1^{k}),(1^{n})}(q,t)$ 
+
+ and 
+
+ $\displaystyle\gamma_{n}:=q^{\binom{n}{2}}(q^{-1}t;q^{-1})_{n-1}=\prod_{i=1}^{n-1}(q^{i}-t).$ 
+
+ (6.26) 
+
+ Specializing ( 6.9 ) to a single column gives the recursion 
+
+ $\displaystyle C_{n,k}+C_{n,k-1}=\gamma_{n-k}\cdot{\genfrac{[}{]}{0.0pt}{}{n}{k}}_{q}\qquad\hbox{ for }1\leq k\leq n-2,$ 
+
+ with initial value $C_{n,0}=\gamma_{n}$ . This recursion has a unique solution, which we can write down: 
+
+ Proposition 6.12 . 
+
+ For $n\geq 2$ and $n-1>k\geq 0$ , 
+
+ $C_{n,k}=\gamma_{n-k}\cdot\sum_{i=0}^{k}{\genfrac{[}{]}{0.0pt}{}{n-1-i}{n-k-1}}_{q}t^{i}.$ 
+
+ Proof. 
+
+ For $k=0$ both sides equal $\gamma_{n}$ . Hence, by induction on $k$ , it suffices to check that the claimed formula satisfies the same recursion as $C_{n,k}$ . Indeed, assuming the formula for $(n,k)$ and $(n,k-1)$ , 
+
+ $\displaystyle C_{n,k}+C_{n,k-1}=\gamma_{n-k}\bigg(\sum_{i=0}^{k}{\genfrac{[}{]}{0.0pt}{}{n-1-i}{n-k-1}}_{q}t^{i}+(q^{n-k}-t)\cdot\sum_{i=0}^{k-1}{\genfrac{[}{]}{0.0pt}{}{n-1-i}{n-k}}_{q}t^{i}\bigg)$ 
+
+ $\displaystyle=\gamma_{n-k}\bigg(\sum_{i=0}^{k-1}\bigg({\genfrac{[}{]}{0.0pt}{}{n-1-i}{n-k-1}}_{q}+q^{n-k}{\genfrac{[}{]}{0.0pt}{}{n-1-i}{n-k}}_{q}\bigg)t^{i}+t^{k}-\sum_{i=0}^{k-1}{\genfrac{[}{]}{0.0pt}{}{n-1-i}{n-k}}_{q}t^{i+1}\bigg)$ 
+
+ $\displaystyle=\gamma_{n-k}\bigg(\sum_{i=0}^{k-1}{\genfrac{[}{]}{0.0pt}{}{n-i}{n-k}}_{q}t^{i}+t^{k}-\sum_{i=0}^{k-1}{\genfrac{[}{]}{0.0pt}{}{n-1-i}{n-k}}_{q}t^{i+1}\bigg)$ 
+
+ $\displaystyle=\gamma_{n-k}{\genfrac{[}{]}{0.0pt}{}{n}{k}}_{q}.$ 
+
+ ∎ 
+
+ It remains to show that the sum $\sum_{T\in\mathrm{SSYT}((n-k,1^{k}),(1^{n}))}\psi_{T}(q,t)$ equals the formula of Proposition 6.12 . The content of $T$ being $(1^{n})$ , the entries of $T$ are pairwise distinct, so the first row is strictly increasing and $T(1,1)=1$ ; write 
+
+ $R=\{T(1,2),\ldots,T(1,n-k)\}\subseteq\{2,\ldots,n\}$ 
+
+ for the remaining entries of the first row, and $r_{1} 2.10 , 
+
+ $\displaystyle\psi_{T}(q,t)=[r_{1}-1]_{t}\cdot(q^{-1}t;q^{-1})_{n-k-1}\,q^{\binom{n-k}{2}}\cdot q^{\sum_{x\in R}(n+1-x)-\binom{n-k}{2}},$ 
+
+ so 
+
+ $\displaystyle\sum_{T\in\mathrm{SSYT}((n-k,1^{k}),(1^{n}))}\psi_{T}(q,t)$ 
+ $\displaystyle=\gamma_{n-k}\cdot\sum_{R\in\binom{[2,n]}{n-k-1}}[r_{1}-1]_{t}\,q^{\sum_{x\in R}(n+1-x)-\binom{n-k}{2}}$ 
+
+ $\displaystyle=\gamma_{n-k}\cdot\sum_{u\geq 0}t^{u}{\genfrac{[}{]}{0.0pt}{}{n-u-1}{n-k-1}}_{q}=C_{n,k},$ 
+
+ where the middle equality follows by writing $[r_{1}-1]_{t}=\sum_{u\leq r_{1}-2}t^{u}$ and using ( 2.2 ), and the last equality is Proposition 6.12 . 
+
+ This completes the proof of Theorem 6.1 . 
+
+ 7. Two-column shapes 
+
+ In this section we prove Theorem 1.3 , which says that Conjecture 1.2 holds when $\lambda_{1}\leq 2$ . 
+
+ By Proposition 4.5 , for $r,s,m,n\in\mathbb{Z}_{\geq 0}$ , with $r\geq m$ , 
+
+ $b_{(2^{r}1^{s}),(2^{m}1^{n})}(q,t)=b_{(2^{r-m}1^{s}),(1^{n})}(q,t),$ 
+
+ hence to prove that $b_{\lambda,\mu}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ when $\lambda_{1}\leq 2$ , it is enough to show that $b_{(2^{r}1^{s}),(1^{2r+s})}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ . We first compute the coefficient $b_{(2^{r}1^{s}),(1^{N})}(q,t)$ explicitly as an alternating sum ( Lemma 7.1 ). Next, we pair consecutive terms in the alternating sum and each pair is rewritten as a visibly positive part plus a remainder, and the remainder is shown to be positive at $q=t+1$ in Lemma 7.2 . 
+
+ Let 
+
+ $D^{(N)}_{j}(u)={\genfrac{[}{]}{0.0pt}{}{N}{j}}_{u}-{\genfrac{[}{]}{0.0pt}{}{N}{j-1}}_{u}.$ 
+
+ Lemma 7.1 . 
+
+ Let $r,s\in\mathbb{Z}_{\geq 0}$ and put $N=2r+s$ . Then 
+
+ $\displaystyle b_{(2^{r}1^{s}),(1^{N})}(q,t)=\sum_{j=0}^{r}(-1)^{r-j}\,t^{\binom{r-j+1}{2}}\,D_{j}^{(N)}(q)\,{\genfrac{[}{]}{0.0pt}{}{s+r-j}{r-j}}_{t}.$ 
+
+ Proof. 
+
+ By [ KRTW26 , pg. 11] 
+
+ $\displaystyle P_{(2^{r},1^{s})}(t)=\sum_{i=0}^{r}(-1)^{i}t^{\binom{i}{2}}\,\frac{1-t^{\,2i+s}}{1-t^{\,i+s}}\,{\genfrac{[}{]}{0.0pt}{}{i+s}{s}}_{t}\;e_{r-i}\,e_{r+s+i},$ 
+
+ (7.1) 
+
+ where if $i=s=0$ , the corresponding summand is $e_{r}^{2}$ .
+Re-index by $j=r-i$ gives 
+
+ $\displaystyle P_{(2^{r},1^{s})}(t)=\sum_{j=0}^{r}(-1)^{r-j}t^{\binom{r-j}{2}}\,\frac{1-t^{\,N-2j}}{1-t^{\,s+r-j}}\,{\genfrac{[}{]}{0.0pt}{}{s+r-j}{r-j}}_{t}\;e_{j}\,e_{N-j}.$ 
+
+ (7.2) 
+
+ From ( 5.3 ) 
+
+ $b_{(2^{r}1^{s}),(1^{N})}(q,t)=(q;q)_{N}\Bigl(\omega P_{(2^{r},1^{s})}(t)\Bigr)\!\left[\frac{1}{1-q}\right].$ 
+
+ We know [ Mac95 , Ch. I.2 Ex. 4] , 
+
+ $h_{n}\!\left[\frac{1}{1-q}\right]=\frac{1}{(q;q)_{n}}.$ 
+
+ Thus, 
+
+ $\displaystyle b_{(2^{r}1^{s}),(1^{N})}(q,t)=\sum_{j=0}^{r}(-1)^{r-j}t^{\binom{r-j}{2}}\,\frac{1-t^{\,N-2j}}{1-t^{\,s+r-j}}\,{\genfrac{[}{]}{0.0pt}{}{s+r-j}{r-j}}_{t}\,{\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}.$ 
+
+ (7.3) 
+
+ Denote the coefficients in ( 7.2 ) by $F_{j}(t)$ , i.e., 
+
+ $F_{j}(t):=(-1)^{r-j}t^{\binom{r-j}{2}}\,\frac{1-t^{\,N-2j}}{1-t^{\,s+r-j}}\,{\genfrac{[}{]}{0.0pt}{}{s+r-j}{r-j}}_{t}.$ 
+
+ Define 
+
+ $\displaystyle G_{j}(t):=(-1)^{r-j}\,t^{\binom{r-j+1}{2}}\,{\genfrac{[}{]}{0.0pt}{}{s+r-j}{r-j}}_{t},\qquad\text{for}\qquad 0\leq j\leq r,$ 
+
+ (7.4) 
+
+ and $G_{r+1}(t):=0$ .
+We claim that 
+
+ $\displaystyle F_{j}(t)=G_{j}(t)-G_{j+1}(t)\qquad\text{for }\qquad 0\leq j\leq r.$ 
+
+ (7.5) 
+
+ To prove ( 7.5 ), divide both sides by $(-1)^{r-j}t^{\binom{r-j}{2}}{\genfrac{[}{]}{0.0pt}{}{s+r-j-1}{r-j-1}}_{t}$ (valid for $j 
+
+ $\frac{{\genfrac{[}{]}{0.0pt}{}{s+r-j}{r-j}}_{t}}{{\genfrac{[}{]}{0.0pt}{}{s+r-j-1}{r-j-1}}_{t}}=\frac{1-t^{\,s+r-j}}{1-t^{\,r-j}},$ 
+
+ the left–hand side of ( 7.5 ) becomes 
+
+ $\frac{1-t^{\,N-2j}}{1-t^{\,s+r-j}}\cdot\frac{1-t^{\,s+r-j}}{1-t^{\,r-j}}=\frac{1-t^{\,N-2j}}{1-t^{\,r-j}}.$ 
+
+ The right–hand side becomes 
+
+ $t^{\,r-j}\cdot\frac{1-t^{\,s+r-j}}{1-t^{\,r-j}}+1=\frac{t^{\,r-j}-t^{N-2j}+1-t^{\,r-j}}{1-t^{\,r-j}}=\frac{1-t^{\,N-2j}}{1-t^{\,r-j}}.$ 
+
+ This proves ( 7.5 ). 
+
+ Inserting ( 7.5 ) into ( 7.3 ) gives 
+
+ $\displaystyle b_{(2^{r}1^{s}),(1^{N})}(q,t)$ 
+ $\displaystyle=\sum_{j=0}^{r}\bigl(G_{j}(t)-G_{j+1}(t)\bigr)\,{\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}$ 
+
+ $\displaystyle=\sum_{j=0}^{r}G_{j}(t)\,{\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}-\sum_{j=1}^{r+1}G_{j}(t)\,{\genfrac{[}{]}{0.0pt}{}{N}{j-1}}_{q}.$ 
+
+ Since $G_{r+1}(t)=0$ , we get 
+
+ $b_{(2^{r}1^{s}),(1^{N})}(q,t)=\sum_{j=0}^{r}G_{j}(t)\left({\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}-{\genfrac{[}{]}{0.0pt}{}{N}{j-1}}_{q}\right).$ 
+
+ Substituting the definition ( 7.4 ) of $G_{j}(t)$ yields the claimed formula.
+∎ 
+
+ Note that $\binom{r-j+2}{2}-\binom{r-j+1}{2}=r-j+1$ . Pairing consecutive terms from the top, with $j\equiv r\ (\mathrm{mod}\ 2)$ and $m:=r-j+1$ , we are led to consider 
+
+ $B_{j}:=D^{(N)}_{j}(q)\,{\genfrac{[}{]}{0.0pt}{}{s+m-1}{m-1}}_{t}-t^{m}\,D^{(N)}_{j-1}(q)\,{\genfrac{[}{]}{0.0pt}{}{s+m}{m}}_{t}.$ 
+
+ To prove $b_{(2^{r}1^{s}),(1^{N})}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ , we will show that each $B_{j}|_{q=t+1}\in\mathbb{Z}_{\geq 0}[t]$ . Note that if $r$ is odd, all terms of Lemma 7.1 are paired, and if $r$ is even, the unpaired $j=0$ term is $t^{\binom{r+1}{2}}D_{0}^{(N)}(q)\genfrac{[}{]}{0.0pt}{}{r+s}{r}_{t}=t^{\binom{r+1}{2}}\genfrac{[}{]}{0.0pt}{}{r+s}{r}_{t}\in\mathbb{Z}_{\geq 0}[t].$ 
+
+ We can write 
+
+ $\displaystyle B_{j}=t^{m}{\genfrac{[}{]}{0.0pt}{}{s+m}{m}}_{t}{\genfrac{[}{]}{0.0pt}{}{N}{j-2}}_{q}+E_{j},$ 
+
+ where 
+
+ $\displaystyle E_{j}={\genfrac{[}{]}{0.0pt}{}{s+m-1}{m-1}}_{t}{\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}-\bigg({\genfrac{[}{]}{0.0pt}{}{s+m-1}{m-1}}_{t}+t^{m}{\genfrac{[}{]}{0.0pt}{}{s+m}{m}}_{t}\bigg){\genfrac{[}{]}{0.0pt}{}{N}{j-1}}_{q},$ 
+
+ and note that 
+
+ $\displaystyle B_{j}-E_{j}=t^{m}{\genfrac{[}{]}{0.0pt}{}{s+m}{m}}_{t}{\genfrac{[}{]}{0.0pt}{}{N}{j-2}}_{q}\in\mathbb{Z}_{\geq 0}[q,t].$ 
+
+ Thus, to show that $B_{j}|_{q=t+1}\in\mathbb{Z}_{\geq 0}[t]$ , it is enough to show that each $E_{j}|_{q=t+1}\in\mathbb{Z}_{\geq 0}[t]$ . 
+
+ Recall from ( 2.2 ) that 
+
+ ${\genfrac{[}{]}{0.0pt}{}{s+m-1}{m-1}}_{t}=\sum_{S\in\binom{[s+m-1]}{m-1}}t^{\sigma(S)},\qquad\hbox{ where }\qquad\sigma(S)=\sum_{s\in S}s-\binom{\#S+1}{2}.$ 
+
+ There is a bijection 
+
+ $\displaystyle\Bigl\{(S,e)\;\Big|\;S\in\binom{[s+m-1]}{m-1},\ \max S 
+ $\displaystyle\longleftrightarrow\binom{[s+m]}{m},$ 
+
+ $\displaystyle(S,e)$ 
+ $\displaystyle\mapsto S\cup\{e\},$ 
+
+ and $m+\sigma(S\cup\{e\})-\sigma(S)=e$ . Therefore, 
+
+ $\displaystyle E_{j}=\sum_{S\in\binom{[s+m-1]}{m-1}}t^{\sigma(S)}\,T\big(N,j,\{M_{S}{+}1,\dots,s{+}m\}\big),$ 
+
+ (7.6) 
+
+ where 
+
+ $\displaystyle T(N,j,E):={\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}-{\genfrac{[}{]}{0.0pt}{}{N}{j-1}}_{q}\Big(1+\textstyle\sum_{e\in E}t^{e}\Big).$ 
+
+ (7.7) 
+
+ and $M_{S}=\max S$ (with the convention that $E=\{1,\ldots,s+m\}$ when $S$ is empty). 
+
+ To show that $E_{j}|_{q=t+1}\in\mathbb{Z}_{\geq 0}[t]$ it is enough to show that each summand in ( 7.6 ) is positive at $q=t+1$ , which is the next lemma. 
+
+ Lemma 7.2 . 
+
+ Suppose $N\geq 2j$ and $L\in\mathbb{Z}_{\geq 0}$ with $L\leq N-2j+1$ . Then for any $E\subseteq[1,L]$ , $T(N,j,E)|_{q=t+1}\in\mathbb{Z}_{\geq 0}[t]$ . 
+
+ Proof. 
+
+ Put $A_{E}(t)=1+\sum_{e\in E}t^{e}$ . Then 
+
+ $\displaystyle T(N,j,E)=\bigg({\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}-q^{N-2j+1}{\genfrac{[}{]}{0.0pt}{}{N}{j-1}}_{q}\bigg)+\big(q^{N-2j+1}-A_{E}(t)\big){\genfrac{[}{]}{0.0pt}{}{N}{j-1}}_{q}.$ 
+
+ Since $E\subseteq[1,L]$ , and $N-2j+1\geq L$ , $(1+t)^{N-2j+1}-A_{E}(t)\in\mathbb{Z}_{\geq 0}[t]$ . Thus the second term is in $\mathbb{Z}_{\geq 0}[t]$ at $q=t+1$ . The first term is 
+
+ $\displaystyle C_{N,j}(q):={\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}-q^{N-2j+1}{\genfrac{[}{]}{0.0pt}{}{N}{j-1}}_{q}=\dfrac{1-q^{N-2j+1}}{1-q^{N-j+1}}{\genfrac{[}{]}{0.0pt}{}{N}{j}}_{q}=\dfrac{[M-j+1]_{q}}{[M+1]_{q}}{\genfrac{[}{]}{0.0pt}{}{M+j}{j}}_{q},$ 
+
+ where $M=N-j\geq j$ . 
+
+ For a tableau $T$ with content $(1^{N})$ , the descent set $\mathrm{Des}(T)$ is the set of $i$ such that $i+1$ appears in a row strictly below $i$ in $T$ , and $\mathrm{maj}(T)=\sum_{i\in\mathrm{Des}(T)}i$ . The $q$ -hook formula [ Sta99 , Corollary 7.21.5] gives 
+
+ $\displaystyle\sum_{T\in\mathrm{SSYT}((M,j),(1^{M+j}))}q^{\mathrm{maj}(T)}=q^{j}\dfrac{(q;q)_{M+j}}{(q;q)_{j}(q;q)_{M-j}(q^{M-j+2};q)_{j}}=q^{j}\dfrac{[M-j+1]_{q}}{[M+1]_{q}}{\genfrac{[}{]}{0.0pt}{}{M+j}{j}}_{q},$ 
+
+ where $\mathrm{maj}$ is the major index statistic on tableaux. Note that the minimum possible $\mathrm{maj}$ in this case is $j$ , for the tableau 
+
+ Thisimplies C_N,j(q) ∈ Z _≥0[q] $,andhence$ C_N,j(t+1) ∈ Z _≥0[t] $.\qed\end@proof\par Thusweprovedthefollowingtheorem.\begin{theorem}Let $\lambda,\mu\in\mathrm{Par}$ with $\lambda_{1}\leq 2$. Then $b_{\lambda,\mu}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$.
+\end{theorem}\par\@proof Bythereductionatthebeginningofthissection,wemayassume$\lambda=(2^{r}1^{s})$and$\mu=(1^{N})$with$N=2r+s$.Writetheformulaof\autoref{lem:twocolumn}as\begin{aligned} b_{(2^{r}1^{s}),(1^{N})}(q,t)=\sum_{j=0}^{r}(-1)^{r-j}\,t^{\binom{r-j+1}{2}}\,D^{(N)}_{j}(q)\,{\genfrac{[}{]}{0.0pt}{}{r+s-j}{r-j}}_{t}.\end{aligned}Pairtheterms$j$and$j-1$for$j=r,r-2,r-4,\ldots$.Thepairindexedby$j$equals$t^{\binom{r-j+1}{2}}B_{j}$.Bythediscussionabove,$B_{j}=t^{m}\genfrac{[}{]}{0.0pt}{}{s+m}{m}_{t}\genfrac{[}{]}{0.0pt}{}{N}{j-2}_{q}+E_{j}$,wherethefirsttermisin$\mathbb{Z}_{\geq 0}[q,t]$and,at$q=t+1$,\begin{aligned} E_{j}|_{q=t+1}=\sum_{S\in\binom{[s+m-1]}{m-1}}t^{\sigma(S)}T\big(N,j,\{M_{S}+1,\ldots,s+m\}\big)\big|_{q=t+1}\in\mathbb{Z}_{\geq 0}[t]\end{aligned}by\autoref{lem:Tpos}appliedwith$L=s+m$(note$N-2j+1=2r+s-2j+1\geq r-j+1+s=L$since$j\leq r$).If$r$isodd,alltermsarepairedandwearedone.If$r$iseven,theunpaired$j=0$termis$t^{\binom{r+1}{2}}D_{0}^{(N)}(q)\genfrac{[}{]}{0.0pt}{}{r+s}{r}_{t}=t^{\binom{r+1}{2}}\genfrac{[}{]}{0.0pt}{}{r+s}{r}_{t}\in\mathbb{Z}_{\geq 0}[t]$,completingtheproof.\qed\end@proof\par\par$ 
+
+ 8. Some small cases 
+
+ In this section we record some coefficients $b_{\lambda,\mu}(q,t)$ for small shapes. All of them can be computed by using the monomial expansion formula and the triangularity of $P$ to peel off one coefficient at a time. 
+
+ By Remark 4.3 , infinite families in the stable range $\mu_{1}>\lambda_{2}$ reduce to a single computation. For instance, item (1) of Proposition 8.1 below for all $n\geq k+2$ is the single computation $b_{(k+2,k),(k+1,k,1)}(q,t)=(q-t)^{2}+(q-t)$ , and similarly for the other items. We skip the proofs which can be obtained as outlined above, the main purpose of these examples is to motivate the discussion on the possibility of term-by-term weights. 
+
+ Proposition 8.1 . 
+
+ (1) 
+
+ For $n\geq k+2$ , $k\geq 2$ , 
+
+ $b_{(n,k),(n-1,k,1)}(q,t)=(q-t)^{2}+(q-t).$ 
+
+ (2) 
+
+ For $n\geq k+2$ , $k\geq 3$ , 
+
+ $b_{(n,k,1),(n-1,k,1,1)}(q,t)=q(q-t)^{2}+(q-t)^{2}+q(q-t)+(q-t).$ 
+
+ Remark 8.2 . 
+
+ The hypothesis $k\geq 3$ in item (2) is necessary: for $k=2$ one has $b_{(n,2,1),(n-1,2,1,1)}(q,t)=(q-t)(q^{2}+2q-t^{2}-t+1)$ , which does not factor as in item (2). 
+
+ Remark 8.3 (Term-by-term weights) . 
+
+ The formulas of Proposition 8.1 are sums over tableaux, term by term, with the box weight of Theorem 1.1 : for each $T\in\mathrm{SSYT}(\lambda,\mu)$ , with 
+
+ $\displaystyle\psi_{T}(q,t)=\prod_{\begin{subarray}{c}x\in\lambda,\,\mathrm{coarm}(x)>0\\
+T(\mathrm{Left}(x)) 
+
+ one has $b_{\lambda,\mu}(q,t)=\sum_{T}\psi_{T}(q,t)$ , and moreover each tableau satisfies $\psi_{T}(q,0)=q^{\mathrm{ch}(T)}$ and $\psi_{T}(1,t)=\psi_{T}(t)$ individually. For instance, in item (1) the two tableaux in $\mathrm{SSYT}((k+2,k),(k+1,k,1))$ contribute $(q-t)^{2}$ and $(q-t)$ , and in item (2) the four tableaux in $\mathrm{SSYT}((k+2,k,1),(k+1,k,1,1))$ contribute $q(q-t)^{2}$ , $(q-t)^{2}$ , $q(q-t)$ and $(q-t)$ . This raises the question whether $\psi_{T}$ can be generalized to give a tableaux formula for $b_{\lambda,\mu}(q,t)$ for general shapes. 
+
+ By Definition 3.1 , one can compute $b_{\lambda,\mu}(q,t)$ as transition coefficients when expanding $Q^{\prime}_{\mu}(q)$ in the $Q^{\prime}(t)$ -basis. In terms of $Q^{\prime}$ one can show, using Proposition 4.2 and Proposition 4.5 , 
+
+ Proposition 8.4 . 
+
+ (1) 
+
+ For $n\geq 4$ , 
+
+ $\displaystyle Q^{\prime}_{(n-2,1^{2})}(q)$ 
+ $\displaystyle=(q^{2}-t)(q-t)Q^{\prime}_{(n)}(t)+(q-t)(q+1)Q^{\prime}_{(n-1,1)}(t)$ 
+
+ $\displaystyle\qquad+(q-t)Q^{\prime}_{(n-2,2)}(t)+Q^{\prime}_{(n-2,1^{2})}(t).$ 
+
+ (2) 
+
+ For $n\geq 6$ , 
+
+ $\displaystyle Q^{\prime}_{(n-3,1^{3})}(q)$ 
+ $\displaystyle=(q^{3}-t)(q^{2}-t)(q-t)Q^{\prime}_{(n)}(t)+(q^{2}+q+1)(q^{2}-t)(q-t)Q^{\prime}_{(n-1,1)}(t)$ 
+
+ $\displaystyle\qquad+(q^{2}+q+1)(q-t)^{2}Q^{\prime}_{(n-2,2)}(t)+(q^{2}+q+1)(q-t)Q^{\prime}_{(n-2,1,1)}(t)$ 
+
+ $\displaystyle\qquad+(q^{2}-t)(q-t)Q^{\prime}_{(n-3,3)}(t)+(q+t+1)(q-t)Q^{\prime}_{(n-3,2,1)}(t)$ 
+
+ $\displaystyle\qquad+Q^{\prime}_{(n-3,1^{3})}(t).$ 
+
+ (3) 
+
+ For $n\geq 3$ , 
+
+ $\displaystyle Q^{\prime}_{(n,2,1)}(q)$ 
+ $\displaystyle=q(q^{2}-t)(q-t)Q^{\prime}_{(n+3)}(t)+(q^{2}+q-t)(q-t)Q^{\prime}_{(n+2,1)}(t)$ 
+
+ $\displaystyle\qquad+(q-t+1)(q-t)Q^{\prime}_{(n+1,2)}(t)+(q-t)Q^{\prime}_{(n+1,1,1)}(t)$ 
+
+ $\displaystyle\qquad+(q-t)Q^{\prime}_{(n,3)}(t)+Q^{\prime}_{(n,2,1)}(t).$ 
+
+ Remark 8.5 . 
+
+ The coefficients in Proposition 8.4 are also tableaux sums term by term. In items (1) and (3), the plain box weight of Remark 8.3 works for every $\lambda$ . In item (2), the box weight works for every $\lambda$ except two coefficients: for $\lambda=(n-3,2,1)$ and $\lambda=(n-2,2)$ . For $\lambda=(n-3,2,1)$ we can set the weights as 
+
+ thisisconsistentwithourhooktableauxformula ( 6.3 ) afterdisregardingthetoprowofall 1 $.For$ λ = (n-2,2) $wecansettheweightstobe\begin{aligned} \psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle\cdots$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=(q-t)^{2},\\
+\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle\cdots$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=q(q-t)^{2},\\
+\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle\cdots$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=q^{2}(q-t)^{2}.\end{aligned}Thethreetableaux,ofcharges$  
+
+ $\scriptstyle 3$  
+
+ $\scriptstyle 2$  
+
+ $\scriptstyle 4$  
+
+   ​ ( q , t ) = ( q − t ) 2 , ψ 
+
+ $\scriptstyle 1$  
+
+ $\scriptstyle 4$  
+
+ $\scriptstyle 2$  
+
+ $\scriptstyle 3$  
+
+   ​ ( q , t ) = q ​ ( q − t ) 2 , ψ 
+
+ $\scriptstyle 1$  
+
+ $\scriptstyle 2$  
+
+ $\scriptstyle 3$  
+
+ $\scriptstyle 4$  
+
+   ​ ( q , t ) = q 2 ​ ( q − t ) 2 . ​ T ​ h ​ e ​ t ​ h ​ r ​ e ​ e ​ t ​ a ​ b ​ l ​ e ​ a ​ u ​ x , o ​ f ​ c ​ h ​ a ​ r ​ g ​ e ​ s wecansettheweightstobe\begin{aligned} \psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle\cdots$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=(q-t)^{2},\\
+\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle\cdots$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=q(q-t)^{2},\\
+\psi_{\hbox{$\vbox{\hbox{\vtop{\halign{&\opttoksa@YT={\font@YT}\getcolor@YT{\save@YT{\opttoksb@YT}}\nil@YT\getcolor@YT{\startbox@@YT\the\opttoksa@YT\the\opttoksb@YT}#\endbox@YT\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle\cdots$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 1$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 2$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 3$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}&\lower 0.31883pt\vbox{\kern 0.00002pt\kern 0.15941pt\hbox{\kern 0.31883pt\vbox to6.01608pt{\vss\hbox to5.69725pt{\hss$\scriptstyle 4$\hss}\vss}\kern-6.01608pt\vrule height=6.01608pt,width=0.31883pt\kern 5.69725pt\vrule height=6.01608pt,width=0.31883pt}\kern-0.15941pt\kern-6.01608pt\hrule width=6.33492pt,height=0.31883pt\kern 5.69725pt\hrule width=6.33492pt,height=0.31883pt}\cr}}\kern 888.12631pt}}$}}(q,t)=q^{2}(q-t)^{2}.\end{aligned}Thethreetableaux,ofcharges 2,3,4 $,contribute$ q^i(q-t)^2 $for$ i = 0,1,2 $respectively.Wedonotknowauniformweightrulethatcoversallofthesecasessimultaneously.\end{remark}\par Item(3)isthecase$ k=2 $of\autoref{thm:nk1}.\par$ 
+
+ 9. The expansion of $Q^{\prime}_{(n,k,1)}(q)$ 
+
+ In this section we prove a formula for the transition coefficients $b_{\lambda,(n,k,1)}(q,t)$ in the stable range. The proof is by using the Kostant partition formula ( 3.2 ). The formula generalizes item (3) of Proposition 8.4 , which is the case $k=2$ . 
+
+ Note that the expansion of $Q^{\prime}_{\mu}(q)$ in terms of $Q^{\prime}_{\lambda}(t)$ is done for the case when $\mu$ has at most two rows, since if $\mu$ is 2-row and $\lambda\geq\mu$ then $\lambda$ also has at most two rows, and by using Proposition 4.5 we can reduce it to $\lambda$ being a single row. So the first non-trivial case is when $\mu=(n,k,1)$ , which is the subject of the next theorem. 
+
+ Theorem 9.1 . 
+
+ Let $n\geq k+1\geq 3$ and $N=n+k+1$ . Then 
+
+ $\displaystyle Q^{\prime}_{(n,k,1)}(q)$ 
+ $\displaystyle=q^{k-1}(q^{2}-t)(q-t)\,Q^{\prime}_{(N)}(t)\;+\;q^{k-2}(q-t)(q^{2}+q-t)\,Q^{\prime}_{(N-1,1)}(t)$ 
+
+ $\displaystyle\quad+\sum_{j=2}^{k-1}q^{k-1-j}(q+1)(q-t)^{2}\,Q^{\prime}_{(N-j,j)}(t)\;+\;(q-t)(q-t+1)\,Q^{\prime}_{(n+1,k)}(t)$ 
+
+ $\displaystyle\quad+(q-t)\,Q^{\prime}_{(n,k+1)}(t)\;+\;\sum_{j=2}^{k}q^{k-j}(q-t)\,Q^{\prime}_{(N-j,\,j-1,\,1)}(t)\;+\;Q^{\prime}_{(n,k,1)}(t).$ 
+
+ Remark 9.2 . 
+
+ Every coefficient visibly belongs to $\mathbb{Z}_{\geq 0}[t]$ at $q=t+1$ , so Theorem 9.1 proves Conjecture 1.2 for $\mu=(n,k,1)$ with $n\geq k+1\geq 3$ . 
+
+ By [ Mac95 , Ch. III.2, Ex. 2] , for a sequence $\alpha=(\alpha_{1},\ldots,\alpha_{\ell})\in\mathbb{Z}^{\ell}$ , if
+ $\alpha_{\ell} 2.18 ) implies that $Q^{\prime}_{(\alpha,0)}(t)=Q^{\prime}_{\alpha}(t)$ . This combined with Proposition 2.2 gives the following. 
+
+ Lemma 9.3 . 
+
+ For $m\in\mathbb{Z}$ , 
+
+ $\displaystyle Q^{\prime}_{(m,0,1)}(t)=t\,Q^{\prime}_{(m,1)}(t),$ 
+
+ $\displaystyle Q^{\prime}_{(m,-1,1)}(t)=(t-1)\,Q^{\prime}_{(m)}(t),$ 
+
+ and 
+ $\displaystyle Q^{\prime}_{(m,-d,1)}(t)=0\quad\hbox{for }d\geq 2.$ 
+
+ Proof of Theorem 9.1 . 
+
+ By ( 3.2 ), 
+
+ $\displaystyle Q^{\prime}_{(n,k,1)}(q)=\sum_{(a,b,c)\in Q^{3}_{+}}\mathcal{P}((a,b,c);q,t)\,Q^{\prime}_{(n+a,\,k+b,\,1+c)}(t),$ 
+
+ (9.1) 
+
+ where $Q^{3}_{+}=\{(a,b,c)\in\mathbb{Z}^{3}\mid a\geq 0,\,a+b\geq 0,\,a+b+c=0\}$ is the positive part of the root lattice of type $A_{2}$ , and 
+
+ $\displaystyle\mathcal{P}((a,b,c);q,t)=\sum_{\kappa}(q-t)^{\#\kappa}q^{|\kappa|-\#\kappa},$ 
+
+ the sum running over Kostant partitions $\kappa$ of $(a,b,c)$ . The positive roots are $\alpha_{1}=\varepsilon_{1}-\varepsilon_{2},\alpha_{2}=\varepsilon_{2}-\varepsilon_{3},\alpha_{12}=\varepsilon_{1}-\varepsilon_{3}$ . 
+
+ Only the terms with $c\in\{0,-1\}$ survive in ( 9.1 ). We compute the corresponding Kostant partition polynomials. 
+
+ The case $c=0$ . Then $b=-a$ and $\nu=a(\varepsilon_{1}-\varepsilon_{2})$ has the unique Kostant partition $\kappa=a\alpha_{1}+0\alpha_{12}+0\alpha_{2}$ , so, writing $w_{a}=\mathcal{P}((a,-a,0);q,t)$ , 
+
+ $\displaystyle w_{a}=\begin{cases}1,&\hbox{ if }a=0,\\
+(q-t)q^{a-1},&\hbox{ if }a\geq 1.\end{cases}$ 
+
+ The composition is $(n+a,k-a,1)$ . For $0\leq a\leq k-1$ it is a partition. For $a\geq k$ we apply Lemma 9.3 : only $a=k$ and $a=k+1$ survive, contributing $t\,Q^{\prime}_{(n+k,1)}(t)$ and $(t-1)\,Q^{\prime}_{(n+k+1)}(t)$ respectively. Hence this case contributes 
+
+ $\displaystyle\sum_{a=0}^{k-1}w_{a}\,Q^{\prime}_{(n+a,\,k-a,\,1)}(t)\;+\;t\,w_{k}\,Q^{\prime}_{(n+k,1)}(t)\;+\;(t-1)\,w_{k+1}\,Q^{\prime}_{(n+k+1)}(t).$ 
+
+ The case $c=-1$ . Then $b=1-a$ . The Kostant partitions of $\nu=(a,1-a,-1)$ are $\kappa=a\alpha_{1}+0\alpha_{12}+1\alpha_{2}$ , and additionally $\kappa=(a-1)\alpha_{1}+1\alpha_{12}+0\alpha_{2}$ when $a\geq 1$ : solving $\nu=\alpha(\varepsilon_{1}-\varepsilon_{2})+\beta(\varepsilon_{1}-\varepsilon_{3})+\gamma(\varepsilon_{2}-\varepsilon_{3})$ gives $\beta=a-\alpha$ , $\gamma=1-a+\alpha$ , which is nonnegative exactly for $\alpha\in\{a-1,a\}$ (and $\alpha=0$ when $a=0$ ). Therefore, writing $\widetilde{w}_{a}=\mathcal{P}((a,1-a,-1);q,t)$ , 
+
+ $\displaystyle\widetilde{w}_{a}=\begin{cases}q-t,&\hbox{ if }a=0,\\
+(q-t)^{2}+(q-t),&\hbox{ if }a=1,\\
+(q-t)^{2}q^{a-1}+(q-t)^{2}q^{a-2},&\hbox{ if }a\geq 2.\end{cases}$ 
+
+ Since $Q^{\prime}_{(n+a,k+1-a,0)}(t)=Q^{\prime}_{(n+a,\,k+1-a)}(t)$ , which vanishes for $a\geq k+2$ , this case contributes 
+
+ $\displaystyle\sum_{a=0}^{k+1}\widetilde{w}_{a}\,Q^{\prime}_{(n+a,\,k+1-a)}(t).$ 
+
+ Now collect terms; set $N=n+k+1$ and reindex the two-row terms by the second entry $j=k+1-a$ . The three-row terms $Q^{\prime}_{(n+a,k-a,1)}(t)$ for $0\leq a\leq k-1$ have coefficients $w_{a}=q^{k-j}(q-t)$ with $j=k+1-a$ (and $1$ for $a=0$ ), matching the last line of the claimed formula. We list the coefficients of the remaining terms. 
+
+ (i) 
+
+ Coefficient of $Q^{\prime}_{(n,k+1)}(t)$ ( $j=k+1$ , $a=0$ ) is $\widetilde{w}_{0}=q-t$ . 
+
+ (ii) 
+
+ Coefficient of $Q^{\prime}_{(n+1,k)}(t)$ ( $j=k$ , $a=1$ ) is $\widetilde{w}_{1}=(q-t)(q+1-t)$ . 
+
+ (iii) 
+
+ Coefficient of $Q^{\prime}_{(N-j,j)}(t)$ for $2\leq j\leq k-1$ (i.e., $2\leq a\leq k-1$ ) is $\widetilde{w}_{a}=(q+1)(q-t)^{2}q^{a-2}=q^{k-1-j}(q+1)(q-t)^{2}$ . 
+
+ (iv) 
+
+ Coefficient of $Q^{\prime}_{(N-1,1)}(t)$ ( $j=1$ , $a=k$ ) is 
+
+ $\displaystyle\widetilde{w}_{k}+t\,w_{k}=(q+1)(q-t)^{2}q^{k-2}+tq^{k-1}(q-t)=q^{k-2}(q-t)(q^{2}+q-t).$ 
+
+ (v) 
+
+ Coefficient of $Q^{\prime}_{(N)}(t)$ ( $j=0$ , $a=k+1$ ) is 
+
+ $\displaystyle\widetilde{w}_{k+1}+(t-1)\,w_{k+1}=(q+1)(q-t)^{2}q^{k-1}+(t-1)(q-t)q^{k}=q^{k-1}(q-t)(q^{2}-t).$ 
+
+ This accounts for all terms of ( 9.1 ), and the result is exactly the claimed formula.
+∎ 
+
+ Remark 9.4 . 
+
+ From the theorem, here also we can write 
+
+ $b_{\lambda,(n,k,1)}(q,t)=\sum_{T\in\mathrm{SSYT}(\lambda,(n,k,1))}\psi_{T}(q,t),$ 
+
+ (9.2) 
+
+ for $\lambda\vdash n+k+1$ and $n\geq k+1\geq 3$ , where 
+
+ $\psi_{T}(q,t)=\prod_{\begin{subarray}{c}x\in\lambda,\ \mathrm{coarm}(x)>0\\
+T(\mathrm{Left}(x)) 
+
+ (9.3) 
+
+ 10. Open questions 
+
+ We collect the open problems raised in this paper. 
+
+ (1) 
+
+ Prove Conjecture 1.2 : $b_{\lambda,\mu}(t+1,t)\in\mathbb{Z}_{\geq 0}[t]$ for all $\lambda,\mu$ . 
+
+ (2) 
+
+ Is there a weight $\psi_{T}(q,t)$ on semistandard Young tableaux of general shape such that $\sum_{T\in\mathrm{SSYT}(\lambda,\mu)}\psi_{T}(q,t)=b_{\lambda,\mu}(q,t)$ , with $\psi_{T}(q,0)=q^{\mathrm{ch}(T)}$ and $\psi_{T}(1,t)=\psi_{T}(t)$ for each $T$ ? Theorem 1.1 solves this for hook shapes and we gather more evidence in § 8 , § 9 . 
+
+ (3) 
+
+ Alexandersson and Sulzgruber [ AS22 ] give a combinatorial formula for $b_{\lambda,\mu}(t+1,1)$ ; generalize it to $b_{\lambda,\mu}(t+n,n)$ , which is positive by Theorem 3.4 . 
+
+ Acknowledgements 
+
+ This project was carried out as part of the PACE 2026 workshop at Peking University organized by Yibo Gao. A.B. thanks S. Viswanath and Per Alexandersson for initial discussions regarding Conjecture 1.2 . 
+
+ AI use declaration 
+
+ LLMs were used for finding many of the proofs and editing the paper. ChatGPT 5.6 Sol was used to find the proof of Proposition 4.2 , and proofs of Theorem 6.1 , , Theorem 9.1 were assisted by Kimi K3. All the results and proofs are verified by the authors and all the explicit coefficients are checked in SageMath . 
+
+ References 
+
+ [Ale21] 
+
+Per Alexandersson.
+
+ LLT polynomials, elementary symmetric functions and melting
+lollipops.
+
+ J. Algebr. Comb. , 53(2):299–325, 2021.
+
+ [AS22] 
+
+Per Alexandersson and Robin Sulzgruber.
+
+ A combinatorial expansion of vertical-strip LLT polynomials in the
+basis of elementary symmetric functions.
+
+ Adv. Math. , 400:58, 2022.
+
+ Id/No 108256.
+
+ [Bha23] 
+
+Aritra Bhattacharya.
+
+ Haglund’s positivity conjecture for multiplicity one pairs.
+
+ Sémin. Lothar. Comb. , 87:article b87b, 20, 2023.
+
+ [Bha24a] 
+
+Aritra Bhattacharya.
+
+ Haglund’s Conjecture and Clebsch–Gordan Rule for Macdonald
+Polynomials .
+
+ PhD thesis, Homi Bhabha National Institute, Chennai, India, April
+2024.
+
+ IMSc Theses/Dissertations, HBNI Th241.
+
+ [Bha24b] 
+
+Aritra Bhattacharya.
+
+ The monomial expansion formula for Hall-Littlewood
+ $P$ -polynomials, 
+ https://arxiv.org/abs/2407.14652 , 2024.
+
+ [BZ90] 
+
+A. D. Berenshteĭn and A. V. Zelevinskiĭ.
+
+ When is the multiplicity of a weight equal to $1$ ?
+
+ Funktsional. Anal. i Prilozhen. , 24(4):1–13, 96, 1990.
+
+ [Car98] 
+
+Joaquin O. Carbonara.
+
+ A combinatorial interpretation of the inverse $t$ -Kostka matrix.
+
+ volume 193, pages 117–145. 1998.
+
+ Selected papers in honor of Adriano Garsia (Taormina, 1994).
+
+ [Hai99] 
+
+Mark Haiman.
+
+ Macdonald polynomials and geometry.
+
+ In New perspectives in algebraic combinatorics , pages 207–254.
+Cambridge: Cambridge University Press, 1999.
+
+ [KRTW26] 
+
+Shashank Kanade, Matthew C. Russell, Shunsuke Tsuchioka, and S. Ole Warnaar.
+
+ Remarks on the conjectures of Capparelli, Meurman, Primc and
+Primc.
+
+ Preprint, arXiv:2404.03851 [math.CO] (2026), 2026.
+
+ [Las05] 
+
+Alain Lascoux.
+
+ Adding $\pm 1$ to the argument of a Hall-Littlewood
+polynomial.
+
+ Sémin. Lothar. Comb. , 54:b54n, 17, 2005.
+
+ [Lot11] 
+
+M. Lothaire.
+
+ Algebraic combinatorics on words. With preface by Jean
+Berstel and Dominique Perrin. , volume 90 of Encycl. Math. Appl. 
+
+ Cambridge: Cambridge University Press, reprint of the 2002 hardback
+ed. edition, 2011.
+
+ [LS78] 
+
+Alain Lascoux and Marcel-Paul Schützenberger.
+
+ Sur une conjecture de H. O. Foulkes.
+
+ C. R. Acad. Sci., Paris, Sér. A , 286:323–324, 1978.
+
+ [Mac95] 
+
+I. G. Macdonald.
+
+ Symmetric functions and Hall polynomials .
+
+ Oxford Mathematical Monographs. The Clarendon Press, Oxford
+University Press, New York, second edition, 1995.
+
+ With contributions by A. Zelevinsky, Oxford Science Publications.
+
+ [Mak] 
+
+Igor Makhlin.
+
+ On a positivity property of Hall–Littlewood polynomials.
+
+ MathOverflow.
+
+ URL:https://mathoverflow.net/q/190646 (version: 2014-12-17).
+
+ [Mel20] 
+
+Anton Mellit.
+
+ Poincaré polynomials of character varieties, Macdonald
+polynomials and affine Springer fibers.
+
+ Ann. Math. (2) , 192(1):165–228, 2020.
+
+ [Sta99] 
+
+Richard P. Stanley.
+
+ Enumerative combinatorics. Volume 2 , volume 62 of Camb.
+Stud. Adv. Math. 
+
+ Cambridge: Cambridge University Press, 1999.
+
+ [Zab98] 
+
+Michael Zabrocki.
+
+ On the Action of the Hall–Littlewood Vertex Operator .
+
+ PhD thesis, University of California, San Diego, 1998.
+
+ Ph.D. dissertation.
+
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+
+ L
+ A 
+ T
+ E 
+
+ xml 
+
+ .
+
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+
+ Click the "Report Issue" ( 
+
+ ) button, located in the page header. 
+
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+

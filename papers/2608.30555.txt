@@ -1,0 +1,2881 @@
+Second Order Zarankiewicz Number
+Johan L¨ofberg∗
+Liqun Qi†
+September 15, 2026
+Abstract
+We introduce the second order Zarankiewicz number z2(m, n) for irreducible doubly
+simple biquadratic forms with |E1| = z(m, n), together with the intermediate recursive-line
+and signed parameters zRL(m, n) and zSL(m, n). They satisfy the unconditional hierarchy
+BSR(m, n) ≥z2(m, n) ≥zSL(m, n) ≥zRL(m, n) ≥zwL(m, n) ≥z(m, n),
+where zRL is defined by the strengthened recursive rectangle criterion (RW3+) together
+with the conditions (S) and C4-freeness of G1, and zSL is defined by the signed criterion
+(RW3±). We show that (RW3+) is sound and strictly weaker than the literal weak cross-cell
+test (W3) on the weak-admissible class, and that (RW3±) is likewise sound. At the smallest
+four-column cases we obtain
+z2(5, 4) = zSL(5, 4) = zRL(5, 4) = 13 > 12 = zwL(5, 4),
+and
+z2(6, 4) = zSL(6, 4) = zRL(6, 4) = 16 > 14 = zwL(6, 4).
+In three columns this yields
+z2(m, 3) = zRL(m, 3) = 2m
+for all m ≥3,
+with strict separation from zwL(m, 3) for every m ≥10, and exact gap ⌊(m −3)/3⌋for
+m ≥16. Further finite computations give zRL(5, 5) = 17, zRL(7, 4) = 19, and zRL(7, 7) ≥
+32 > 28 = zwL(7, 7). Along N = 2p with p an odd prime, we obtain the cubic asymptotic
+separation
+z2
+N
+2
+
+, N
+
+−zwL
+N
+2
+
+, N
+
+≥
+ 1
+16 −o(1)
+
+N3.
+For the exceptional incidence case p = 3 we prove zSL(15, 6) = z2(15, 6) = 60. Concurrent
+work of Chen and Chen, using the recursive-line definition introduced here, incorporates
+the finite recursive-line values of this manuscript and establishes further exact four-column
+values together with an eventual formula for all m ≥15. The conjectural equality z2 = zRL
+is supported by the exact two-column, three-column, four-column, and odd-prime incidence
+families.
+Keywords: biquadratic form; sum of squares; SOS rank; Zarankiewicz number; second
+order Zarankiewicz number; irreducible doubly simple form; C4-free graph
+MSC: 14P10; 05C35; 11E25; 15A69; 90C22
+∗Division of Automatic Control, Link¨oping University, Sweden. (johan.lofberg@liu.se)
+†Jiangsu Provincial Scientific Research Center of Applied Mathematics, Nanjing 211189, China. Depart-
+ment of Applied Mathematics, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong.
+(maqilq@polyu.edu.hk)
+1
+arXiv:2608.30555v3  [math.CO]  13 Sep 2026
+
+
+--- PAGE ---
+
+1
+Introduction
+The study of biquadratic forms and their sum-of-squares (SOS) representations has deep connec-
+tions to both algebraic geometry [5] and extremal combinatorics [1]. For an m × n biquadratic
+form
+P(x, y) =
+m
+X
+i,k=1
+n
+X
+j,l=1
+aijklxixkyjyl,
+with symmetry conditions aijkl = akjil = aklij, the SOS rank SOS(P) is the minimum number of
+squares needed in an SOS decomposition. The biquadratic SOS rank BSR(m, n) is the maximum
+SOS rank among all m × n SOS biquadratic forms [12, 13].
+A remarkable connection between SOS rank and extremal graph theory was established in
+[12]: for every C4-free bipartite graph G1 = (S, T, E1), the associated doubly simple biquadratic
+form
+PG(x, y) =
+X
+(i,j)∈E1
+x2
+i y2
+j +
+X
+(i,j;k,l)∈E2
+(xiyj + xkyl)2
+has SOS rank at most |E1| + |E2|. When the graph satisfies certain admissibility conditions, this
+form is irreducible, meaning SOS(PG) = |E1| + |E2|. This led to the definition of the limited
+augmented Zarankiewicz number zL(m, n) [12] and, more recently, the weak limited augmented
+Zarankiewicz number zwL(m, n) [13].
+The weak framework relaxes the original admissibility conditions by replacing the original
+Condition 2 with two weaker requirements: acyclicity of the dependency graph of nondegenerate
+2-edges (with complementary 2-cycles allowed), and a local prohibition that the two opposite cells
+of a nondegenerate 2-edge cannot both be 1-edges. Condition 3 is replaced by the requirement
+that every vertex-disjoint pair with at least one 2-edge has an unoccupied opposite cell [13].
+However, these weak conditions, while sufficient for irreducibility, are not necessary. There exist
+irreducible doubly simple forms that violate the weak conditions, particularly (W3). These forms
+achieve irreducibility through a more subtle mechanism: recursive propagation of orthogonality
+through coefficient identities, rather than through literal unoccupied cells.
+In this paper, we introduce the second order Zarankiewicz number z2(m, n) to capture exactly
+this algebraic phenomenon. We define it as the maximum SOS rank of an m×n irreducible doubly
+simple biquadratic form with |E1| = z(m, n). We also introduce the intermediate recursive-line
+parameter zRL(m, n) obtained by imposing (S), C4-freeness of G1, and the strengthened recursive
+rectangle test (RW3+). The unconditional hierarchy is
+BSR(m, n) ≥z2(m, n) ≥zSL(m, n) ≥zRL(m, n) ≥zwL(m, n) ≥z(m, n),
+where the signed parameter zSL is defined later by the criterion (RW3±). The results of this
+paper show that both zRL and z2 can be strictly larger than zwL. In two columns, however,
+everything collapses to the exact identity
+BSR(m, 2) = z2(m, 2) = zRL(m, 2) = z(m, 2) = m + 1
+for every m.
+Our main contributions are these.
+• We formalize recursive orthogonality propagation by the intrinsic closure (RW3) and its
+strengthened version (RW3+), and prove that (RW3+) is sound and strictly weaker than
+the literal weak cross-cell test (W3) on the weak-admissible class.
+2
+
+
+--- PAGE ---
+
+• We prove the first exact four-column equalities beyond the weak framework:
+z2(5, 4) = zSL(5, 4) = zRL(5, 4) = 13 > 12 = zwL(5, 4),
+z2(6, 4) = zSL(6, 4) = zRL(6, 4) = 16 > 14 = zwL(6, 4).
+Concurrent work of Chen and Chen [4], using the recursive-line definition introduced here,
+incorporates the finite recursive-line values obtained in this manuscript and establishes
+further exact values and an eventual four-column formula. Hence the weak admissibility
+conditions are sufficient but not necessary for irreducibility, while the recursive-line parameter
+remains exact in both cases.
+• We show that the recursive-line parameter can also improve on the weak framework in the
+three-column regime and at the standard 7 × 7 benchmark. In particular,
+z2(m, 3) = zRL(m, 3) = 2m
+for all m ≥3,
+with strict inequality over the exact weak values for every m ≥10; for m ≥16 the exact
+gap is ⌊(m −3)/3⌋by [14], and
+zRL(7, 7) ≥32 > 28 = zwL(7, 7).
+• Exhaustive searches with independent exact verifiers establish zRL(5, 5) = 17 and zRL(7, 4) =
+19. Explicit witnesses and complete search records are available in the accompanying
+repository.
+• Along the odd-prime subsequence of the complete-graph incidence family we prove the cubic
+asymptotic separation
+z2
+N
+2
+
+, N
+
+−zwL
+N
+2
+
+, N
+
+≥
+ 1
+16 −o(1)
+
+N 3,
+so the gap between the second-order and weak frameworks persists in infinite families.
+• We introduce the signed recursive criterion (RW3±) and the signed parameter zSL. In
+particular, for the exceptional incidence case p = 3 we prove
+zSL(15, 6) = z2(15, 6) = 60.
+2
+Preliminaries
+2.1
+Biquadratic Forms and SOS Rank
+Let P(x, y) be an m × n biquadratic form. We say P is positive semidefinite (PSD) if P(x, y) ≥0
+for all x ∈Rm, y ∈Rn. It is a sum of squares (SOS) if there exist bilinear forms f1, . . . , fr such
+that
+P(x, y) =
+r
+X
+t=1
+ft(x, y)2.
+The minimum such r is the SOS rank SOS(P). The biquadratic SOS rank BSR(m, n) is the
+maximum SOS rank among all m × n SOS biquadratic forms [12, 13].
+3
+
+
+--- PAGE ---
+
+2.2
+Augmented Bipartite Graphs
+Let G1 = (S, T, E1) be an m × n bipartite graph with S = [m], T = [n]. An augmented bipartite
+graph G = (S, T, E1 ∪E2) adds a set E2 of 2-edges. A 2-edge (i, j; k, l) has halves (i, j) and (k, l).
+It is:
+• nondegenerate if i̸ = k and j̸ = l,
+• row-degenerate if i = k and j̸ = l,
+• column-degenerate if i̸ = k and j = l.
+Two nondegenerate 2-edges are complementary if they are the two diagonals of one genuine
+rectangle. An augmented bipartite graph is limited if |E1| = z(m, n). The simplicity condition
+(S) requires that no cell is used by more than one edge.
+The associated doubly simple biquadratic form is
+PG(x, y) =
+X
+(i,j)∈E1
+x2
+i y2
+j +
+X
+(i,j;k,l)∈E2
+(xiyj + xkyl)2.
+(1)
+We say PG is irreducible if SOS(PG) = |E1| + |E2|.
+2.3
+Weak Admissibility
+We recall the weak admissibility conditions from [13], with the simplicity condition (S) made
+explicit.
+For a nondegenerate 2-edge e = (i, j; k, l), its two opposite cells are (i, l) and (k, j). For any
+selected edge e, let R(e) and C(e) denote the sets of row and column indices appearing in its
+support. For two vertex-disjoint selected edges e, f, define the opposite-cell set by
+O(e, f) =
+R(e) × C(f)
+
+∪
+R(f) × C(e)
+
+,
+with repetitions suppressed. The weak cross-cell test (W3) asks that, whenever two selected edges
+are vertex-disjoint and at least one is a 2-edge, the set O(e, f) contain an unoccupied cell.
+The dependency graph of the nondegenerate selected 2-edges has a directed edge e →e′ if
+both opposite cells of e are occupied and one of them is a half of e′. In checking (W2), each
+mutually complementary pair is first contracted to one vertex, so the internal complementary
+2-cycle disappears rather than becoming a self-loop.
+Definition 2.1 (Weak generalized C4-cycle). An augmented bipartite graph G = (S, T, E1 ∪E2)
+contains a weak generalized C4-cycle if any of the following holds:
+• (S) The graph is not simple, i.e., some cell is used by more than one edge;
+• (W1) The 1-edge graph G1 contains a classical C4;
+• (W2) After every mutually complementary pair of nondegenerate 2-edges is contracted to
+one vertex, the resulting dependency graph contains a directed cycle;
+• (W2’) There exists a nondegenerate 2-edge (i, j; k, l) such that both opposite cells (i, l) and
+(k, j) are 1-edges;
+4
+
+
+--- PAGE ---
+
+• (W3) There exists a vertex-disjoint pair of edges where at least one edge is a 2-edge, for
+which every cell in the corresponding opposite-cell set O(e, f) is occupied.
+If none of these occurs, G is called weak admissible. If |E1| = z(m, n), we call G a limited
+augmented bipartite graph.
+The weak limited augmented Zarankiewicz number zwL(m, n) is the maximum total number of
+edges |E1|+|E2| over all weak admissible limited augmented bipartite graphs with |E1| = z(m, n),
+where z(m, n) is the classical Zarankiewicz number [3, 7, 9, 11, 15, 16].
+3
+The Second Order Zarankiewicz Number
+3.1
+Definition
+Definition 3.1 (Second Order Zarankiewicz number). The second order Zarankiewicz number
+z2(m, n) is the maximum SOS rank of an m × n irreducible doubly simple biquadratic form (1)
+with |E1| = z(m, n).
+Equivalently,
+z2(m, n) = max
+
+|E1| + |E2| : |E1| = z(m, n), G satisfies (S),
+G1 is C4-free, PG is irreducible
+	
+,
+where G = (S, T, E1 ∪E2) is a limited augmented bipartite graph.
+Proposition 3.2 (Universal cell bound). For every irreducible limited doubly simple form PG on
+an m × n grid,
+SOS(PG) = |E1| + |E2| ≤
+mn + z(m, n)
+2
+
+.
+Proof. If four 1-edges occupy one rectangle, write the corresponding monomials so that (a, d) and
+(b, c) are the two diagonals. Since ad = bc,
+a2 + b2 + c2 + d2 = (a + d)2 + (b −c)2,
+so the displayed decomposition is reducible. Hence irreducibility forces E1 to be C4-free, and
+therefore |E1| ≤z(m, n). Simplicity gives |E1| + 2|E2| ≤mn. Combining these inequalities,
+2(|E1| + |E2|) = |E1| + (|E1| + 2|E2|) ≤z(m, n) + mn.
+Taking floors gives the stated bound.
+Corollary 3.3. For all m, n ≥2,
+z2(m, n) ≤
+mn + z(m, n)
+2
+
+.
+If m ≥
+n
+2
+
+, then z(m, n) = m +
+n
+2
+
+by [6], so
+z2(m, n) ≤
+$
+(n + 1)m +
+n
+2
+
+2
+%
+.
+In particular, for m ≥3,
+z2(m, 3) ≤2m + 1.
+Proof. This is immediate from Proposition 3.2, since every form counted by z2(m, n) is an
+irreducible limited doubly simple form with |E1| = z(m, n).
+5
+
+
+--- PAGE ---
+
+3.2
+The Hierarchy
+We first record the basic inequalities between the classical, weak, and second-order parameters.
+Theorem 3.4. For all m, n ≥2,
+BSR(m, n) ≥z2(m, n) ≥zwL(m, n) ≥z(m, n).
+Proof.
+1. BSR(m, n) ≥z2(m, n), since irreducible doubly simple forms are a subclass of SOS
+biquadratic forms.
+2. z2(m, n) ≥zwL(m, n), by the main theorem of [13].
+3. zwL(m, n) ≥z(m, n), since every extremal C4-free graph with E2 = ∅is weak admissible.
+Theorem 3.5 (Exact three-column upper bound). For every m ≥3,
+z2(m, 3) ≤2m.
+Proof. Let PG be any form counted by z2(m, 3). Then PG is irreducible, limited, and doubly
+simple, with
+|E1| = z(m, 3) = m + 3
+by ˇCul´ık’s formula. Thus the number of cells outside E1 is
+3m −(m + 3) = 2m −3,
+which is odd. Every selected 2-edge occupies exactly two such cells, and simplicity prevents
+overlaps, so at least one cell remains unoccupied. If some column contains h ≥1 holes, then at
+most m −h displayed squares can touch that column, while the remaining displayed squares form
+an m × 2 SOS biquadratic form after deleting it. Hence
+SOS(PG) ≤m −h + BSR(m, 2) = 2m + 1 −h ≤2m,
+using the exact two-column formula BSR(m, 2) = m + 1 from [12]. Since PG is irreducible,
+|E1| + |E2| = SOS(PG) ≤2m.
+Taking the maximum over all irreducible limited doubly simple m × 3 forms proves the claim.
+3.3
+The weak value at (5,4)
+Proposition 3.6.
+zwL(5, 4) = 12.
+Proof. We first show the lower bound zwL(5, 4) ≥12 by an explicit weak admissible construction.
+Let
+E1 = {(1, 3), (1, 4), (2, 2), (2, 4), (3, 2), (3, 3), (4, 1), (4, 4), (5, 1), (5, 3)}
+and
+E2 = {(3, 1; 3, 4), (4, 2; 5, 2)}.
+6
+
+
+--- PAGE ---
+
+Then |E1| = 10 = z(5, 4) and |E2| = 2, so the total number of edges is 12.
+The 1-edge graph is C4-free: its column supports are
+C1 = {4, 5},
+C2 = {2, 3},
+C3 = {1, 3, 5},
+C4 = {1, 2, 4},
+and every pair of these sets intersects in at most one row. Thus (W1) does not occur. Both
+2-edges are degenerate, so (W2) and (W2′) are vacuous.
+It remains to check (W3). For the row-degenerate edge (3, 1; 3, 4), the only vertex-disjoint
+edges are
+(1, 3), (2, 2), (5, 3), (4, 2; 5, 2),
+and their opposite-cell sets contain the empty cells (1, 1), (2, 1), (5, 4), and (5, 4), respectively.
+For the column-degenerate edge (4, 2; 5, 2), the additional vertex-disjoint 1-edges are
+(1, 3), (1, 4), (2, 4), (3, 3),
+and their opposite-cell sets contain the empty cells (1, 2), (1, 2), (5, 4), and (4, 3), respectively.
+Hence every vertex-disjoint pair with at least one 2-edge has an unoccupied opposite cell, so (W3)
+also holds. Therefore this graph is weak admissible, and zwL(5, 4) ≥12.
+For the upper bound, suppose G = (S, T, E1 ∪E2) is weak admissible with |E1| = z(5, 4) = 10
+and |E1| + |E2| ≥13. Then |E2| ≥3. Since weak admissibility is preserved when 2-edges are
+deleted, it is enough to exclude the case |E2| = 3.
+Up to row and column permutations, there are exactly three extremal C4-free 5 × 4 graphs
+with 10 ordinary edges. For each representative E1, there are
+10
+6
+
+· 15 = 3150
+ways to choose three pairwise disjoint 2-edges on the ten cells outside E1: first choose the six
+used cells, then pair them into three unordered pairs. An exact exhaustive computation rejects
+all 9450 candidates. The search and its complete rejection records are available in [10]. Therefore
+no weak admissible configuration with |E2| ≥3 exists, so zwL(5, 4) ≤12.
+Combining the lower and upper bounds gives zwL(5, 4) = 12.
+3.4
+The Gap: z2(5, 4) > zwL(5, 4)
+The following theorem establishes a strict separation in the hierarchy.
+Theorem 3.7.
+z2(5, 4) > zwL(5, 4).
+Specifically,
+z2(5, 4) ≥13 > 12 = zwL(5, 4).
+Proof. We exhibit an explicit 5 × 4 irreducible doubly simple form with SOS rank 13.
+Let
+E1 = {(1, 2), (1, 3), (1, 4), (2, 1), (2, 2), (3, 4), (4, 1), (4, 4), (5, 1), (5, 3)}.
+This is an extremal C4-free graph with |E1| = 10 = z(5, 4).
+Let
+E2 = {(3, 1; 4, 2), (5, 2; 3, 3), (4, 3; 2, 4)}.
+7
+
+
+--- PAGE ---
+
+All three 2-edges are nondegenerate and use six distinct cells. The total number of edges is 13.
+The associated doubly simple biquadratic form is
+PG(x, y) =x2
+1(y2
+2 + y2
+3 + y2
+4) + x2
+2(y2
+1 + y2
+2) + x2
+3y2
+4
++ x2
+4(y2
+1 + y2
+4) + x2
+5(y2
+1 + y2
+3)
++ (x3y1 + x4y2)2 + (x5y2 + x3y3)2 + (x4y3 + x2y4)2.
+Immediately, SOS(PG) ≤13 from the defining representation.
+To show irreducibility, we use a vector argument. Suppose PG has an SOS representation with
+r squares. Write
+PG =
+r
+X
+t=1
+f 2
+t ,
+ft =
+5
+X
+i=1
+4
+X
+j=1
+v(t)
+ij xiyj,
+and set vij = (v(1)
+ij , . . . , v(r)
+ij )⊤∈Rr. Coefficient comparison gives the following standard facts:
+1. For each occupied cell (i, j), ∥vij∥2 = 1. For each unoccupied cell, vij = 0.
+2. In this particular construction, two occupied cells in the same row or the same column are
+orthogonal. Indeed, all selected 2-edges here are nondegenerate, so no such same-line pair
+can itself be a selected degenerate 2-edge.
+3. For every genuine rectangle (i, k) × (j, ℓ) with i̸ = k and j̸ = ℓ,
+vij · vkℓ+ viℓ· vkj
+equals the number of selected 2-edges on the two diagonals of that rectangle.
+The occupied cells are:
+1
+2
+3
+4
+1
+0
+a
+b
+c
+2
+d
+e
+0
+w
+3
+u
+0
+v
+f
+4
+g
+u
+w
+h
+5
+i
+v
+j
+0
+Here a, . . . , j denote the ten 1-edge vectors and u, v, w denote the three 2-edge vectors:
+u = (3, 1; 4, 2),
+v = (5, 2; 3, 3),
+w = (4, 3; 2, 4).
+Thus the four unoccupied cells are (1, 1), (2, 3), (3, 2), and (5, 4).
+First the three 2-edges resolve immediately. For rows 3, 4 and columns 1, 2, the cell (3, 2) is
+unoccupied, so the rectangle identity gives
+v31 · v42 = 1.
+Since both vectors are unit vectors, this forces
+v31 = v42 =: u.
+8
+
+
+--- PAGE ---
+
+Similarly,
+v52 = v33 =: v,
+v43 = v24 =: w.
+Hence every SOS representation contains the same thirteen unit edge-vectors
+a, b, c, d, e, f, g, h, i, j, u, v, w.
+It remains to show that they are pairwise orthogonal.
+Shared rows and columns give 38 of the
+13
+2
+
+= 78 orthogonalities immediately:
+a ⊥{b, c, e, u, v},
+b ⊥{c, j, v, w},
+c ⊥{f, h, w},
+d ⊥{e, g, i, u, w},
+e ⊥{u, v, w},
+f ⊥{h, u, v, w},
+g ⊥{h, i, u, w},
+h ⊥{u, w},
+i ⊥{j, u, v},
+j ⊥{v, w},
+u ⊥{v, w},
+v ⊥w.
+The remaining 40 orthogonalities follow from zero-right-hand-side rectangle identities. In each
+line below, the target inner product plus the listed companion term is zero; the companion is
+either already zero by the previous list, contains an unoccupied cell, or has been proved zero on
+an earlier line.
+9
+
+
+--- PAGE ---
+
+Target
+Rectangle
+Companion
+⟨a, d⟩
+(1, 2) × (1, 2)
+0
+⟨b, d⟩
+(1, 2) × (1, 3)
+0
+⟨c, d⟩
+(1, 2) × (1, 4)
+0
+⟨b, e⟩
+(1, 2) × (2, 3)
+0
+⟨b, u⟩
+(1, 3) × (1, 3)
+0
+⟨c, u⟩
+(1, 3) × (1, 4)
+0
+⟨a, f⟩
+(1, 3) × (2, 4)
+0
+⟨a, g⟩
+(1, 4) × (1, 2)
+0
+⟨b, g⟩
+(1, 4) × (1, 3)
+0
+⟨c, g⟩
+(1, 4) × (1, 4)
+0
+⟨a, w⟩
+(1, 4) × (2, 3)
+⟨b, u⟩
+⟨a, h⟩
+(1, 4) × (2, 4)
+⟨c, u⟩
+⟨b, h⟩
+(1, 4) × (3, 4)
+⟨c, w⟩
+⟨a, i⟩
+(1, 5) × (1, 2)
+0
+⟨b, i⟩
+(1, 5) × (1, 3)
+0
+⟨c, i⟩
+(1, 5) × (1, 4)
+0
+⟨a, j⟩
+(1, 5) × (2, 3)
+⟨b, v⟩
+⟨c, v⟩
+(1, 5) × (2, 4)
+0
+⟨c, j⟩
+(1, 5) × (3, 4)
+0
+⟨d, v⟩
+(2, 3) × (1, 3)
+0
+⟨d, f⟩
+(2, 3) × (1, 4)
+⟨u, w⟩
+⟨e, f⟩
+(2, 3) × (2, 4)
+0
+⟨e, g⟩
+(2, 4) × (1, 2)
+⟨d, u⟩
+⟨d, h⟩
+(2, 4) × (1, 4)
+⟨g, w⟩
+⟨e, h⟩
+(2, 4) × (2, 4)
+⟨u, w⟩
+⟨e, i⟩
+(2, 5) × (1, 2)
+⟨d, v⟩
+⟨d, j⟩
+(2, 5) × (1, 3)
+0
+⟨i, w⟩
+(2, 5) × (1, 4)
+0
+⟨e, j⟩
+(2, 5) × (2, 3)
+0
+⟨g, v⟩
+(3, 4) × (1, 3)
+⟨u, w⟩
+⟨f, g⟩
+(3, 4) × (1, 4)
+⟨h, u⟩
+⟨h, v⟩
+(3, 4) × (3, 4)
+⟨f, w⟩
+⟨j, u⟩
+(3, 5) × (1, 3)
+⟨i, v⟩
+⟨f, i⟩
+(3, 5) × (1, 4)
+0
+⟨f, j⟩
+(3, 5) × (3, 4)
+0
+⟨g, j⟩
+(4, 5) × (1, 3)
+⟨i, w⟩
+⟨h, i⟩
+(4, 5) × (1, 4)
+0
+⟨h, j⟩
+(4, 5) × (3, 4)
+0
+⟨c, e⟩
+(1, 2) × (2, 4)
+⟨a, w⟩
+⟨b, f⟩
+(1, 3) × (3, 4)
+⟨c, v⟩
+Since we have 13 nonzero mutually orthogonal vectors in Rr, we must have r ≥13. Therefore
+SOS(PG) = 13, and PG is irreducible. Hence z2(5, 4) ≥13.
+By Proposition 3.6, zwL(5, 4) = 12. Therefore,
+z2(5, 4) ≥13 > 12 = zwL(5, 4).
+This completes the proof.
+10
+
+
+--- PAGE ---
+
+Remark 3.8. Corollary 4.19 below upgrades this strict separation to the exact identity z2(5, 4) =
+13 = zRL(5, 4).
+Remark 3.9. The construction violates (W3). Consider the vertex-disjoint edges
+(1, 2)
+and
+(4, 3; 2, 4).
+Their cross cells are
+(1, 3), (1, 4), (4, 2), (2, 2)
+are occupied. Hence the weak admissibility test rejects the configuration, even though the coefficient
+identities prove that its SOS rank is 13.
+4
+A Finite Intrinsic Replacement for (W3): (RW3+) and
+zRL
+The 5 × 4 proof shows that the relevant object is not a literal empty-cross-cell test, but a finite
+proof system built from coefficient identities. Besides genuine rectangle identities, degenerate
+selected 2-edges are also detected directly by same-row or same-column coefficient comparisons.
+We first package those mechanisms into the intrinsic fixed-point closure (RW3), and then adjoin
+the complementary-pair rule to obtain the strengthened criterion (RW3+). This strengthened
+version is the one that defines the recursive-line parameter zRL studied throughout the section.
+Definition 4.1 (Line-and-rectangle certificate closure). Let G = (S, T, E1 ∪E2) be a limited
+augmented bipartite graph, and let Ωbe its occupied cells. For any unordered pair {p, q} of
+occupied cells, write
+δ({p, q}) =
+(
+1,
+if {p, q} ∈E2,
+0,
+otherwise.
+For a genuine rectangle with corners
+p = (i, j),
+q = (k, ℓ),
+r = (i, ℓ),
+s = (k, j),
+the same notation applies to the two diagonals {p, q} and {r, s}.
+Define an identification relation ∼on occupied cells as the least equivalence relation generated
+by the identification clauses in the rules below. Define a certified orthogonality relation ⊥R as the
+least symmetric relation on occupied cells that is closed under the orthogonality clauses below and
+saturated under ∼in either argument. Concretely, ∼and ⊥R are generated by the following rules:
+1. Line rule. If p, q ∈Ωlie in the same row or the same column, then the pair {p, q} is
+certified to have value δ({p, q}):
+• if δ({p, q}) = 0, then p ⊥R q;
+• if δ({p, q}) = 1, then p ∼q.
+2. Saturation rule. If p ∼p′, q ∼q′, and p′ ⊥R q′, then p ⊥R q.
+3. Rectangle transfer rule. For any genuine rectangle with diagonals {p, q} and {r, s},
+suppose the diagonal {r, s} is already certified to have value δ({r, s}) in the following sense:
+11
+
+
+--- PAGE ---
+
+• if δ({r, s}) = 0, then either one of r, s is unoccupied or r ⊥R s;
+• if δ({r, s}) = 1, then both r, s are occupied and r ∼s.
+Then the diagonal {p, q} is certified to have value δ({p, q}):
+• if δ({p, q}) = 0 and p, q are occupied, then p ⊥R q;
+• if δ({p, q}) = 1, then p ∼q.
+Definition 4.2 (Recursive rectangle admissibility (RW3)). For each selected edge e, let
+supp(e) =
+(
+{(i, j)},
+if e = (i, j) ∈E1,
+{(i, j), (k, ℓ)},
+if e = (i, j; k, ℓ) ∈E2.
+We say that G satisfies recursive rectangle admissibility if, in the line-and-rectangle certificate
+closure above,
+1. every selected 2-edge has its two halves identified;
+2. distinct selected edges determine distinct ∼-classes;
+3. for any two distinct selected edges e, f, there exist p ∈supp(e) and q ∈supp(f) such that
+p ⊥R q.
+Theorem 4.3. If G = (S, T, E1 ∪E2) is recursively rectangle admissible, then the associated
+doubly simple biquadratic form PG is irreducible. In particular,
+SOS(PG) = |E1| + |E2|.
+Proof. Let
+PG =
+r
+X
+t=1
+f 2
+t ,
+ft =
+X
+(i,j)∈Ω
+v(t)
+ij xiyj,
+be any SOS representation, and write vij = (v(1)
+ij , . . . , v(r)
+ij )⊤. For occupied cells, ∥vij∥= 1. We
+claim:
+1. if p ∼q, then vp = vq;
+2. if p ⊥R q, then vp · vq = 0.
+This is proved by induction on the closure depth. The saturation rule is immediate from equality
+of vectors.
+For the line rule, if two occupied cells p, q lie in one row or one column, then the coefficient of
+either x2
+i yjyℓor xixky2
+j gives
+vp · vq = δ({p, q}).
+Indeed, simplicity implies that the only way to obtain coefficient 2 on that mixed term is for
+{p, q} itself to be a selected degenerate 2-edge.
+For the rectangle transfer rule, the rectangle identity gives
+vp · vq + vr · vs = δ({p, q}) + δ({r, s}).
+If the companion diagonal {r, s} is certified to have value δ({r, s}), then the target diagonal {p, q}
+has inner product δ({p, q}). Hence:
+12
+
+
+--- PAGE ---
+
+• if δ({p, q}) = 0, then vp · vq = 0;
+• if δ({p, q}) = 1, then vp · vq = 1, and since both vectors are unit vectors, vp = vq.
+So the claim follows.
+Now each selected edge determines one nonzero unit vector: a 1-edge gives its unique occupied
+cell vector, and a 2-edge gives the common vector of its two halves. By injectivity of the ∼-classes
+for selected edges, these are exactly |E1| + |E2| distinct vectors. By the orthogonality condition
+in recursive rectangle admissibility, any two of them are orthogonal. Therefore Rr contains
+|E1| + |E2| nonzero mutually orthogonal vectors, so
+r ≥|E1| + |E2|.
+The defining decomposition of PG already shows SOS(PG) ≤|E1| + |E2|, hence equality holds
+and PG is irreducible.
+Remark 4.4. The recursive certificate (RW3) should not be described as a strictly weaker version
+of the weak framework. The 5 × 4 example above shows that (RW3) can certify a configuration
+rejected by the literal weak cross-cell test (W3), while the weak 6 × 3 complementary-diagonal
+construction from [14] goes in the other direction: it is accepted by the weak argument, but its
+simultaneous complementary resolution is not captured by the present least-fixed-point rectangle-
+transfer rule alone. Thus the weak framework and (RW3) alone are logically incomparable, which
+is why the final recursive-line parameter uses the strengthened closure (RW3+) rather than (RW3)
+itself.
+Definition 4.5 (Complementary-pair strengthening (RW3+)). Starting from the line-and-
+rectangle certificate closure, adjoin the following additional rule:
+4. Complementary-pair rule. If {p, q} ∈E2 and {r, s} ∈E2 are the two diagonals of a
+genuine rectangle, then both selected diagonals are resolved simultaneously:
+p ∼q,
+r ∼s.
+We say that G satisfies strengthened recursive rectangle admissibility if the resulting closure
+satisfies the same three conditions as recursive rectangle admissibility. We denote this strengthened
+condition by (RW3+).
+Proposition 4.6. If G = (S, T, E1 ∪E2) satisfies (RW3+), then the associated doubly simple
+biquadratic form PG is irreducible. In particular,
+SOS(PG) = |E1| + |E2|.
+Proof. The proof is the same as for (RW3) once one checks the new rule. If {p, q} and {r, s} are
+complementary selected diagonals of a rectangle, then the rectangle identity gives
+vp · vq + vr · vs = 2.
+All four vectors are unit vectors, so each inner product is at most 1. Therefore both inner products
+are equal to 1, and hence vp = vq and vr = vs. Thus the complementary-pair rule is sound, and
+the rest of the irreducibility argument is unchanged.
+13
+
+
+--- PAGE ---
+
+Proposition 4.7. Every weak admissible limited augmented bipartite graph satisfies the strength-
+ened condition (RW3+).
+Proof. Let G = (S, T, E1 ∪E2) be weak admissible. We verify the three defining conditions of
+(RW3+).
+First, every selected 2-edge is resolved. Row-degenerate and column-degenerate 2-edges are
+resolved by the line rule, and every mutually complementary pair of nondegenerate selected
+2-edges is resolved by the complementary-pair rule. Contract these complementary pairs in the
+weak (W2) dependency graph. By weak admissibility the contracted graph is acyclic, so we may
+process its vertices in reverse topological order.
+Let e = (i, j; k, ℓ) be the current nondegenerate selected 2-edge and write c = (i, ℓ), d = (k, j)
+for the opposite diagonal. If one of c, d is unoccupied, then one rectangle transfer resolves
+e. Otherwise both are occupied. By (W2′) they are not both 1-edges. Every selected 2-edge
+occupying one of them is either degenerate, hence already resolved, or an outgoing dependency
+of e, hence already resolved by the reverse-topological induction. Let f, g be the selected edges
+containing c, d. If resolved representatives of f, g share a row or a column, then the line rule and
+saturation give c ⊥R d. Otherwise f, g are vertex-disjoint and at least one is a 2-edge, so (W3)
+and Lemma 4.8 give c ⊥R d. The rectangle of e then resolves e.
+Second, distinct selected edges remain in distinct equivalence classes, because every value-one
+identification introduced by the rules joins only the two halves of one selected 2-edge. Simplicity
+keeps supports of distinct selected edges disjoint, so different selected edges cannot collapse into
+one equivalence class.
+Third, let e̸ = f be selected edges. If representatives of e and f share a row or column,
+then the line rule gives the required orthogonality. Otherwise, if at least one of e, f is a 2-edge,
+then e and f are vertex-disjoint and their opposite-cell set contains an unoccupied cell by weak
+admissibility, so Lemma 4.8 gives the orthogonality certificate. Finally consider two 1-edges
+e = (i, j) and f = (k, ℓ), with cross cells c = (i, ℓ) and d = (k, j). If one of c, d is unoccupied,
+Lemma 4.8 applies directly. If c, d are the two halves of one resolved selected 2-edge, then the
+rectangle on rows i, k and columns j, ℓhas companion diagonal of value one and therefore gives
+e ⊥R f. Otherwise let g, h be the distinct resolved selected edges containing c, d. By (W1) they
+are not both 1-edges. If representatives of g, h share a row or column, then the line rule and
+saturation give c ⊥R d; otherwise g, h are vertex-disjoint and at least one is a 2-edge, so (W3)
+and Lemma 4.8 again give c ⊥R d. A final rectangle transfer yields e ⊥R f.
+Lemma 4.8. Suppose two distinct selected edges e, f are already resolved, where a 1-edge is
+regarded as resolved automatically. If e and f are vertex-disjoint and their opposite-cell set contains
+an unoccupied cell, then the line-and-rectangle closure certifies orthogonality of representatives of
+e and f.
+Proof. Suppose the empty cross cell is (r, c), where row r occurs in the support of e and column
+c occurs in the support of f; the other case is symmetric. Choose a support cell p = (r, ce) of e in
+row r and a support cell q = (rf, c) of f in column c. Vertex-disjointness gives r̸ = rf and ce̸ = c,
+so
+p, q, (r, c), (rf, ce)
+form a genuine rectangle. The companion diagonal contains the unoccupied cell (r, c) and is
+therefore certified zero. Since simplicity prevents p and q from forming a third selected 2-edge,
+the target diagonal has value 0, so one rectangle transfer gives p ⊥R q. Saturation through the
+resolved halves gives the desired edge orthogonality.
+14
+
+
+--- PAGE ---
+
+Corollary 4.9. On limited augmented bipartite graphs satisfying (S) and excluding (W1), (W2),
+and (W2′), the strengthened certificate (RW3+) is strictly weaker than the literal weak cross-cell
+test (W3).
+Proof. If a graph excludes the forbidden weak cross-cell pattern (W3) together with the common
+weak conditions, then it is weak admissible, so Proposition 4.7 gives (RW3+). The inclusion
+is strict because Proposition 4.20 gives an explicit 5 × 4 graph satisfying (RW3), hence also
+(RW3+), while failing the literal weak cross-cell test (W3).
+Remark 4.10. The strengthened certificate (RW3+) is therefore a single-branch refinement: it
+adds complementary-pair checking to the intrinsic recursive closure and becomes strictly weaker
+than the literal weak cross-cell test (W3). Corollary 4.9 makes the separate literal (W3) branch
+redundant on the weak-admissible class, so the final recursive-line parameter is built from (RW3+)
+itself.
+Definition 4.11 (Recursive-line Zarankiewicz number). Let zRL(m, n) be the maximum total
+number of edges |E1| + |E2| over all limited augmented bipartite graphs with |E1| = z(m, n) that
+satisfy (S), whose 1-edge graph G1 is C4-free, and that satisfy strengthened recursive rectangle
+admissibility (RW3+).
+Proposition 4.12. For all m, n ≥2,
+z2(m, n) ≥zRL(m, n) ≥zwL(m, n).
+Proof. Let G be counted by zRL(m, n). Then G satisfies (RW3+), so the proposition above shows
+that its associated doubly simple biquadratic form is irreducible. Hence G contributes a graph
+counted by z2(m, n), and therefore z2(m, n) ≥zRL(m, n).
+Moreover, every weak admissible graph satisfies (RW3+) by Proposition 4.7. Hence every
+graph counted by zwL(m, n) is also counted by zRL(m, n), giving zRL(m, n) ≥zwL(m, n).
+We now record the first exact family for the recursive-line parameter. Combined with the
+three-column upper bound from Section 3, it yields an infinite exact family simultaneously for
+zRL and z2.
+4.1
+The exact three-column family
+Proposition 4.13 (Three-column chain lower bound). For every m ≥3,
+zRL(m, 3) ≥2m.
+Consequently,
+z2(m, 3) = zRL(m, 3) = 2m.
+Proof. For every m ≥3, set
+E1 = {(1, 1), (1, 2), (2, 1), (2, 3), (3, 2), (3, 3)},
+E2 = ∅.
+If m ≥4, enlarge this by adjoining the singleton edges (i, 2) for 4 ≤i ≤m and the chain of
+2-edges
+E2 = {(i, 1; i + 1, 3) : 3 ≤i ≤m −1}.
+15
+
+
+--- PAGE ---
+
+Then |E1| = m + 3 = z(m, 3), |E2| = m −3, and therefore the total number of selected edges is
+2m. The only unoccupied cells are
+(1, 3),
+(2, 2),
+(m, 1).
+The column supports of E1 are C1 = {1, 2}, C2 = {1, 3, 4, . . . , m}, and C3 = {2, 3}, so G1 is
+C4-free.
+It remains to check (RW3+). If m = 3, every selected edge is a 1-edge. Pairs on a common
+line are handled by the line rule, and otherwise the companion diagonal of the rectangle contains
+a hole because G1 is C4-free. Thus (RW3+) holds when m = 3.
+Assume now m ≥4 and write ei = (i, 1; i + 1, 3) for 3 ≤i ≤m −1. Resolve these selected
+2-edges from right to left. The terminal edge em−1 is resolved by the rectangle on rows m −1, m
+and columns 1, 3, whose companion diagonal contains the hole (m, 1). If ei+1 has been resolved,
+then (i + 1, 1) ∼(i + 2, 3). Since (i, 3) and (i + 2, 3) share column 3 and belong to distinct selected
+edges, the line rule and saturation give (i, 3) ⊥R (i + 1, 1), so the rectangle on rows i, i + 1 and
+columns 1, 3 resolves ei. Thus all selected 2-edges are resolved.
+For m ≥4, no complementary selected pair occurs, and the only pairs with δ = 1 are the
+chosen diagonals in E2, so distinct selected edges remain in distinct ∼-classes. Let ai be the
+common vector of ei. Distinct chain edges are orthogonal by column 3. One-edges in columns
+1 and 3 are orthogonal to every ai by the line rule, and (1, 2) is orthogonal to every ai by the
+rectangle on rows 1, i + 1 and columns 2, 3, whose companion diagonal contains the hole (1, 3).
+For k = 3, . . . , m, let uk be the vector at (k, 2) and put gk,i = ⟨uk, ai⟩for 3 ≤i ≤m −1.
+Same-row orthogonality gives the grounded values
+gi,i = gi+1,i = 0.
+If k = i −1, the rectangle on rows (i −1, i) and columns (1, 2) gives gi−1,i = −gi,i−1 = 0. If
+k ≤i −2, the rectangles on rows (k, i) with columns (1, 2) and on rows (k + 1, i) with columns
+(2, 3) give gk,i = gk+1,i−1, so repeated transport reaches a grounded adjacent value. If k ≥i + 2,
+the rectangle on rows i + 1, k and columns 2, 3 gives gk,i = −gi+1,k−1, and the right-hand side
+has already been settled. Therefore gk,i = 0 for all k, i, so every one-edge vector is orthogonal to
+every chain vector ai.
+Finally take two distinct selected 1-edges p, q. If they share a line, use the line rule. Otherwise
+let r, s be the companion diagonal of their rectangle. Since G1 is C4-free, r, s cannot both be
+1-edges. The remaining possibilities are: one of r, s is a hole; r, s lie in two distinct chain edges;
+r, s are the two halves of one chain edge; or one is a 1-edge and the other lies in a chain edge.
+Each case was already settled above, so the rectangle identity gives p ⊥R q. Therefore the closure
+satisfies (RW3+), so this family is counted by zRL(m, 3) and
+zRL(m, 3) ≥|E1| + |E2| = 2m.
+Finally Proposition 4.12 gives z2(m, 3) ≥zRL(m, 3), while Theorem 3.5 gives z2(m, 3) ≤2m, so
+equality holds throughout.
+Corollary 4.14 (Three-column separation). For every m ≥10,
+z2(m, 3) = zRL(m, 3) > zwL(m, 3).
+16
+
+
+--- PAGE ---
+
+For m ≥16, the gap is exactly
+z2(m, 3) −zwL(m, 3) = zRL(m, 3) −zwL(m, 3) =
+m −3
+3
+
+.
+In particular, the gap divided by m tends to 1/3.
+Proof. Proposition 4.13 gives z2(m, 3) = zRL(m, 3) = 2m. For m ≥16, the formula in [14] is
+zwL(m, 3) = m + 3 +
+2m −4
+3
+
+,
+and subtraction gives the stated gap. For the remaining sizes, the exact weak values in [14] give
+m
+10
+11
+12
+13
+14
+15
+z2(m, 3) = zRL(m, 3)
+20
+22
+24
+26
+28
+30
+zwL(m, 3)
+19
+21
+22
+24
+25
+27
+Gap
+1
+1
+2
+2
+3
+3
+and hence strict separation throughout m ≥10.
+Remark 4.15. The inclusion zRL(m, n) ≥zwL(m, n) follows from Proposition 4.12, and the
+corollary above shows that the gap can already be linear in the three-column family. We next turn
+to the smallest four-column case, where exact search shows that the recursive-line parameter is
+again strictly larger than the weak one. At (5, 4), exact search under the revised definition gives
+zRL(5, 4) = 13 > 12 = zwL(5, 4),
+and Theorem 5.1 further gives
+zRL(7, 7) ≥32 > 28 = zwL(7, 7).
+Theorem 4.16. One has
+zRL(5, 4) = 13.
+Proof. The explicit 5 × 4 configuration constructed earlier has |E1| = 10 and |E2| = 3, hence
+total size 13, and Proposition 4.20 below shows that it satisfies (RW3). Therefore it is counted
+by zRL(5, 4), so zRL(5, 4) ≥13.
+For the reverse inequality, enumerate the extremal C4-free 5 × 4 bases with ten 1-edges and all
+disjoint families of pairs on their remaining cells. There are 2640 labeled bases in three row-column
+isomorphism classes. Over one representative of each class, the search finds no (RW3+)-admissible
+total-15 or total-14 family and 124 admissible total-13 families. The last count is taken before
+quotienting the augmentations by base automorphisms; the three representatives contribute 50,
+26, and 48 families. Both independent exact closure implementations reproduce these counts; the
+bases, candidate records, and witnesses are archived in [10]. The universal cell bound is 15, so
+these exclusions give zRL(5, 4) ≤13.
+Lemma 4.17 (Hereditary irreducibility). If a displayed irreducible SOS decomposition is given and
+a collection of complete displayed squares is deleted, then the remaining displayed decomposition
+is still irreducible.
+17
+
+
+--- PAGE ---
+
+Proof. If the remainder admitted a shorter representation, inserting the deleted squares back
+would shorten the original representation.
+Lemma 4.18 (Base classification). One has z(5, 4) = 10. Up to row and column permutation,
+the extremal ordinary 5 × 4 supports are exactly the three bases
+A : s:a, p:ab, q:ac, r:ad, t:bcd,
+B : s:a, p:ab, q:bc, r:bd, t:acd,
+C : s:ab, p:ac, q:bc, r:ad, t:bd.
+(1)
+Here, for example, p:ab means that (pa)2 and (pb)2 are ordinary squares.
+Proof. Write di for the ordinary row degrees. Since G1 is C4-free, P
+i
+di
+2
+
+≤
+4
+2
+
+= 6. The integer
+inequality
+d
+2
+
+≥2d −3 therefore yields 2|E1| −15 ≤6, hence |E1| ≤10. The displayed bases
+attain ten. At ten one has P
+i di = 10 and
+X
+i
+di
+2
+
+= 5 + 1
+2
+X
+i
+(di −2)2 ≤6.
+Thus the degrees are either all two or (3, 2, 2, 2, 1). In the first case the five row neighborhoods are
+five distinct edges of K4, giving C. In the second, the degree-three row uses a triple of columns.
+Each degree-two row must join the remaining column to a distinct member of that triple. The
+singleton lies either outside or inside the triple, giving A or B.
+Corollary 4.19. One has
+z2(5, 4) = zSL(5, 4) = zRL(5, 4) = 13.
+Proof. The explicit irreducible example from Section 3 gives z2(5, 4) ≥13, and Theorem 4.16
+gives zRL(5, 4) = 13. By Proposition 7.4 one has z2 ≥zSL ≥zRL, so it remains only to prove the
+matching unrestricted upper bound z2(5, 4) ≤13.
+Let G be an irreducible 5 × 4 doubly simple augmentation with |E1| = z(5, 4) = 10. If
+|E2| ≥5, then deleting one displayed 2-edge square leaves, by Lemma 4.17, an irreducible total-14
+augmentation. Thus it is enough to exclude irreducible total-14 augmentations, i.e., the case
+|E2| = 4.
+By Lemma 4.18, the extremal ordinary 5 × 4 supports are, up to row and column permutation,
+the three bases in (1).
+For base A, the free cells are s:bcd, p:cd, q:bd, r:bc, and t:a. The hole-pressure and strip-overload
+identities of Appendix B force ta to be a hole and leave only six possible core pairs
+pc + qd, pd + qb, pc + rb, pd + rc, qb + rc, qd + rb,
+all equivalent under simultaneous permutations of (p, b), (q, c), and (r, d). At most one core pair
+can be selected, and the remaining three pairs are then forced to touch the distinguished row s.
+Each of the two surviving final patterns is excluded by an explicit product relation. Hence base
+A admits no irreducible augmentation with four selected pairs. The identities are recorded in
+Appendix B.
+18
+
+
+--- PAGE ---
+
+For base B, after the explicit one-pair local exclusions of Appendix B only 20 selected-pair
+positions remain. They lie in six forbidden classes B1, . . . , B6, each containing at most one selected
+pair, with weights 1, 1, 1, 1, 1, 2. The weighted class count is exactly
+2|E2| + ξ5 + ξ6 + ξ19 + ξ20 ≤7,
+where the ξi are the selection indicators of the remaining pair positions. In particular 2|E2| ≤7,
+contradicting |E2| = 4.
+For base C, the explicit one-pair exclusions leave 25 possible selected-pair positions. They
+lie in eleven forbidden classes C1, . . . , C11, each containing at most one selected pair, and the
+corresponding weighted count is
+3|E2| + 2η1 ≤11,
+where the ηi are the associated selection indicators. Hence 3|E2| ≤11, again contradicting
+|E2| = 4.
+The surviving pair lists, the definitions of the classes Bi and Ci, and the local certificates
+proving that every listed class contains at most one selected pair are given in Appendix B. Therefore
+no irreducible total-14 augmentation exists, and hence no irreducible total-15 augmentation exists
+either. So z2(5, 4) ≤13. Therefore
+z2(5, 4) = 13 = zSL(5, 4) = zRL(5, 4).
+Proposition 4.20. The explicit 5 × 4 configuration from the gap theorem above satisfies both
+(RW3) and (RW3+), but violates literal (W3).
+Proof. The initial identifications
+v31 = v42,
+v52 = v33,
+v43 = v24,
+together with the 40-line rectangle table in the gap proof above, form a finite line-and-rectangle
+certificate proving recursive rectangle admissibility. Therefore the graph satisfies (RW3), and
+hence also the strengthened condition (RW3+). The failure of literal (W3) was recorded in the
+remark immediately preceding Section 4. Hence this example shows that even the strengthened
+recursive certificate can hold when literal (W3) fails.
+4.2
+A complementary-pair example
+After the chain family and the exact (5, 4) computation, it is useful to see a different kind of
+optimizer that genuinely uses the complementary-pair rule. The following example illustrates
+that strengthening on a 13 × 3 grid.
+Example 4.21 (Complementary resolution on a 13 × 3 grid). Let
+E1 = {(1, 1), (1, 2), (2, 1), (2, 3), (3, 2), (3, 3),
+(4, 1), (5, 1), (6, 1), (7, 1), (8, 1),
+(9, 2), (10, 2), (11, 2), (12, 2), (13, 3)}
+19
+
+
+--- PAGE ---
+
+and
+E2 = {(1, 3; 6, 2), (2, 2; 5, 3), (3, 1; 9, 3), (4, 2; 4, 3),
+(5, 2; 8, 3), (6, 3; 7, 2), (9, 1; 10, 3),
+(11, 1; 12, 3), (11, 3; 12, 1), (13, 1; 13, 2)}.
+The supports are simple, E1 is C4-free, and |E1| = 16 = z(13, 3), |E2| = 10.
+The selected diagonals
+(11, 1; 12, 3),
+(11, 3; 12, 1)
+form a complementary pair. The base (RW3) closure cannot initiate either identification: each
+rectangle transfer requires the other selected diagonal to be resolved first, and none of these four cells
+belongs to another selected edge. The complementary-pair rule resolves them simultaneously. The
+resulting (RW3+) closure resolves all ten selected 2-edges and certifies all
+26
+2
+
+= 325 orthogonality
+obligations. Both independent exact checkers verify this certificate; the witness and verification
+records are archived in [10]. Thus this configuration attains the value 26 already established by
+Proposition 4.13.
+Additional certified constructions at m = 10, 14, 15 are retained in the repository. Their
+numerical optimality follows from the same general three-column theorem.
+4.3
+Further exact finite values
+Proposition 4.22 (Exact values on small grids). One has
+zRL(4, 4) = 10,
+zRL(6, 4) = 16,
+zRL(5, 5) = 17,
+zRL(7, 4) = 19.
+Proof. The classical extrema are z(4, 4) = 9, z(6, 4) = 12, z(5, 5) = 12, and z(7, 4) = 13. Up to
+row and column permutations, there is one base in each case except (5, 5), where there are two.
+The base classification and the exhaustive augmentation searches are archived in [10].
+For a base with f free cells, the number of families of k disjoint unordered pairs is
+M(f, k) =
+f!
+(f −2k)! 2kk!.
+Enumerating these families and testing (RW3+) gives the following counts. They are over one
+representative of each base, before quotienting augmentations by base automorphisms. Both
+exact closure implementations give the same acceptance and rejection records.
+Grid
+Total
+Candidates
+Accepted
+4 × 4
+10
+21
+6
+4 × 4
+11
+105
+0
+4 × 4
+12
+105
+0
+6 × 4
+16
+51 975
+6
+6 × 4
+17
+62 370
+0
+6 × 4
+18
+10 395
+0
+5 × 5
+17
+540 540
+4
+5 × 5
+18
+270 270
+0
+7 × 4
+19
+4 729 725
+18
+7 × 4
+20
+2 027 025
+0
+20
+
+
+--- PAGE ---
+
+Positive counts supply explicit witnesses. The zero counts exclude every larger total up to
+the universal cell bound, proving the four equalities. The corresponding exact weak values are
+reproduced by the separate weak-admissibility searches in the same archive.
+Corollary 4.23. One has
+z2(6, 4) = zSL(6, 4) = zRL(6, 4) = 16.
+Proof. Proposition 4.22 gives zRL(6, 4) = 16, hence z2(6, 4) ≥16, and Proposition 7.4 then also
+gives zSL(6, 4) = 16. For the reverse inequality, let an irreducible 6 × 4 augmentation have 12 + s
+displayed squares, where 12 = z(6, 4). Delete one row at a time and keep only the displayed
+squares whose full support remains in the other five rows. Equivalently, one deletes every complete
+displayed square touching the chosen row. By Lemma 4.17, each remaining 5 × 4 restriction is
+still irreducible, and is therefore an augmentation of an extremal 5 × 4 base. Corollary 4.19 then
+bounds every such restriction by 13.
+Summing over the six deleted rows, each ordinary square is counted five times. A non-row-
+degenerate selected pair is counted four times, while a row-degenerate selected pair is counted
+five times. Writing ℓfor the number of row-degenerate selected pairs, we obtain
+5 · 12 + 4(s −ℓ) + 5ℓ≤6 · 13,
+so 4s + ℓ≤18. In particular s ≤4, and therefore
+z2(6, 4) ≤12 + 4 = 16.
+Hence z2(6, 4) = 16 = zSL(6, 4) = zRL(6, 4).
+5
+A Computational (RW3) Benchmark for the 7-by-7 Case
+Throughout this section, rows and columns are numbered by Z7. Fix the extremal C4-free base
+E1 = {(r, r + d) : r ∈Z7, d ∈{0, 1, 3}},
+with column arithmetic modulo seven. It has 21 = z(7, 7) cells. The benchmark uses the following
+specified weak-optimal augmentation:
+Ewk
+2
+=
+
+
+
+
+
+(0, 2; 1, 5), (0, 6; 2, 1), (1, 0; 6, 3),
+(2, 4; 5, 3), (3, 2; 4, 6), (3, 5; 5, 0),
+(4, 1; 6, 4)
+
+
+
+
+
+.
+An improved recursive augmentation on the same base is
+E32
+2 =
+
+
+
+
+
+
+
+
+
+(0, 2; 6, 4), (0, 4; 4, 6), (0, 5; 1, 3),
+(1, 0; 3, 2), (1, 5; 2, 6), (1, 6; 5, 0),
+(2, 0; 3, 5), (2, 1; 6, 3), (2, 4; 5, 3),
+(3, 1; 4, 3), (4, 1; 6, 5)
+
+
+
+
+
+
+
+
+
+.
+Theorem 5.1. For the base and augmentations above:
+21
+
+
+--- PAGE ---
+
+1. E1 ∪Ewk
+2
+is weak admissible and satisfies (RW3). Its total size is 28 = zwL(7, 7).
+2. Of the 91 disjoint extra 2-edges that can be added to this particular weak augmentation,
+exactly seven pass the filter consisting of (S), exclusion of (W2) and (W2′), and (RW3).
+They are
+Eextra =
+
+
+
+
+
+(0, 4; 1, 6), (0, 4; 2, 0), (1, 6; 6, 5),
+(2, 0; 5, 2), (3, 1; 4, 3), (3, 1; 5, 2),
+(4, 3; 6, 5)
+
+
+
+
+
+.
+Each therefore gives a certified total-29 augmentation.
+3. E1 ∪E32
+2
+passes the same filter and has 21 + 11 = 32 selected edges. Consequently,
+z2(7, 7) ≥zRL(7, 7) ≥32 > 28 = zwL(7, 7).
+Proof. The finite classification in [10] verifies that every extremal 7 × 7 base is row-column
+isomorphic to the displayed base. There are 168 individually weak-admissible candidate 2-edges
+on its free cells.
+The 168 archived automorphisms act transitively on these candidates, so
+every nonempty weak augmentation can be normalized to contain ((0, 2), (1, 5)). Exhaustive
+enumeration with this pair fixed gives the following numbers of accepted partial families of sizes
+1, . . . , 8:
+1,
+98,
+2305,
+12715,
+10920,
+681,
+2,
+0.
+Two independent implementations give the same counts. Weak admissibility is preserved by delet-
+ing selected 2-edges, so the absence of a size-eight family excludes every larger weak augmentation.
+The displayed size-seven family therefore proves zwL(7, 7) = 28. Both exact line-and-rectangle
+checkers also accept this family under (RW3).
+The weak augmentation leaves 14 cells unused, giving
+14
+2
+
+= 91 possible extra pairs. Testing
+all of them against the stated filter gives exactly the seven displayed extensions. The complete
+decision record is archived in [10].
+For the total-32 family, both independent (RW3) implementations resolve all eleven selected
+2-edges and certify all
+32
+2
+
+= 496 pairwise orthogonality obligations. Simplicity and the two
+dependency restrictions are checked separately. The witness and its verification record are archived
+in [10]. Soundness of (RW3) gives the lower bound of 32. This is a lower bound on zRL(7, 7);
+optimality of 32 is not asserted.
+6
+The Complete-Graph Incidence Family: A Cubic Sepa-
+ration
+We now show that the gap between z2 and zwL also occurs in an infinite family and grows cubically.
+6.1
+The Incidence Graph
+Let the columns be the vertices of KN and the rows its
+N
+2
+
+edges. The one-edge set is the
+incidence graph:
+E1 = {(ab, a), (ab, b) : a < b}.
+22
+
+
+--- PAGE ---
+
+Thus
+m =
+N
+2
+
+,
+n = N,
+|E1| = N(N −1).
+Theorem 6.1. For m =
+N
+2
+
+, n = N,
+z
+N
+2
+
+, N
+
+= N(N −1),
+and every extremal C4-free graph is the incidence graph of KN up to row and column relabeling.
+Proof. If the row degrees are dr, then C4-freeness implies
+X
+r
+dr
+2
+
+≤
+N
+2
+
+= m.
+Since
+d
+2
+
+≥d −1 for every d ≥0,
+|E1| −m =
+X
+r
+(dr −1) ≤
+X
+r
+dr
+2
+
+≤m,
+so |E1| ≤2m = N(N −1). If equality holds, then equality holds throughout the displayed chain.
+Hence every row degree lies in {1, 2}, and in particular no row has degree zero. Since there are
+exactly m rows and
+X
+r
+dr
+2
+
+= m,
+every row must in fact have degree 2. Equality in the pair count then says that every pair of
+columns occurs in exactly one row, which is precisely the incidence graph of KN up to row and
+column relabeling.
+6.2
+A Weak Upper Bound for the Incidence Family
+Let F = N(N−1)(N−2)
+2
+be the number of nonincidence cells, and let s = |E2|. Let Z = F −2s be
+the number of unused nonincidence cells.
+Every selected 2-edge in the incidence graph has at least
+AN = (N −1)(N −2) −4
+vertex-disjoint incidence 1-edges. If a hole is at (r, c), let rr be the number of selected 2-edges
+using row r and cc the number using column c. That hole can cover at most
+(N −1)rr + 2cc
+of the counted (W3) pairs. If zr and zc denote the number of holes in row r and column c,
+simplicity gives
+rr ≤N −2 −zr,
+cc ≤
+N −1
+2
+
+−zc.
+23
+
+
+--- PAGE ---
+
+sAN ≤(N −1)
+X
+r
+zrrr + 2
+X
+c
+zccc
+≤(N −1)
+X
+r
+zr(N −2 −zr) + 2
+X
+c
+zc
+N −1
+2
+
+−zc
+
+= 2(N −1)(N −2)Z −(N −1)
+X
+r
+z2
+r −2
+X
+c
+z2
+c.
+Now Cauchy–Schwarz over the
+N
+2
+
+rows and the N columns gives
+X
+r
+z2
+r ≥Z2
+N
+2
+,
+X
+c
+z2
+c ≥Z2
+N ,
+so
+sAN ≤2(N −1)(N −2)Z −4Z2
+N .
+Since s = (F −Z)/2, this factors to give
+Z
+F ≥1
+4 −
+1
+(N −1)(N −2).
+Equivalently,
+s ≤3
+8F + N
+4 .
+Degenerate 2-edges cause no difficulty here: the row and column exclusions above are upper
+estimates and only become more conservative for degenerate supports.
+Corollary 6.2.
+zwL
+N
+2
+
+, N
+
+≤N(N −1) + 3N(N −1)(N −2)
+16
++ N
+4 .
+In particular,
+zwL
+N
+2
+
+, N
+
+≤
+ 3
+16 + o(1)
+
+N 3.
+6.3
+The Nested Perfect-One-Factorization Construction
+Let N = 2p with p an odd prime. Choose an outer perfect one-factorization F of K2p, whose
+existence is classical [8]. Inside each outer factor F of size p, label its row-edges by Fp. For an
+edge g ∈F with label a, pair the remaining row labels by the involution
+a + x ←→a −x,
+x = 1, . . . , (p −1)/2,
+and on every resulting pair of rows use the two endpoints of g as columns and select both
+complementary diagonals.
+Every nonincidence cell is used exactly once. Hence
+|E2| = p(2p −1)(p −1),
+|E1| + |E2| = p(2p −1)(p + 1).
+24
+
+
+--- PAGE ---
+
+Theorem 6.3. For every odd prime p,
+z2
+2p
+2
+
+, 2p
+
+≥p(2p −1)(p + 1).
+Moreover, Proposition 3.2 gives equality:
+z2
+2p
+2
+
+, 2p
+
+= p(2p −1)(p + 1).
+Proof. The complete coefficient-vector proof is given in Appendix A. The lower bound there
+shows that every SOS representation has at least p(2p −1)(p + 1) squares, while the displayed
+construction has exactly that many. Equality then follows from Proposition 3.2, because here
+m =
+2p
+2
+
+= p(2p −1),
+n = 2p,
+z(m, n) = 2p(2p −1),
+so
+mn + z(m, n)
+2
+
+=
+2p2(2p −1) + 2p(2p −1)
+2
+
+= p(2p −1)(p + 1).
+Corollary 6.4. For every odd prime p ≥5,
+zRL
+2p
+2
+
+, 2p
+
+= z2
+2p
+2
+
+, 2p
+
+= p(2p −1)(p + 1).
+Proof. Appendix A resolves every selected complementary pair by the complementary-pair rule
+and then proves all remaining orthogonality relations for p ≥5 by finite chains of ordinary
+rectangle transfers terminating at grounded same-row or same-column zeros. Reading those
+chains backwards gives a valid (RW3+) certificate for the same construction. Thus the construction
+is counted by zRL, while Theorem 6.3 gives the matching z2 value.
+6.4
+The Cubic Separation
+Combining Corollary 6.2 with Theorem 6.3:
+Theorem 6.5. Along N = 2p with p an odd prime,
+z2
+N
+2
+
+, N
+
+= N(N −1)(N + 2)
+4
+=
+1
+4 + o(1)
+
+N 3,
+and
+z2
+N
+2
+
+, N
+
+−zwL
+N
+2
+
+, N
+
+≥N(N −1)(N −2)
+16
+−N
+4 .
+In particular,
+z2
+N
+2
+
+, N
+
+−zwL
+N
+2
+
+, N
+
+≥
+ 1
+16 −o(1)
+
+N 3.
+25
+
+
+--- PAGE ---
+
+Proof. By Theorem 6.3, for N = 2p,
+z2
+N
+2
+
+, N
+
+= p(2p −1)(p + 1) = N(N −1)(N + 2)
+4
+.
+Subtracting the weak upper bound from Corollary 6.2:
+N(N −1)(N + 2)
+4
+−
+
+N(N −1) + 3N(N −1)(N −2)
+16
++ N
+4
+
+= N(N −1)(N −2)
+16
+−N
+4
+= 1
+16N 3 + O(N 2).
+This is the stated finite inequality, whose leading term is
+1
+16N 3.
+7
+A Signed Criterion and the Exceptional Incidence Case
+p = 3
+The incidence-family results above show that ordinary (RW3+) propagation already certifies the
+nested construction for every odd prime p ≥5. The remaining exceptional case is p = 3: there
+the 15 × 6 witness is irreducible, but ordinary grounded propagation leaves odd-cycle components
+unresolved. The following signed criterion extends (RW3+) precisely to capture that obstruction.
+Definition 7.1 (Signed recursive criterion (RW3±)). Assume the simplicity condition (S).
+Maintain an equivalence relation ∼on the occupied cells, starting from equality and enlarging
+it whenever a selected 2-edge is resolved. At any stage collapse the current ∼-classes. For two
+distinct classes A, B, define
+dA,B = ⟨vA, vB⟩−δA,B,
+where δA,B = 1 exactly when A and B are the two current classes containing the halves of one
+unresolved selected 2-edge, and δA,B = 0 otherwise.
+The signed transfer graph has vertices {A, B} for unordered pairs of distinct current classes.
+A vertex is grounded if the current coefficient rules already force dA,B = 0. A rectangle identity
+dA,B + dC,D = 0 gives a sign-reversing edge between the corresponding vertices. If {A, B} is an
+unresolved selected 2-edge, attach the valid inequality dA,B ≤0.
+In each connected component, all deviations are therefore ±t. Force the whole component to
+zero if it is grounded, if it contains an odd sign cycle, or if unresolved selected 2-edge inequalities
+occur in both bipartition classes. Whenever the deviation of an unresolved selected 2-edge is forced
+to zero, identify its two classes, rebuild the closure and the signed transfer graph, and continue
+until no new identification or orthogonality certificate is obtained.
+We say that G satisfies (RW3±), or is signed admissible, if at the resulting fixed point the
+following terminal conditions hold:
+1. every selected 2-edge is resolved;
+2. distinct selected edges determine distinct equivalence classes;
+3. representatives of every two distinct selected edges are certified orthogonal.
+26
+
+
+--- PAGE ---
+
+Theorem 7.2 (Soundness of (RW3±)). If G = (S, T, E1 ∪E2) satisfies (S) and is signed
+admissible, then the associated doubly simple biquadratic form PG is irreducible. In particular,
+SOS(PG) = |E1| + |E2|.
+Proof. Under (S), every occupied cell occurs in exactly one displayed square, so coefficient
+comparison gives ∥vp∥= 1 for every occupied cell p. The line rule and the rectangle transfer rule
+are direct coefficient identities, hence valid in every SOS representation. For a selected 2-edge
+{p, q} ∈E2, both cell vectors are unit, so
+⟨vp, vq⟩≤1,
+which gives the valid inequality d{p,q} ≤0. For a complementary pair of selected 2-edges, the
+rectangle identity gives d1 +d2 = 0, and the two inequalities d1 ≤0, d2 ≤0 then force d1 = d2 = 0.
+Thus every identification and every forced zero produced by one round of the signed closure is
+universal.
+Inducting over the fixed-point rounds shows that every generated identification and every
+generated orthogonality certificate is universal. At the fixed point, each connected component
+of the signed transfer graph has deviations ±t. If the component is grounded, then t = 0. If it
+contains an odd cycle, repeated sign reversal gives t = −t, hence t = 0. If unresolved selected
+2-edge inequalities occur in both parity classes, then the two-sided inequalities give t ≤0 and
+−t ≤0, hence again t = 0. Therefore every residual off-diagonal deviation certified by the
+fixed-point closure is zero.
+Because the three terminal conditions hold, every selected 2-edge is resolved, distinct selected
+edges remain distinct, and representatives of every two distinct selected edges are orthogonal.
+Hence every SOS representation contains |E1| + |E2| nonzero mutually orthogonal vectors. There-
+fore every SOS representation of PG requires at least |E1| + |E2| squares, while the displayed
+decomposition already has exactly |E1| + |E2| squares. Therefore PG is irreducible and
+SOS(PG) = |E1| + |E2|.
+Definition 7.3 (Signed Zarankiewicz number). Let zSL(m, n) be the maximum total number of
+edges |E1| + |E2| over all limited augmented bipartite graphs with |E1| = z(m, n) that satisfy (S),
+whose 1-edge graph G1 is C4-free, and that are signed admissible.
+Proposition 7.4. For all m, n ≥2,
+BSR(m, n) ≥z2(m, n) ≥zSL(m, n) ≥zRL(m, n) ≥zwL(m, n) ≥z(m, n).
+Proof. The inequality BSR(m, n) ≥z2(m, n) is part of the general hierarchy from Section 3.
+Theorem 7.2 gives z2(m, n) ≥zSL(m, n), since every signed admissible graph counted by zSL is
+irreducible. If a graph satisfies (RW3+), then all selected 2-edges are resolved and all pairwise
+selected-edge orthogonality obligations are already certified. The signed fixed-point closure
+contains all of those certificates and may add more, so it also reaches the three signed terminal
+conditions. Hence every (RW3+)-admissible graph is signed admissible, giving zSL(m, n) ≥
+zRL(m, n). The remaining inequalities zRL(m, n) ≥zwL(m, n) ≥z(m, n) were already proved
+earlier.
+Theorem 7.5. For the 15 × 6 incidence construction of K6,
+zSL(15, 6) = z2(15, 6) = 60.
+27
+
+
+--- PAGE ---
+
+Proof. Appendix A already proves that the p = 3 incidence construction is irreducible and hence
+that z2(15, 6) = 60. The new point here is that the same construction is also certified by the
+signed fixed-point criterion. In Appendix A the proof identifies seven exceptional fibres whose
+entries vanish because an odd number of rectangle transfers returns each entry to itself with a
+minus sign. These are exactly odd cycles in the signed transfer graph.
+For this 15 × 6 witness, the ordinary (RW3+) propagation resolves the complementary pairs
+but leaves precisely the odd-cycle components without a grounded deviation. The signed closure
+additionally uses those odd cycles to force the remaining deviations to zero. An exact signed
+closure computation, implemented independently by two checkers, confirms that every connected
+component is either grounded, contains an odd cycle, or has selected 2-edge variables in both
+parity classes. The verification records are available in [10].
+Thus the construction satisfies (RW3±), so it is counted by zSL(15, 6). Hence
+zSL(15, 6) ≥60.
+By the universal cell bound (Proposition 3.2), z2(15, 6) ≤60. Since z2 ≥zSL, equality holds:
+z2(15, 6) = zSL(15, 6) = 60.
+Corollary 7.6 (Signed four-column consequences). Combining z2 ≥zSL ≥zRL with the known
+four-column equalities gives
+z2(m, 4) = zSL(m, 4) = zRL(m, 4)
+at m = 5, 6, 13 and for every m ≥15. In particular
+zSL(5, 4) = 13,
+zSL(6, 4) = 16,
+zSL(13, 4) = 35,
+and Chen–Chen [4] together with the hierarchy yield
+zSL(m, 4) = zRL(m, 4) = z2(m, 4) =
+5m + 6
+2
+
+(m ≥15).
+Proof. Corollaries 4.19 and 4.23 give the cases m = 5, 6. For m = 13, Chen and Chen [4] prove
+zRL(13, 4) = 35. The universal cell bound of Proposition 3.2 is
+4 · 13 + z(13, 4)
+2
+
+=
+5 · 13 + 6
+2
+
+= 35,
+since z(13, 4) = 13 + 6 by Cul´ık’s formula. Hence 35 = zRL(13, 4) ≤zSL(13, 4) ≤z2(13, 4) ≤35.
+For m ≥15, the same cell bound is ⌊(5m + 6)/2⌋, and [4] proves that zRL and z2 both attain it,
+so zSL does as well.
+Remark 7.7. The equality z2(15, 6) = 60 was already known from the odd-prime incidence theorem.
+What is new in this section is the stronger certificate statement zSL(15, 6) = z2(15, 6) = 60, together
+with a conceptual explanation of why the exceptional p = 3 argument escapes ordinary grounded
+propagation. Whether zSL(15, 6) > zRL(15, 6) remains open, as (RW3+) may still certify another
+construction attaining 60.
+28
+
+
+--- PAGE ---
+
+Remark 7.8. The signed criterion should be viewed as a lower-bound rigidity mechanism,
+complementary to the Gram-perturbation certificates that appear in finite reducibility arguments
+such as the 5 × 4 case. There, one seeks a nonzero symmetric coefficient-preserving perturbation
+H to produce a lower-rank Gram representation and hence a shorter SOS decomposition. Here,
+by contrast, the signed deviations
+dA,B = ⟨vA, vB⟩−δA,B
+measure the freedom of an arbitrary Gram representation away from the displayed one, and
+the signed closure attempts to force that freedom to vanish. We do not claim a converse: an
+ungrounded bipartite signed component only shows that this restricted propagation system has not
+proved rigidity, not that a genuine PSD rank-reducing perturbation must exist.
+8
+Conclusions
+Recursive orthogonality propagation gives a sound certificate for irreducibility and yields strict
+improvements over the weak framework. The three-column theorem determines z2(m, 3) =
+zRL(m, 3) = 2m for every m ≥3, while Corollary 4.14 quantifies its gap from the weak value.
+The finite values requiring separate computations are collected below.
+Grid
+zwL(m, n)
+zRL(m, n)
+(4, 4)
+10
+10
+(5, 4)
+12
+13
+(5, 5)
+16
+17
+(6, 4)
+14
+16
+(7, 4)
+17
+19
+(7, 7)
+28
+≥32
+In four columns one should distinguish equality z2 = zRL from eventual saturation of the
+universal cell bound. Write Um = ⌊(5m+6)/2⌋for m ≥6; this is the cell bound of Proposition 3.2
+once z(m, 4) = m + 6. The present status is as follows.
+m
+zRL(m, 4)
+Um
+z2(m, 4)
+5
+13
+15
+13
+6
+16
+18
+16
+7
+19
+20
+19 ≤z2 ≤20
+8
+21
+23
+21 ≤z2 ≤23
+9
+24
+25
+24 ≤z2 ≤25
+10
+27
+28
+27 ≤z2 ≤28
+11
+29
+30
+29 ≤z2 ≤30
+12
+32
+33
+32 ≤z2 ≤33
+13
+35
+35
+35
+14
+37 or 38
+38
+37 ≤z2 ≤38
+≥15
+Um
+Um
+Um
+The values at m = 5, 6 are proved in this paper. The values zRL(13, 4) = 35 and z2(m, 4) =
+zRL(m, 4) = Um for m ≥15 are due to Chen and Chen [4]; cell-bound saturation at m = 13 then
+29
+
+
+--- PAGE ---
+
+forces zSL(13, 4) = z2(13, 4) = 35 as well. In particular, equality z2 = zRL may occur well before
+cell-bound saturation.
+The incidence construction gives another infinite exact family. For N = 2p with p an odd
+prime, the gap from the weak parameter is at least
+N(N −1)(N −2)
+16
+−N
+4 .
+For p ≥5, the same construction attains the exact value of both z2 and zRL, while for p = 3 the
+signed criterion gives zSL(15, 6) = z2(15, 6) = 60. These results leave the general relationship
+between the recursive certificate and irreducibility as the central question below.
+9
+Open Problems
+1. Determine the remaining four-column cases for z2 = zRL. This paper proves z2(5, 4) =
+zRL(5, 4) = 13 and z2(6, 4) = zRL(6, 4) = 16. Chen and Chen [4] prove zRL(13, 4) = 35, hence
+z2(13, 4) = zSL(13, 4) = zRL(13, 4) = 35, and z2(m, 4) = zRL(m, 4) = Um for all m ≥15. Thus,
+among the cases m ≥5, the unresolved values are m = 7, 8, 9, 10, 11, 12, 14. Separately, this
+paper proves zRL(4, 4) = 10, but the unrestricted equality z2(4, 4) = 10 is not established here.
+Determine whether z2(m, 4) = zRL(m, 4) holds in these remaining cases, or whether some such m
+satisfies z2(m, 4) > zRL(m, 4).
+2. Conjecture: z2 = zRL. The results of this paper support the conjecture z2(m, n) = zRL(m, n)
+for all (m, n). The two-column identity, the exact three-column family, the exact four-column
+results for m = 5, 6, 13 and for all m ≥15 [4], and Corollary 6.4 on the incidence subsequence
+n = 2p,
+m =
+2p
+2
+
+,
+p ≥3 odd prime,
+provide substantial evidence. More specifically, together with Cul´ık’s formula z(m, n) = m +
+n
+2
+
+for m ≥
+n
+2
+
+[6], these results suggest that for each fixed n ≥4 there may exist threshold functions
+g2(n) ≤gSL(n) ≤gRL(n) such that the corresponding parameter equals
+j
+mn+z(m,n)
+2
+k
+for all
+m ≥g•(n). Chen–Chen prove that 15 is a valid threshold for zRL( · , 4), and also prove saturation
+at m = 13, while 37 ≤zRL(14, 4) ≤38; thus the least four-column recursive threshold satisfies
+gRL(4) ∈{13, 15}. The remaining question is whether some pair with n ≥4, outside the cases
+already covered above, satisfies z2(m, n) > zRL(m, n). More generally, does some pair with n ≥4
+satisfy zSL(m, n) > zRL(m, n)?
+Appendix A: A Complete Proof of Theorem 6.3
+The proof is written directly at the level of coefficient vectors. Its only external combinatorial
+input is the classical existence of a perfect one-factorization of K2p for odd prime p.
+A.1 Construction and simultaneous resolution
+Let N = 2p, where p is an odd prime. The columns are the vertices of K2p and the rows are its
+edges. Let E1 be the incidence graph. Choose an outer perfect one-factorization F of K2p. In
+every outer factor F ∈F, label its p row-edges by Fp.
+30
+
+
+--- PAGE ---
+
+For an anchor row g ∈F with label a, pair the remaining row labels by
+a + x ←→a −x,
+x = 1, . . . , p −1
+2
+,
+and on each resulting pair of rows use the two endpoints of g as columns and select both
+complementary diagonals as 2-edges. Every nonincidence cell is used exactly once. Hence
+|E2| = p(2p −1)(p −1),
+R := |E1| + |E2| = p(2p −1)(p + 1).
+Consider one selected complementary rectangle with coefficient vectors v11, v12, v21, v22. Then
+coefficient comparison gives
+⟨v11, v22⟩+ ⟨v12, v21⟩= 2.
+All occupied-cell vectors have norm one, so both inner products are at most one. Therefore
+v11 = v22,
+v12 = v21.
+Thus every selected 2-edge resolves to one well-defined unit vector. The selected edges can be
+partitioned by their outer anchor, and every anchor carries p + 1 resolved vectors.
+A.2 Rigidity inside one outer factor
+Fix an outer factor F and put
+bFp = Fp ∪{∞}.
+For a ∈Fp, define the involution
+ρa(∞) = a,
+ρa(a) = ∞,
+ρa(t) = 2a −t
+(t /∈{a, ∞}).
+Let the two endpoint columns of anchor a be denoted by a0, a1. Its p + 1 resolved vectors are
+indexed as
+qa,t,
+t ∈bFp,
+so that in the row labelled r ∈Fp, the cells in columns a0, a1 carry
+qa,r,
+qa,ρa(r).
+The underlying unordered pairs
+Pa =
+
+{∞, a}
+	
+∪
+
+{a + x, a −x} : x = 1, . . . , p−1
+2
+	
+form the standard perfect one-factorization of Kp+1. For completeness, perfectness can be checked
+directly. For a̸ = b, an affine change of labels sends (a, b) to (0, 1), so it is enough to inspect
+P0 ∪P1. With q = (p −1)/2, the alternating cycle is
+∞, 0, 2, −2, 4, −4, . . . , 2q, −2q = 1, ∞.
+Multiplication by 2 permutes F×
+p , so every finite label occurs exactly once. Hence Pa ∪Pb is a
+Hamilton cycle for every a̸ = b.
+For fixed a, distinct qa,t are orthogonal. If t, u are finite they have representatives in the same
+endpoint column a0. If one label is ∞and the other is u̸ = a, they have representatives in column
+31
+
+
+--- PAGE ---
+
+a1. Finally qa,a and qa,∞are the two incidence cells in the anchor row. In every case a same-row
+or same-column coefficient is zero.
+Now let a̸ = b. Since Pa ∪Pb is an alternating Hamilton cycle, write its matching edges
+cyclically as
+A0, B0, A1, B1, . . . , Aq−1, Bq−1,
+q = p + 1
+2
+,
+with Ak ∈Pa and Bk ∈Pb. If the two underlying matching edges of an oriented pair share a
+finite vertex, the corresponding vectors have representatives in the same row and are orthogonal.
+Otherwise choose one of the two arcs of the alternating Hamilton cycle joining the two
+matching edges so that the boundary incidences are finite and ∞is not in the interior. For
+ordinary matching edges either incident vertex is available; for the unique edge containing ∞, use
+its finite endpoint. If the pair consists of the two matching edges meeting at ∞, first perform one
+rectangle transfer using their finite endpoints. This produces two ordinary matching edges, so
+this preliminary step cannot recur.
+After cyclic relabeling, suppose the chosen arc runs
+Ak, Bk, Ak+1, . . . , Aℓ, Bℓ.
+Choose the finite endpoint r of Ak incident with Bk and the finite endpoint s of Bℓincident with
+Aℓ. The rectangle on rows r, s and the two selected outer endpoint columns sends the current
+inner product, with a minus sign, to one supported on Aℓ, Bk. If ℓ= k, this new pair is adjacent
+at the boundary finite vertex and is zero. If ℓ= k + 1, the pair Ak+1, Bk is also adjacent at a
+finite vertex and is zero. If ℓ≥k + 2, use the other finite endpoint of Aℓ, incident with Bℓ−1,
+and the other finite endpoint of Bk, incident with Ak+1. A second rectangle transfer gives a pair
+supported on Ak+1, Bℓ−1. Thus two transfers shorten the chosen arc by four alternating edges.
+Iteration reaches one of the adjacent zero cases. Therefore all distinct resolved vectors belonging
+to the same outer factor are mutually orthogonal.
+A.3 Cross-factor transfer equations
+Let F, G be distinct outer factors. Since the outer factorization is perfect, F ∪G is a Hamilton
+cycle. Index its vertices cyclically as
+c0, c1, . . . , c2p−1
+so that
+Fi = {c2i, c2i+1},
+Gj = {c2j+1, c2j+2},
+i, j ∈Zp.
+Let αi, βj ∈Fp be the row labels assigned to Fi, Gj. Both α and β are permutations of Fp. Write
+qF
+i,t := qαi,t,
+qG
+j,u := qβj,u,
+and
+Xij(t, u) = ⟨qF
+i,t, qG
+j,u⟩,
+t, u ∈bFp.
+A vector qF
+i,t has a representative at endpoint 0 of Fi exactly when t̸ = ∞, and at endpoint
+1 exactly when t̸ = αi. Similarly qG
+j,u is available at endpoint 0 exactly when u̸ = ∞, and at
+endpoint 1 exactly when u̸ = βj.
+32
+
+
+--- PAGE ---
+
+Choose available endpoints ε, η ∈{0, 1} of Fi, Gj. If the two chosen outer columns are different,
+the corresponding rectangle identity gives
+Xij(t, u) = −Xj+η,i−1+ε
+Tεηt, Uεηu
+
+,
+(A.1)
+with all block indices in Zp, where
+(ε, η)
+(0, 0)
+(0, 1)
+(1, 0)
+(1, 1)
+Tεη
+ραj
+I
+ραj ◦ραi
+ραi
+Uεη
+ρβi−1
+ρβi−1 ◦ρβj
+I
+ρβj
+The move (1, 0) is unavailable when j = i, and (0, 1) is unavailable when j = i −1, because in
+those two cases the selected endpoints are the same outer column.
+The same-column equations give two grounded zero families:
+Xii(t, u) = 0
+(t̸ = αi, u̸ = ∞),
+(A)
+Xi,i−1(t, u) = 0
+(t̸ = ∞, u̸ = βi−1).
+(B)
+A.4 Cross-factor rigidity for p ≥5
+First consider a diagonal block Xii. Family (A) leaves only the cases in the first column below. A
+word such as 01, 11, 10 means successive applications of (A.1) with those endpoint choices.
+initial fibre
+word and terminal entry
+(αi, u), u ∈Fp \ {βi}
+01, 11, 10 ⇝Xi+1,i(4αi+1 −3αi, ρβi(u))
+(αi, βi)
+00, 10, 00, 01 ⇝Xi−1,i−1(3αi −2αi−1, βi)
+(t, ∞), t ∈Fp \ {αi}
+01, 00, 10 ⇝Xi,i−1(ραi(t), 3βi −2βi−1)
+(∞, ∞)
+11, 10, 11, 01 ⇝Xi+1,i+1(ραi+1(αi), 4βi+1 −3βi)
+(αi, ∞)
+01, 00, 00, 01 ⇝Xi−1,i−1(3αi −2αi−1, 4βi−1 −3βi)
+The first and third terminal entries belong to family (B); the other three belong to family
+(A). Direct substitution in (A.1) verifies the terminal formulas and endpoint validity at every
+intermediate step. The only nontrivial arithmetic reduces to identities such as
+3(αi −αi−1)̸ = 0,
+3(βi −βi−1)̸ = 0,
+which hold for p ≥5 because α, β are permutations. Thus
+Xii ≡0
+for every i.
+It remains to reduce the off-diagonal blocks to a diagonal block. Put
+d = j −i ∈{1, . . . , p −1}.
+For every nonzero d, one of the following endpoint-valid words applies:
+fibre condition
+word
+u ∈Fp, t ∈Fp, t̸ = αj
+00, 01
+u ∈Fp, t ∈{∞, αj}
+10, 00
+u = ∞, t̸ = αi
+11, 01
+u = ∞, t = αi, d̸ = −1
+01, 00, 10, 01
+33
+
+
+--- PAGE ---
+
+In the remaining case u = ∞, t = αi, d = −1, family (B) already gives zero. Directly from the
+block-index part of (A.1), every word in the table sends
+d 7−→d −1
+(mod p).
+For the first three rows, endpoint validity follows from distinctness of the relevant α- and β-values.
+For the last row, the final endpoint condition is
+3(βj −βi−1)̸ = 0,
+which holds for p ≥5 because j̸ = i −1. Repetition transports every off-diagonal entry to a
+diagonal block, where it is zero. Hence
+Xij(t, u) = 0
+for all i, j, t, u, p ≥5.
+A.5 The exceptional prime p = 3
+Every permutation of F3 is affine, and affine relabeling preserves the reflection system ρa. Thus,
+independently in the two factors, one may normalize
+αi = βi = i.
+By (A), the only entries of X00 not already zero are
+(t, u) = (0, 0), (0, 1), (0, 2), (0, ∞), (1, ∞), (2, ∞), (∞, ∞).
+For these seven fibres the following endpoint-valid transfer words return to the same entry:
+(t, u)
+odd closed transfer word
+(0, 0)
+00, 10, 00, 01, 00, 10, 00, 10, 11
+(0, 1)
+00, 10, 00, 00, 01
+(0, 2)
+01, 00, 01, 00, 10, 00, 01
+(0, ∞)
+01, 00, 00, 00, 01
+(1, ∞)
+01, 00, 00, 10, 00
+(2, ∞)
+01, 00, 10, 00, 01, 00, 01
+(∞, ∞)
+11, 10, 00, 10, 00, 01, 00, 10, 00
+Substitution in (A.1) verifies endpoint validity and return to the initial fibre. Each rectangle
+transfer contributes a minus sign and every word above has odd length. Consequently every
+exceptional entry satisfies X = −X and is zero. Cyclic symmetry gives Xii = 0 for all i.
+For an off-diagonal block, the first three cases of the preceding off-diagonal table remain valid.
+The only remaining state has u = ∞and t = αi = i. If d = −1, it is already zero by (B); if d = 1,
+the single move 01 lands in a diagonal block because in Z3
+d 7−→−d −2 = 0.
+Thus all cross-factor inner products vanish for p = 3 as well.
+34
+
+
+--- PAGE ---
+
+A.6 Conclusion and equality
+The preceding arguments show that in every SOS representation all
+R = p(2p −1)(p + 1)
+resolved selected-edge vectors are mutually orthogonal. Hence every SOS representation has at
+least R squares, while the displayed decomposition has exactly R squares. Therefore
+z2
+2p
+2
+
+, 2p
+
+≥p(2p −1)(p + 1).
+For the reverse inequality, first note that
+z
+N
+2
+
+, N
+
+= N(N −1).
+With
+m =
+2p
+2
+
+= p(2p −1),
+n = 2p,
+Proposition 3.2 gives
+z2(m, n) ≤mn + z(m, n)
+2
+= p(2p −1)(p + 1).
+Combining the two inequalities proves
+z2
+2p
+2
+
+, 2p
+
+= p(2p −1)(p + 1)
+for every odd prime p.
+35
+
+
+--- PAGE ---
+
+Appendix B: Local certificates for z2(5, 4) ≤13
+This appendix records the local data used in the upper bound of Corollary 4.19. Throughout, a displayed
+form is either a single cell xiyj or a selected two-cell form xiyj + xkyℓ, and irreducibility means that the
+sum of their squares cannot be represented by fewer bilinear squares. Write uij = xiyj. Replacing a
+displayed sub-sum by fewer squares shortens the whole presentation by Lemma 4.17.
+B.1 Reduction rules
+Lemma B.1 (Strip overload). A displayed sub-sum on two rows and q columns, or on q rows and two
+columns, is reducible if it has more than q + 1 squares.
+Proof. Apply BSR(q, 2) ≤q + 1 from [12] to that sub-sum, retaining the other squares.
+Lemma B.2 (Product relation). Suppose displayed forms f1, . . . , fN satisfy
+X
+i<j
+cijfifj = 0,
+(cij)̸ = 0.
+Then their square sum is reducible.
+Proof. Let Hij = Hji = cij/2 and Hii = 0. Then H̸ = 0, tr H = 0, and f⊤Hf = 0. Thus λ = λmax(H) >
+0, and
+I −H/λ ⪰0,
+rank(I −H/λ) ≤N −1,
+f⊤(I −H/λ)f = f⊤f.
+A real symmetric PSD factorization proves the claim. The condition (cij)̸ = 0 refers to the coefficients
+after collecting equal formal products. Every product relation below follows by expanding and using
+(xiyj)(xkyℓ) = (xiyℓ)(xkyj).
+(2)
+Lemma B.3 (Two local SOS reductions). For distinct rows x, y, z and distinct indicated columns,
+(xb + za)2 + (ya + zd)2 + (xd)2 + (yb)2 + (yd)2
+= (xb + yd + za)2 + (xd −yb)2 + (ya)2 + (zd)2,
+(3)
+(xa)2 + (zc)2 + (ya)2 + (yb)2 + (zb)2 + (xc + zd)2 + (xd + za)2
+= (xc)2 + (ya + zb)2 + (yb −za)2 + (xd + zc)2 + (xa + zd)2.
+(4)
+They shorten five squares to four and seven squares to five, respectively.
+Proof. The diagonal cell-square coefficients agree. For (3), cancel the cross terms using (xb)(yd) =
+(xd)(yb) and (za)(yd) = (ya)(zd). For (4), use (xc)(zd) = (xd)(zc), (xd)(za) = (xa)(zd), and (ya)(zb) =
+(yb)(za). All squares outside the indicated sub-sum are retained.
+Write S(x, y, z; a, b, d) for the substitution of (3) and E(x, y, z; a, b, c, d) for the substitution of (4).
+For a set R of row letters and C of column letters, TR,C means: take all ordinary squares in R × C and
+the one or two selected pairs stated in that table row. All their halves lie in the strip, and the square
+count exceeds the strip bound of Lemma B.1. Every single-pair T-certificate below has five squares on a
+2 × 3 or 3 × 2 strip; every two-pair T-certificate has six squares on a 2 × 4 or 4 × 2 strip.
+36
+
+
+--- PAGE ---
+
+Lemma B.4 (Hole pressure). For an irreducible simple m × 4 presentation with T squares, let h(D)
+count the holes in two columns D, and p(D) the selected pairs wholly in D. Then
+h(D) + p(D) ≤3m + 1 −T.
+For m = 5 and T = 14, the right side is 2.
+Proof. The 2m −h(D) occupied cells in D touch exactly 2m −h(D) −p(D) displayed squares. The
+complementary two columns therefore support T −2m + h(D) + p(D) squares, which cannot exceed
+m + 1 by Lemma B.1.
+Lemma B.5 (Counting cover). Let e1, . . . , eM contain every pair that can occur in an irreducible
+presentation over a fixed ordinary base. Suppose each index set Iℓcontains at most one selected pair. If
+positive integer weights wℓsatisfy
+X
+ℓ: i∈Iℓ
+wℓ≥d
+(1 ≤i ≤M),
+then d|E2| ≤P
+ℓwℓ.
+Proof. For indicators ξi ∈{0, 1}, sum the valid inequalities P
+i∈Iℓξi ≤1 with weights wℓ.
+B.2 Base A
+The free cells of base A are s:bcd, p:cd, q:bd, r:bc, and t:a. If ta were occupied, exactly one selected
+pair would touch column a. The other three pairs and both holes would then lie in b, c, d. Summing
+h(D) + p(D) ≤2 over D = bc, bd, cd gives an upper bound of six, while the two holes contribute four
+and those three pairs contribute at least three. Hence ta is a hole.
+Call p, q, r the core rows. A selected pair within a core row is impossible: together with the ordinary
+squares in that row and row t it gives six squares on two rows and four columns. Between core rows p, q,
+the pair pc + qb gives five squares on rows p, q and columns a, b, c; the pair pd + qd gives seven squares
+on columns a, d and five rows. Thus the only core pairs, including their cyclic images, are
+pc + qd,
+pd + qb,
+pc + rb,
+pd + rc,
+qb + rc,
+qd + rb.
+(5)
+All six are equivalent under simultaneous permutations of (p, b), (q, c), and (r, d).
+Normalize one core pair to F = pc + qd. Of the other pairs in (5), only three are disjoint from F.
+The pair pd + qb gives six squares on rows p, q and columns a, b, c, d. The pair pd + rc gives six squares
+on columns c, d and rows p, q, r, t. The remaining possibility qb + rc is excluded by
+(pa)(qb + rc) −(ra)(pc + qd) −(pb)(qa) + (qa)(rd) = 0.
+(6)
+Hence at most one core pair is selected.
+All four pairs then lie in rows s, p, q, r. At least three therefore touch s. Since row s has just three
+free cells, exactly three pairs use one cell of s each, and the fourth is a core pair. Normalize that pair to
+F = pc + qd. The unused core cells are pd, qb, rb, rc; exactly one will be the second hole.
+The partner of sb cannot be qb or rb: a same-column pair in column b, together with the ordinary
+squares in columns a, b, gives seven squares on five rows. Nor can its partner be rc, because
+(sa)(pb) −(pa)(sb + rc) + (ra)(pc + qd) −(qa)(rd) = 0.
+(7)
+37
+
+
+--- PAGE ---
+
+Thus sb+pd is selected. Now sc cannot pair with rc, by the same-column argument on a, c, so its partner
+is qb or rb. If sd pairs with rb, that pair and sb + pd give six squares on rows s, p, r, t and columns b, d.
+If sd pairs with qb, then sc must pair with rb, and
+(sa)(qc) −(qa)(sc + rb) + (ra)(sd + qb) −(sa)(rd) = 0
+(8)
+excludes this choice. Hence sd + rc is selected and sc + ub is selected for u = q or u = r. Both final
+possibilities are covered by
+(sa)(pc + qd) −(qa)(sd + rc) −(pa)(sc + ub) + (qc)(ra) + (pb)(ua) = 0.
+(9)
+The four rectangle cancellations are on row pairs s, p, s, q, q, r, and p, u. In (6)–(9) all factors are
+displayed forms, and collecting formal products leaves a nonzero coefficient vector. Lemma B.2 therefore
+excludes base A.
+B.3 Base B
+The free cells are sb, sc, sd, pc, pd, qa, qd, ra, rc, and tb. The only base relabeling used is σB :
+(q, r; c, d) 7→(r, q; d, c), with the other rows and columns fixed. The fifteen single-pair orbits below have
+total size 25. Their complement is exactly the following 20 indices.
+i
+pair
+i
+pair
+1
+sb + sc
+11
+sd + qa
+2
+sb + sd
+12
+sd + qd
+3
+sb + pc
+13
+sd + rc
+4
+sb + pd
+14
+sd + tb
+5
+sb + qd
+15
+pc + qd
+6
+sb + rc
+16
+pc + ra
+7
+sc + qd
+17
+pd + qa
+8
+sc + ra
+18
+pd + rc
+9
+sc + rc
+19
+qa + rc
+10
+sc + tb
+20
+qd + ra
+Forbidden single pairs, with orbit size under σB and certificate:
+pair
+size
+certificate
+pair
+size
+certificate
+sb + qa
+2
+Tspq,ab
+pc + qa
+2
+Tpq,abc
+sb + tb
+1
+Tspt,ab
+pc + rc
+2
+Tpqr,bc
+sc + sd
+1
+Tst,acd
+pc + tb
+2
+Tpt,abc
+sc + pc
+2
+Tspt,ac
+qa + qd
+2
+Tqt,acd
+sc + pd
+2
+(10)
+qa + ra
+1
+Tpqr,ab
+sc + qa
+2
+Tsqt,ac
+qa + tb
+2
+Tqt,abc
+pc + pd
+1
+Tpt,acd
+qd + rc
+1
+Tqr,bcd
+qd + tb
+2
+Tqt,bcd
+Any two selected pairs sharing a cell are incompatible by simplicity. The following two-pair exclusions,
+together with their σB-images, are used for the counting cover. The action on indices is
+σB = (1 2)(3 4)(5 6)(7 13)(8 11)(9 12)(10 14)(15 18)(16 17)(19 20).
+38
+
+
+--- PAGE ---
+
+indices
+size
+certificate
+(3, 8)
+2
+S(r, p, s; c, a, b)
+(3, 9)
+2
+Tspqr,bc
+(3, 10)
+2
+Tspqt,bc
+(5, 10)
+2
+S(q, t, s; b, d, c)
+(5, 11)
+2
+E(s, t, q; a, c, b, d)
+(5, 13)
+2
+S(r, q, s; d, c, b)
+(5, 14)
+2
+Tsqrt,bd
+(7, 11)
+2
+E(s, p, q; a, b, c, d)
+(7, 13)
+1
+Tsqrt,cd
+(7, 14)
+2
+S(t, q, s; d, b, c)
+(7, 19)
+2
+(11)
+(8, 11)
+1
+(12)
+(8, 12)
+2
+(13)
+(8, 19)
+2
+Tsqrt,ac
+(9, 12)
+1
+Tsqrt,cd
+(9, 20)
+2
+(14)
+(15, 17)
+2
+Tpq,abcd
+(15, 18)
+1
+Tpqrt,cd
+(15, 19)
+2
+(15)
+(16, 17)
+1
+(16)
+(16, 19)
+2
+Tpqrt,ac
+(19, 20)
+1
+Tqr,abcd
+The polynomial certificates are
+(sa)(tc) −(ta)(sc + pd) + (pa)(td) = 0,
+(10)
+(sa)(tc) −(ta)(sc + qd) + (td)(qa + rc) −(rd)(tc) = 0,
+(11)
+(qc)(ta) −(tc)(sd + qa) + (td)(sc + ra) −(rd)(ta) = 0,
+(12)
+(qc)(td) −(tc)(sd + qd) + (td)(sc + ra) −(rd)(ta) = 0,
+(13)
+(sa)(tc) −(ta)(sc + rc) + (tc)(qd + ra) −(qc)(td) = 0,
+(14)
+(pa)(qb) −(pb)(qa + rc) + (rb)(pc + qd) −(qb)(rd) = 0,
+(15)
+(pb)(qc) −(qb)(pc + ra) + (rb)(pd + qa) −(pb)(rd) = 0.
+(16)
+Each identity vanishes by (2), and collecting formal products leaves a nonzero coefficient vector.
+In an irreducible presentation each of the following six classes contains at most one selected index,
+with the indicated weights.
+class
+weight
+indices
+B1
+1
+{1, 2, 3, 4, 5, 6}
+B2
+1
+{2, 4, 5, 11, 12, 14}
+B3
+1
+{5, 6, 7, 10, 13, 14}
+B4
+1
+{1, 3, 6, 8, 9, 10}
+B5
+1
+{7, 8, 9, 11, 12, 13, 19, 20}
+B6
+2
+{15, 16, 17, 18, 19, 20}
+Writing ξi for the selection indicators, the weighted sum of these six left sides is exactly
+2
+20
+X
+i=1
+ξi + ξ5 + ξ6 + ξ19 + ξ20.
+39
+
+
+--- PAGE ---
+
+The sum of the right sides is 7. Lemma B.5 therefore gives 2|E2| ≤7, contradicting |E2| = 4.
+The pairs of indices in each class whose cell supports are disjoint are as follows; every other pair in
+the class shares a cell. Each listed pair is one of the two-pair exclusions above, or its image under σB.
+B1 : ∅,
+B2 : (4, 11), (4, 12), (4, 14), (5, 11), (5, 14),
+B3 : (5, 10), (5, 13), (5, 14), (6, 7), (6, 10), (6, 14), (7, 13), (7, 14), (10, 13),
+B4 : (3, 8), (3, 9), (3, 10), (6, 8), (6, 10),
+B5 : (7, 11), (7, 13), (7, 19), (8, 11), (8, 12), (8, 13), (8, 19), (9, 11),
+(9, 12), (9, 20), (11, 20), (12, 19), (13, 20), (19, 20),
+B6 : (15, 17), (15, 18), (15, 19), (16, 17), (16, 18),
+(16, 19), (17, 20), (18, 20), (19, 20).
+The weighted membership multiplicities of indices 1, . . . , 20 are 2, 2, 2, 2, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3,
+and the total class weight is seven.
+B.4 Base C
+The free cells are sc, sd, pb, pd, qa, qd, rb, rc, ta, and tc. Use the two commuting involutions
+σC : (p q)(r t) on rows and (a b) on columns,
+τC : (p r)(q t) on rows and (c d) on columns.
+Their four images suffice. The seven single-pair orbits below have total size 20. Their complement is
+exactly the following 25 indices.
+i
+pair
+i
+pair
+i
+pair
+1
+sc + sd
+10
+pb + pd
+19
+qd + rc
+2
+sc + pd
+11
+pb + qd
+20
+qd + ta
+3
+sc + qd
+12
+pb + rc
+21
+rb + rc
+4
+sc + rb
+13
+pd + qa
+22
+rb + tc
+5
+sc + ta
+14
+pd + qd
+23
+rc + ta
+6
+sd + pb
+15
+pd + rb
+24
+rc + tc
+7
+sd + qa
+16
+pd + tc
+25
+ta + tc
+8
+sd + rc
+17
+qa + qd
+9
+sd + tc
+18
+qa + tc
+Forbidden single pairs:
+pair
+size
+certificate
+sc + pb
+4
+Tsp,abc
+sc + rc
+4
+Tspr,ac
+pb + qa
+2
+Tpq,abc
+pb + rb
+2
+Tspr,ab
+pb + ta
+2
+Tspt,ab
+pb + tc
+4
+Tpqt,bc
+pd + rc
+2
+Tpr,acd
+40
+
+
+--- PAGE ---
+
+Together with shared-cell conflicts, the following local two-pair exclusions are sufficient for every
+counting class. The generators act on the indices by
+σC = (2 3)(4 5)(6 7)(8 9)(10 17)(11 13)
+(12 18)(15 20)(16 19)(21 25)(22 23),
+τC = (2 8)(3 9)(4 6)(5 7)(10 21)(11 22)
+(12 15)(13 23)(14 24)(16 19)(17 25)(18 20).
+Fixed indices are omitted.
+indices
+size
+certificate
+(1, 10)
+4
+Tsp,abcd
+(1, 12)
+4
+(17)
+(2, 6)
+4
+Tsp,abcd
+(2, 7)
+4
+S(q, p, s; d, a, c)
+(2, 11)
+4
+S(s, q, p; d, c, b)
+(2, 12)
+4
+(18)
+(2, 21)
+4
+(19)
+(4, 6)
+2
+(20)
+(4, 10)
+4
+(21)
+(4, 12)
+4
+Tspqr,bc
+(4, 23)
+4
+S(t, s, r; c, a, b)
+(4, 24)
+4
+Tsqrt,bc
+(10, 21)
+2
+Tpr,abcd
+(11, 13)
+2
+Tpq,abcd
+(11, 15)
+4
+Tpqrt,bd
+(11, 16)
+4
+S(t, q, p; d, c, b)
+(12, 15)
+2
+Tpr,abcd
+(16, 19)
+1
+Tpqrt,cd
+The polynomial certificates are
+(sa)(rd) −(ra)(sc + sd) + (sa)(pb + rc) −(sb)(pa) = 0,
+(17)
+(sa)(pb + rc) −(sb)(pa) −(ra)(sc + pd) + (pa)(rd) = 0,
+(18)
+(sa)(rb + rc) −(ra)(sc + pd) −(sb)(ra) + (pa)(rd) = 0,
+(19)
+(sa)(pc) −(pa)(sc + rb) + (ra)(sd + pb) −(sa)(rd) = 0,
+(20)
+(sa)(pc) −(pa)(sc + rb) + (ra)(pb + pd) −(pa)(rd) = 0.
+(21)
+As before, expansion by (2) proves each equation, and each is a formally nonzero relation between
+products of distinct displayed forms.
+Each of the following eleven classes contains at most one selected index.
+41
+
+
+--- PAGE ---
+
+class
+weight
+indices
+C1
+1
+{1, 2, 4, 6, 10, 12, 15, 21}
+C2
+1
+{1, 4, 6, 8, 10, 12, 15, 21}
+C3
+1
+{1, 5, 7, 9, 17, 18, 20, 25}
+C4
+1
+{1, 3, 5, 7, 17, 18, 20, 25}
+C5
+1
+{1, 2, 3, 6, 7}
+C6
+1
+{3, 11, 13, 14, 17, 19, 20}
+C7
+1
+{2, 10, 11, 13, 14, 15, 16}
+C8
+1
+{11, 13, 14, 16, 19}
+C9
+1
+{9, 16, 18, 22, 23, 24, 25}
+C10
+1
+{8, 12, 19, 21, 22, 23, 24}
+C11
+1
+{4, 5, 8, 9, 22, 23, 24}
+If ηi are the selection indicators, the sum of the eleven left sides is exactly 3 P25
+i=1 ηi+2η1. Consequently
+3|E2| ≤11, contradicting four selected pairs. Index 1 occurs in five classes and every other index occurs
+in three.
+The pairs of indices in each class whose cell supports are disjoint are as follows. Each listed pair is
+one of the two-pair exclusions above, or its image under σC or τC.
+C1 : (1, 10), (1, 12), (1, 15), (1, 21), (2, 6), (2, 12), (2, 21),
+(4, 6), (4, 10), (4, 12), (6, 15), (6, 21), (10, 21), (12, 15),
+C2 : (1, 10), (1, 12), (1, 15), (1, 21), (4, 6), (4, 8), (4, 10), (4, 12),
+(6, 15), (6, 21), (8, 10), (8, 15), (10, 21), (12, 15),
+C3 : (1, 17), (1, 18), (1, 20), (1, 25), (5, 7), (5, 9), (5, 17), (5, 18),
+(7, 20), (7, 25), (9, 17), (9, 20), (17, 25), (18, 20),
+C4 : (1, 17), (1, 18), (1, 20), (1, 25), (3, 7), (3, 18), (3, 25), (5, 7),
+(5, 17), (5, 18), (7, 20), (7, 25), (17, 25), (18, 20),
+C5 : (2, 6), (2, 7), (3, 6), (3, 7),
+C6 : (3, 13), (11, 13), (13, 19), (13, 20),
+C7 : (2, 11), (11, 13), (11, 15), (11, 16),
+C8 : (11, 13), (11, 16), (13, 19), (16, 19),
+C9 : (9, 23), (16, 23), (18, 23), (22, 23),
+C10 : (8, 22), (12, 22), (19, 22), (22, 23),
+C11 : (4, 8), (4, 9), (4, 23), (4, 24), (5, 8), (5, 9), (5, 22), (5, 24),
+(8, 22), (9, 23), (22, 23).
+This completes the three-base analysis: no irreducible total-14 augmentation exists over A, B, or C.
+42
+
+
+--- PAGE ---
+
+Data and computational reproducibility
+The code and data supporting the computational results in this paper are publicly available in
+the accompanying repository [10]:
+https://github.com/johanlofberg/biquadratics/tree/main/second_order_
+zarankiewicz_numbers.
+The repository contains explicit witnesses, exhaustive-search records, and independent verification
+procedures, together with documentation linking the reported numerical claims to their supporting
+computations.
+Acknowledgments
+This work was supported by the Jiangsu Provincial Scientific Research Center of Applied Mathe-
+matics (Grant No. BK20233002). During the preparation of this work, the authors used OpenAI
+GPT-5.6 Sol for some proof exploration, hypothesis generation, and code development for proof
+verification. The authors subsequently reviewed, checked, and extended the generated material as
+needed and take full responsibility for the content of the publication.
+References
+[1] Bollob´as, B. Extremal Graph Theory. Dover Publications, 2004.
+[2] Bryant, D. et al. Perfect 1-factorizations. Mathematica Slovaca 2019, 69, 479-496.
+[3] Chen, G.; Horsley, D.; Mammoliti, A. Zarankiewicz numbers near the triple system threshold.
+J. Comb. Des. 2024, 32, 556-576.
+[4] Chen, Z.; Chen, Y. Recursive-line Zarankiewicz numbers with four columns. arXiv 2026,
+arXiv:2609.11093.
+[5] Choi, M.D.; Lam, T.Y.; Reznick, B. Sums of squares of real polynomials. Proc. Symp. Pure
+Math. 1995, 58, 103-126.
+[6] ˇCul´ık, K. Teilweise L¨osung eines verallgemeinerten Problems von K. Zarankiewicz. Annales
+Polonici Mathematici 1956, 3, 165–168.
+[7] Guy, R.K. A many-faceted problem of Zarankiewicz. In The Many Facets of Graph Theory;
+Chartrand, G., Kapoor, S.F., Eds.; Springer, 1969; pp. 129-141.
+[8] Kobayashi, M. On perfect one-factorization of the complete graph K2p. Graphs and Combi-
+natorics 1989, 5, 351-353.
+[9] Kov´ari, T.; S´os, V.; Tur´an, P. On a problem of K. Zarankiewicz. Coll. Math. 1954, 3, 50-57.
+[10] L¨ofberg, J.; Qi, L. Reproducible computations for Second Order Zarankiewicz Num-
+ber. GitHub repository, 2026. https://github.com/johanlofberg/biquadratics, version
+162ca48.
+43
+
+
+--- PAGE ---
+
+[11] Nikiforov, V. A contribution to the Zarankiewicz problem. Linear Algebra Appl. 2010, 432,
+1405-1411.
+[12] Qi, L.; Cui, C.; Xu, Y. Biquadratic SOS rank and augmented Zarankiewicz number. Mathe-
+matics 2026, 14, 1552.
+[13] Qi, L.; Cui, C.; Xu, Y. A weak condition for limited augmented Zarankiewicz numbers.
+Mathematics 2026, 14, 3052.
+[14] Qi, L.; L¨ofberg, J.; Chen, Y. Exact and asymptotic values for weak limited augmented
+Zarankiewicz numbers in the m × 3 case. arXiv 2026, arXiv:2608.06050v3.
+[15] Reiman, I. ¨Uber ein Problem von K. Zarankiewicz. Acta Math. Acad. Sci. Hung. 1958, 9,
+269-273.
+[16] Zarankiewicz, K. Problem P 101. Coll. Math. 1951, 2, 301.
+44

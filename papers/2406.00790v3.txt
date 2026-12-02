@@ -1,0 +1,1262 @@
+ 
+
+ Open problems on relations of numerical semigroups 
+
+ Skip to main content 
+
+ Report GitHub Issue 
+ × 
+
+ Title: 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+
+ Submit without GitHub 
+ Submit in GitHub 
+
+ Why HTML? 
+
+ Report Issue 
+
+ Back to Abstract 
+
+ Download PDF 
+
+ Contents 
+
+ Reading mode 
+
+ Colour theme 
+
+ Abstract. 
+ 1 Generalities 
+ 2 Embedding dimension and multiplicity 
+ 3 Width 
+ 4 Symmetric semigroups 
+ 5 Almost symmetric semigroups 
+ 6 Uniform boundedness 
+ 7 Complete intersections 
+ 8 Frobenius number 
+ References 
+
+ License: arXiv.org perpetual non-exclusive license
+
+arXiv:2406.00790v3 [math.CO] 28 Sep 2026 
+
+ Open problems on relations of numerical semigroups 
+
+ Alessio Moscariello and Alessio Sammartano
+
+ Address:  Alessio Moscariello: Dipartimento di Matematica e Informatica
+ Università degli Studi di Catania
+ Catania
+ Italy
+
+ Email address: alessio.moscariello@unict.it 
+
+ Address:  Alessio Sammartano: Dipartimento di Matematica 
+ Politecnico di Milano 
+ Milan 
+ Italy
+
+ Email address: alessio.sammartano@polimi.it 
+
+ Abstract. 
+
+ In this paper,
+we collect some open problems about minimal presentations of numerical semigroups and, more generally,
+about defining ideals and free resolutions of their semigroup rings and associated graded rings.
+We emphasize both long-standing problems and more recent questions and developments. 
+
+ Added 2026: slightly updated version of the problem list, marking the problems that were solved. 
+
+ 2020 Mathematics Subject Classification Primary: 20M14; Secondary: 05E40, 11D07, 13F65, 14H20 
+
+ Introduction 
+
+ A classical goal of algebra is to study an object by means of generators and relations among the generators.
+In this paper, we consider this problem for some of the most elementary objects in mathematics:
+ numerical semigroups , i.e. (cofinite) additive submonoids $\Gamma\subseteq\mathbb{N}$ .
+Despite the apparent simplicity,
+this topic is surprisingly rich, and ripe with interesting connections with various areas of mathematics,
+such as combinatorics, number theory, algebraic geometry, and coding theory.
+Our point of view is mainly that of commutative algebra, and some questions in this paper are inspired by this perspective. 
+
+ The purpose of this paper is to
+highlight the richness of this area, by
+advertising some of the most interesting open questions about relations of numerical semigroups. 1 1 
+ 1 
+
+ Some previous surveys on related topics are
+ [ B06 , BGT02 , GS20 , S18 ] . 
+We interpret the term “relations” in a broad sense.
+The primary object of interest is minimal presentations of a numerical semigroup $\Gamma$ ,
+that is, minimal collections of relations among the generators of $\Gamma$ .
+However,
+this is equivalent to studying the generators of the toric ideal of the local semigroup ring $\Bbbk\llbracket\Gamma\rrbracket$ ,
+or of the graded semigroup ring $\Bbbk[\Gamma]$ .
+This simple observation points to several natural and interesting generalizations, such as
+the investigation of the higher syzygies of the semigroup rings,
+of the defining ideal of the associated graded ring
+ $\mathrm{gr}(\Bbbk\llbracket\Gamma\rrbracket)$ ,
+or of more general 1-dimensional local rings. 
+
+ A secondary aim of this paper is to emphasize the advantages brought by
+casting problems in the framework of commutative algebra, in particular,
+in the framework of free resolutions.
+One is the uniform treatment of several different invariants of a numerical semigroup $\Gamma$ :
+for example,
+the number of minimal relations and the type of $\Gamma$ are respectively the first and last Betti numbers of the semigroup rings, while the Frobenius number of $\Gamma$ can be read from the degrees of the syzygies of $\Bbbk[\Gamma]$ .
+Another advantage is that conditions like being a symmetric or complete intersection numerical semigroup assume a clear interpretation in terms of free resolutions.
+Finally,
+a main advantage of this approach is the access it gives to a variety of tools developed in commutative algebra for the analysis of Hilbert functions, Betti numbers, Hilbert schemes of points, etc. 
+
+ Contents 
+
+ 1 Generalities 
+ 2 Embedding dimension and multiplicity 
+ 3 Width 
+ 4 Symmetric semigroups 
+ 5 Almost symmetric semigroups 
+ 6 Uniform boundedness 
+ 7 Complete intersections 
+ 8 Frobenius number 
+ References 
+
+ 1. Generalities 
+
+ In this section, we fix the basic notation for this paper and introduce the main concepts related to numerical semigroups and the various commutative rings associated to them.
+We refer to
+ [ RGS09 ] 
+for background on numerical semigroups, and to [ E95 , HH11 ] for
+commutative algebra notions. 
+
+ Let $\mathbb{N}$ denote the set of non-negative integers.
+A numerical semigroup $\Gamma\subseteq\mathbb{N}$ is a cofinite additive submonoid of $\mathbb{N}$ .
+The cofiniteness condition is often unnecessary, since every non-zero additive submonoid of $\mathbb{N}$ is isomorphic to a numerical semigroup.
+A numerical semigroup has a unique minimal set of generators $g_{1} 
+
+ There is a semigroup homomorphism $\varphi:\mathbb{N}^{e}\to\mathbb{N}$ defined by $\varphi(a_{1},\ldots,a_{e})=\sum_{i=1}^{e}a_{i}g_{i}$ .
+The kernel congruence of $\varphi$ is $\ker(\varphi)=\{(\mathbf{a},\mathbf{b})\in\mathbb{N}^{e}\times\mathbb{N}^{e}\,\mid\,\varphi(\mathbf{a})=\varphi(\mathbf{b})\}$ ,
+and a minimal set of generators of the congruence $\ker(\varphi)$ is called a
+minimal presentation of $\Gamma$ .
+The cardinality of a minimal presentation of $\Gamma$ depends only on $\Gamma$ (cf. [ RGS09 , Corollary 8.13] ), we denote it by $\rho(\Gamma)$ and
+refer to it informally as the number of relations of $\Gamma$ . 
+
+ Let $\Bbbk$ be a field.
+We now describe various ways to associate a commutative $\Bbbk$ -algebra to a numerical semigroup $\Gamma$ .
+Each of them has its advantages and disadvantages, and can be used in different ways to apply commutative algebra methods to obtain information on the semigroup. 
+
+ The graded semigroup ring is $A_{\Gamma}=\Bbbk[\Gamma]=\Bbbk[\tau^{\gamma}\,\mid\,\gamma\in\Gamma]\subseteq\Bbbk[\tau]$ , where $\tau$ is a variable.
+It is a 1-dimensional positively graded Noetherian $\Bbbk$ -domain, where $\deg(\tau^{\gamma})=\gamma\in\mathbb{N}$ .
+In particular, it is Cohen-Macaulay.
+Notice that $A_{\Gamma}$ is not a standard graded $\Bbbk$ -algebra unless $\Gamma=\mathbb{N}$ , since its algebra generators have degrees greater than 1. 
+
+ The local semigroup ring is $R_{\Gamma}=\Bbbk\llbracket\Gamma\rrbracket=\Bbbk\llbracket\tau^{\gamma}\,\mid\,\gamma\in\Gamma\rrbracket\subseteq\Bbbk\llbracket\tau\rrbracket$ , that is, the completion of $A_{\Gamma}$ with respect to its homogeneous maximal ideal.
+It is a 1-dimensional Noetherian local domain, and it is Cohen-Macaulay.
+Its multiplicity as a local ring coincides with $\mathrm{mult}(\Gamma)$ .
+For most purposes, one could consider instead the localization of $A_{\Gamma}$ at its homogeneous maximal ideal. 
+
+ The associated graded ring of $R_{\Gamma}$ is $G_{\Gamma}=\mathrm{gr}(R_{\Gamma})=\bigoplus_{i\geq 0}{\mathfrak{m}^{i}}/{\mathfrak{m}^{i+1}}$ ,
+where $\mathfrak{m}$ denotes the maximal ideal of $R_{\Gamma}$ .
+It is a 1-dimensional standard graded Noetherian $\Bbbk$ -algebra.
+However, it is not a domain unless $\Gamma=\mathbb{N}$ , and often it is not even Cohen-Macaulay.
+In all three cases $A_{\Gamma},R_{\Gamma},G_{\Gamma}$ ,
+the embedding dimension of the ring, i.e. the number of generators of the maximal ideal, coincides with $\mathrm{edim}(\Gamma)$ . 
+
+ Let $R$ be any Noetherian local (respectively, positively graded) $\Bbbk$ -algebra.
+A minimal regular presentation of $R$ is a surjective local (respectively, graded) $\Bbbk$ -algebra homomorphism $S\to R$ such that $S$ is a regular local ring (respectively, a graded polynomial ring over $\Bbbk$ ) and such that $\mathrm{edim}(R)=\mathrm{edim}(S)$ .
+The Betti numbers of $R$ over $S$ are
+the integers
+ $b_{i}(R)=\dim_{\Bbbk}\mathrm{Tor}_{i}^{S}(R,\Bbbk).$ 
+They are the ranks of the free modules in a minimal free resolution of $R$ as $S$ -module.
+The notation is justified, since they are independent of the choice of a minimal regular presentation.
+We have $b_{0}(R)=1$ , whereas $b_{1}(R)$ is the number of generators of the defining ideal of $R$ ,
+that is, the kernel of the presentation $S\to R$ .
+Moreover, 
+
+ (1) 
+
+ $\sum_{i\geq 0}(-1)^{i}b_{i}(R)=0.$ 
+
+ If $R$ is graded, then we can also consider the graded Betti numbers of $R$ over $S$ , defined as
+ $b_{i,j}(R)=\dim_{\Bbbk}[\mathrm{Tor}_{i}^{S}(R,\Bbbk)]_{j}.$ 
+Here,
+the notation $[V]_{j}$ indicates the graded component of degree $j$ of a graded vector space $V$ .
+The integer $b_{i,j}(R)$ counts the number of $i$ th syzygies of degree $j$ , that is,
+the number of elements of degree $j$ in a basis of the $i$ th free module in a minimal graded free resolution of $R$ over $S$ .
+Clearly, we have $\sum_{j}b_{i,j}(R)=b_{i}(R)$ and, thus, the Betti numbers $b_{i}(R)$ are sometimes called the total Betti numbers, to avoid confusion with the graded ones. 
+
+ Let $\Gamma$ be a numerical semigroup.
+We have $b_{i}(A_{\Gamma})=b_{i}(R_{\Gamma})\leq b_{i}(G_{\Gamma})$ for all $i$ .
+Moreover, we have $b_{0}(A_{\Gamma})=1,b_{1}(A_{\Gamma})=\rho(\Gamma),b_{e-1}(A_{\Gamma})=\mathrm{t}(\Gamma)$ , and $b_{i}(A_{\Gamma})\neq 0$ if and only if
+ $0\leq i\leq e-1$ .
+On the other hand, we have $b_{i}(G_{\Gamma})=0$ if $i>e$ ,
+and $b_{e}(G_{\Gamma})=0$ if and only if $G_{\Gamma}$ is Cohen-Macaulay. 
+
+ The Betti numbers (graded or total) of $A_{\Gamma}$ can be computed in terms of homology groups of certain simplicial complexes associated to $\Gamma$ ,
+cf. [ BH97 , CM91 ] .
+It follows from [ BH97 , Theorem 2.1] that, in general, they depend on the characteristic of the ground field.
+(Observe that
+the first and last Betti numbers do not depend on the characteristic, as they can be read off from combinatorial data of $\Gamma$ .)
+It is unknown whether a simplicial description exists for the associated graded ring. 
+
+ Problem 1 . 
+
+ Let $\Gamma$ be a numerical semigroup.
+Is it possible to compute
+the Betti numbers $b_{i}(G_{\Gamma})$ or $b_{i,j}(G_{\Gamma})$ via homology of appropriate simplicial complexes? 
+
+ 2. Embedding dimension and multiplicity 
+
+ When studying Betti numbers of semigroup rings, it is natural to classify numerical semigroups by their embedding dimension.
+The only semigroup with $\mathrm{edim}(\Gamma)=1$ is $\Gamma=\mathbb{N}$ .
+When $\mathrm{edim}(\Gamma)=2$ , $R_{\Gamma}$ is the coordinate ring of an affine plane curve, and $b_{1}(\Gamma)=1$ .
+The case $\mathrm{edim}(\Gamma)=3$ is completely described in the following theorem. 
+
+ Theorem 1 ( [ H70 ] ) . 
+
+ Let $\Gamma$ be a numerical semigroup with $\mathrm{edim}(\Gamma)=3$ .
+If $\Gamma$ is symmetric, then $b_{1}(R_{\Gamma})=2$ and $b_{2}(R_{\Gamma})=1$ .
+If $\Gamma$ is not symmetric, then $b_{1}(R_{\Gamma})=3$ and $b_{2}(R_{\Gamma})=2$ . 
+
+ See Section 4 for the definition of symmetric semigroup.
+The situation becomes more complicated when $\mathrm{edim}(\Gamma)\geq 4$ .
+Bresinsky [ B75b ] discovered a family of semigroups of embedding dimension 4 with arbitrarily large number of minimal relations,
+while
+Backelin [ FGH86 , p.75] discovered a family of semigroups of embedding dimension 4 with arbitrarily large type.
+Another such family appeared in [ A99 ] .
+By applying the gluing construction [ GS19 ] ,
+one can easily produce families with the same behavior and $\mathrm{edim}(\Gamma)>4$ . 
+
+ It is, therefore, necessary to refine the analysis by taking into account other invariants besides the embedding dimension.
+The most natural choice is the multiplicity,
+since Betti numbers of Cohen-Macaulay rings of bounded multiplicity are bounded.
+Specifically, if $R$ is a Cohen-Macaulay ring with multiplicity $m$ , we have
+ $b_{i}(R)\leq i{m\choose i+1}$ for all $1\leq i\leq m-1$ ,
+see for example [ V94 ] .
+The extremal case is well-understood:
+it is not hard to see that the following conditions are equivalent. 
+
+ • 
+
+ $\Gamma$ has maximal embedding dimension $\mathrm{edim}(\Gamma)=\mathrm{mult}(\Gamma)$ ; 
+
+ • 
+
+ $\Gamma$ has maximal type $\mathrm{t}(\Gamma)=\mathrm{mult}(\Gamma)-1$ ; 
+
+ • 
+
+ $R_{\Gamma}$ has maximal Betti number $b_{i}(R_{\Gamma})=i{\mathrm{mult}(\Gamma)\choose i+1}$ for some, equivalently, every, $1\leq i\leq\mathrm{mult}(\Gamma)-1$ ; 
+
+ • 
+
+ $G_{\Gamma}$ has maximal Betti number $b_{i}(G_{\Gamma})=i{\mathrm{mult}(\Gamma)\choose i+1}$ for some, equivalently, every, $1\leq i\leq\mathrm{mult}(\Gamma)-1$ . 
+
+ The central problem in this section is the following. 
+
+ Problem 2 ( [ EHOOPK24 , Question 7.2] ) . 
+
+ Let $e,m\in\mathbb{N}$ with $3\leq e 
+
+ $\mathscr{R}(e,m)=\sup\big\{\rho(\Gamma)\,\mid\,\mathrm{edim}(\Gamma)=e+1,\,\mathrm{mult}(\Gamma)=m\big\}.$ 
+
+ When $m-e$ is small, some values of $\mathscr{R}(e,m)$ were determined in the following theorem. 
+
+ Theorem 2 ( [ RGS98 ] ) . 
+
+ If $m-e\leq 3$ , then
+ $\mathscr{R}(e,m)={e+1\choose 2}$ . 
+
+ This result was later extended in [ MS25 ] . 
+
+ Theorem 3 ( [ MS25 , Theorem 3.3] ) . 
+
+ We have $\mathscr{R}(e,e+4)=\mathscr{R}(e,e+5)={e+1\choose 2}+1$ and
+ $\mathscr{R}(e,e+6)={e+1\choose 2}+2$ . 
+
+ As observed in [ RGS98 , Section 1.3] ,
+Problem 2 becomes more complicated as $m-e$ increases.
+In particular, for each fixed value of $\delta=m-e\geq 6$ , unlike Theorems 2 and 3 ,
+it is not possible to obtain a polynomial formula for $\mathscr{R}(e,e+\delta)$ that is valid for all $e$ .
+For example, we have the following result. 
+
+ Theorem 4 ( [ MS25 , Theorem 3.2, Example 4.3, Proposition 4.6] ) . 
+
+ We have $\mathscr{R}(e,e+7)={e+1\choose 2}+4$ for $e\geq 9$ , but $\mathscr{R}(e,e+7) 
+
+ If we consider instead the smallest value of the embedding dimension for which the problem is open,
+the following conjecture proposes an answer to Problem 2 . 
+
+ Problem 3 ( [ EHOOPK24 , Conjecture 7.1] ) . 
+
+ We have $\mathscr{R}(3,m)=\lfloor 2+2\sqrt{m}\rfloor.$ 
+
+ Now, we discuss a general upper bound for $\mathscr{R}(e,m)$ obtained in [ ERV91 ] .
+For each $n,d\in\mathbb{N}_{>0}$ ,
+there exist unique integers $n_{d}>n_{d-1}>\cdots>n_{j}\geq j\geq 1$ 
+such that $n={n_{d}\choose d}+{n_{d-1}\choose d-1}+\cdots+{n_{j}\choose j}$ .
+Let $n^{\langle d\rangle}=\binom{n_{d}+1}{d+1}+\binom{n_{d-1}+1}{d}+\cdots+\binom{n_{j}+1}{j+1}.$ 
+Let $e,m\in\mathbb{N}$ be such that $3\leq e 
+
+ Theorem 5 ( [ ERV91 , Theorem 5.1] ) . 
+
+ We have $\mathscr{R}(e,m)\leq\mathscr{C}(e,m)$ for all $e,m$ . 
+
+ In fact, [ ERV91 , Theorem 5.1] applies to all Cohen-Macaulay local rings, and Theorem 5 is the special case of $R_{\Gamma}$ .
+Thus, a natural first step towards solving Problem 2 is the following: 
+
+ Problem 4 . 
+
+ Determine the values of $e,m$ for which $\mathscr{R}(e,m)=\mathscr{C}(e,m)$ . 
+
+ A partial answer is provided by the following result. 
+
+ Theorem 6 ( [ MS25 , Theorem 1.2] ) . 
+
+ Let $e,m\in\mathbb{N}$ be such that $3\leq e 
+
+ (1) 
+
+ For each fixed value of $\delta$ , we have $\mathscr{R}(e,e+\delta)=\mathscr{C}(e,e+\delta)$ for all $e\gg 0$ . 
+
+ (2) 
+
+ For each fixed value of $e$ , we have $\mathscr{R}(e,m) for all $m\gg 0$ . 
+
+ One may also consider the analogue question for the type of numerical semigroups. 
+
+ Problem 5 . 
+
+ Determine
+ $\mathscr{T}(e,m)=\sup\big\{\mathrm{t}(\Gamma)\,\mid\,\mathrm{edim}(\Gamma)=e+1,\,\mathrm{mult}(\Gamma)=m\big\}.$ 
+
+ In fact, the situation for $\mathscr{T}(e,m)$ is analogous to that of $\mathscr{R}(e,m)$ .
+Defining the integers
+ $n_{\langle d\rangle}=\binom{n_{d}-1}{d}+\binom{n_{d-1}-1}{d-1}+\cdots+\binom{n_{j}-1}{j}$ 
+and $\mathscr{D}(e,m)={e+r-2\choose r-1}+s_{\langle r\rangle}$ ,
+we have $\mathscr{T}(e,m)\leq\mathscr{D}(e,m)$ by [ EGV91 , Theorem 4] .
+The following analogue of the first part of Theorem 6 holds: 
+
+ Theorem 7 ( [ MS25 , Theorem 1.4] ) . 
+
+ Let $e,m\in\mathbb{N}$ be such that $3\leq e 
+
+ On the other hand, the analogue of the second part of Theorem 6 is not known: 
+
+ Problem 6 ( [ MS25 , Conjecture 5.3] ) . 
+
+ For each fixed value of $e\geq 3$ , we have $\mathscr{T}(e,m) 
+
+ Finally, it is possible to generalize the discussion to all the Betti numbers of $R_{\Gamma}$ , and obtain analogous results to
+Theorems 6 and 7 ,
+cf. [ V94 , MS25 ] . 
+
+ 3. Width 
+
+ The width of a numerical semigroup $\Gamma=\langle g_{1} 
+
+ Problem 7 . 
+
+ Let $w\in\mathbb{N}$ .
+Determine $\mathscr{W}(w):=\sup\big\{\rho(\Gamma)\,\mid\,0pt(\Gamma)=w\big\}$ . 
+
+ It is not clear from the definition that $\mathscr{W}(w) 2 ,
+one may perhaps expect that $\mathscr{W}(w)=\infty$ ,
+since the multiplicity is allowed to be arbitrarily large.
+Nevertheless, it follows from results of [ V14 ] that $\mathscr{W}(w) 
+
+ When studying numerical semigroups with fixed width, a natural construction to consider is
+the interval completion of $\Gamma$ , defined as the semigroup
+ ${\tilde{\Gamma}}=\langle g_{1},g_{1}+1,g_{1}+2,\ldots,g_{e}\rangle$ .
+Observe that the given generating set is minimal if and only if $g_{e} 
+
+ In [ HS14 ] , Herzog and Stamate proposed the following conjectures. 
+
+ Problem 8 ( [ HS14 , Conjecture 2.4] ) . 
+
+ Let $\Gamma$ be a numerical semigroup, then
+ $b_{1}(G_{\Gamma})\leq b_{1}(G_{\tilde{\Gamma}})$ . 
+
+ Problem 9 ( [ HS14 , Conjecture 2.1] ) . 
+
+ Let $\Gamma$ be a numerical semigroup, then
+ $b_{1}(G_{\Gamma})\leq{0pt(\Gamma)+1\choose 2}$ . 
+
+ It is natural to ask the corresponding questions for the semigroups themselves. 
+
+ Problem 10 . 
+
+ Let $\Gamma$ be a numerical semigroup.
+Is
+ $\rho(\Gamma)\leq\rho({\tilde{\Gamma}})$ ? 
+
+ Problem 11 . 
+
+ Let $\Gamma$ be a numerical semigroup.
+Is
+ $\rho(\Gamma)\leq{0pt(\Gamma)+1\choose 2}$ ? 
+
+ It is also natural to extend these questions to higher Betti numbers. 
+
+ Problem 12 . 
+
+ Let $\Gamma$ be a numerical semigroup.
+Is
+ $b_{i}(R_{\Gamma})\leq b_{i}(R_{\tilde{\Gamma}})$ for all $i$ ? 
+
+ Problem 13 ( [ CMS24 , Conjecture 1.3] ) . 
+
+ Let $\Gamma$ be a numerical semigroup, then
+ $b_{i}(R_{\Gamma})\leq i{0pt(\Gamma)+1\choose i+1}$ 
+for all $i\geq 1$ . 
+
+ Finally, one could also consider the versions of Problems 12 and 13 for the associated graded rings. 
+
+ Problem 14 . 
+
+ Let $\Gamma$ be a numerical semigroup.
+Is
+ $b_{i}(G_{\Gamma})\leq b_{i}(G_{\tilde{\Gamma}})$ for all $i$ ? 
+
+ Problem 15 . 
+
+ Let $\Gamma$ be a numerical semigroup.
+Is
+ $b_{i}(G_{\Gamma})\leq i{0pt(\Gamma)+1\choose i+1}$ for all $i$ ? 
+
+ We now explain the relations among the problems in this section.
+Recall that $\rho(\Gamma)=b_{1}(R_{\Gamma})$ and $b_{i}(R_{\Gamma})\leq b_{i}(G_{\Gamma})$ .
+When $\Gamma$ is generated by an arithmetic sequence, one has $b_{i}(R_{\Gamma})=b_{i}(G_{\Gamma})$ for all $i$ ,
+cf. [ SZN12 ] or [ HS14 , Proposition 2.5] ,
+and, moreover,
+the Betti numbers can be determined explicitly,
+cf. [ GSS13 , Theorem 4.1] .
+From this, it is possible to deduce an affirmative answer to Problem 15 for semigroups generated by arithmetic sequences, cf. [ HS14 , Proposition 2.5] .
+As a consequence,
+we have the following implications among affirmative answers to the last 8 problems: 
+
+ ${\lx@inpgf@ignorespaces Problem\,\ref{ProblemHSbG1}}$ ${\lx@inpgf@ignorespaces Problem\,\ref{ProblemHSbG2}}$ ${\lx@inpgf@ignorespaces Problem\,\ref{ProblemHSb1}}$ ${\lx@inpgf@ignorespaces Problem\,\ref{ProblemHSb2}}$ ${\lx@inpgf@ignorespaces Problem\,\ref{ProblemHSgr1}}$ ${\lx@inpgf@ignorespaces Problem\,\ref{ProblemHSgr2}}$ ${\lx@inpgf@ignorespaces Problem\,\ref{ProblemHSr1}}$ ${\lx@inpgf@ignorespaces Problem\,\ref{ProblemHSr2}}$ 
+
+ Each of the inequalities proposed in this section, if true, would be sharp, because they are all attained by the semigroups of the form $\langle w,w+1,\ldots,2w-1\rangle$ .
+Thus, any of the Problems from 8 to 15 gives the following conjectural answer to Problem 7 : 
+
+ $\mathscr{W}(w)={w+1\choose 2}.$ 
+
+ Very little is known about the problems in this section.
+While the results of [ V14 ] imply that $\mathscr{W}(w)$ is finite, they give no estimate for this quantity.
+In [ CMS24 ] , the following upper bounds are obtained for the Betti numbers of $R_{\Gamma}$ and, in particular, for $\mathscr{W}(w)$ . 
+
+ Theorem 8 ( [ CMS24 , Theorem 1.4] ) . 
+
+ Let $\Gamma$ be a numerical semigroup. Then, 
+
+ $b_{i}(R_{\Gamma})\leq{0pt(\Gamma)\choose i}(3\mathfrak{e})^{\sqrt{20pt({\Gamma})}}$ 
+
+ for all $i\geq 1$ ,
+where $\mathfrak{e}$ denotes Euler’s constant. 
+
+ Moreover, Problem 13 is settled in the first open case $e=4$ for all but finitely many values of the width. 
+
+ Theorem 9 ( [ CMS24 , Theorem 1.5] ) . 
+
+ Let $\Gamma$ be a numerical semigroup with $\mathrm{edim}(\Gamma)=4$ .
+Assume $0pt(\Gamma)\geq 40$ ,
+then
+ $b_{i}(R_{\Gamma})\leq i{0pt(\Gamma)+1\choose i+1}$ for all $i\geq 1$ . 
+
+ In [ LTV24 ] , the authors settle Problem 14 when $\mathrm{edim}(\Gamma)=3$ .
+Observe that in this case, while the problems about $R_{\Gamma}$ are solved by Theorem 1 ,
+the problems about $G_{\Gamma}$ are nontrivial, since $G_{\Gamma}$ can have arbitrarily large Betti numbers, cf. [ HS14 , Section 3.3] . 
+
+ Theorem 10 ( [ LTV24 , Theorem 1.1] ) . 
+
+ Let $\Gamma=\langle g_{1},g_{2},g_{3}\rangle$ be a numerical semigroup with $\mathrm{edim}(\Gamma)=3$ . Then,
+ $b_{i}(G_{\Gamma})\leq b_{i}(G_{\tilde{\Gamma}})$ for all $i$ . 
+
+ 4. Symmetric semigroups 
+
+ A numerical semigroup $\Gamma$ is symmetric if for every $x\in\mathbb{Z}\setminus\Gamma$ we have $\mathrm{Frob}(\Gamma)-x\in\Gamma$ .
+This is equivalent to the fact that $\mathrm{t}(\Gamma)=1$ ,
+or that the semigroup ring $R_{\Gamma}$ is Gorenstein
+ [ K70 ] .
+In this section, we consider relations of symmetric semigroups. 
+
+ Problem 16 . 
+
+ Let $e\in\mathbb{N}$ .
+Determine $\mathscr{S}(e)=\sup\big\{\rho(\Gamma)\,\mid\,\Gamma\text{ is symmetric and }\mathrm{edim}(\Gamma)=e\big\}$ . 
+
+ Unlike Problem 7 , it is not known whether $\mathscr{S}(e)$ is finite for every $e\in\mathbb{N}$ :
+in fact, this is the content of Bresinsky’s problem, arguably the oldest open problem in the theory of numerical semigroups. 
+
+ Problem 17 (Bresinsky’s problem [ B75 ] ) . 
+
+ Is $\mathscr{S}(e) 
+
+ We have $\mathscr{S}(3)=2$ by Theorem 1 .
+The following theorem solves the case $e=4$ . 
+
+ Theorem 11 ( [ B75 ] ) . 
+
+ If $\Gamma$ is symmetric and $\mathrm{edim}(\Gamma)=4$ , then $\rho(\Gamma)=3$ or $\rho(\Gamma)=5$ . 
+
+ In fact, this implies that all the Betti numbers of $R_{\Gamma}$ are bounded, since we have $b_{0}(R_{\Gamma})=b_{3}(R_{\Gamma})=1$ and $b_{1}(R_{\Gamma})=b_{2}(R_{\Gamma})$ for a symmetric semigroup $\Gamma$ with $\mathrm{edim}(\Gamma)=4$ ,
+by ( 1 ). 
+
+ Problem 17 is open for $e\geq 5$ .
+The difficulty stems from the fact that it is unclear how the symmetry of $\Gamma$ should be related to its relations.
+On one hand, the Gorenstein property has a simple characterization in terms of syzygies: $R_{\Gamma}$ is Gorenstein if and only if its minimal free resolution is self-dual,
+that is,
+ $b_{i}(R_{\Gamma})=b_{e-1-i}(R_{\Gamma})$ ,
+where $e=\mathrm{edim}(\Gamma)$ .
+On the other hand,
+the self-duality of the resolution imposes no constraints on the intermediate Betti numbers, in general.
+For example, it is easy to construct Gorenstein rings with Betti numbers $(1,n,n,1)$ , with $n$ arbitrarily large, cf.
+ [ BE77 ] . 
+
+ In the first open case $e=5$ , the following theorem gives a partial affirmative answer. 
+
+ Theorem 12 ( [ B79 ] ) . 
+
+ Let $\Gamma$ be a symmetric semigroup with $\mathrm{edim}(\Gamma)=5$ .
+Suppose there exist four distinct indices $\{i,j,h,k\}\subseteq\{1,2,3,4,5\}$ such that $g_{i}+g_{j}=g_{h}+g_{k}$ .
+Then, $\rho(\Gamma)\leq 13$ . 
+
+ Theorem 12 is sharp, thus, we have $\mathscr{S}(5)\geq 13$ .
+As the author points out, the relation $g_{i}+g_{j}=g_{h}+g_{k}$ 
+is interesting because it appears in many families of numerical semigroups with unbounded number of relations. 
+
+ 5. Almost symmetric semigroups 
+
+ A numerical semigroup $\Gamma$ is almost symmetric if,
+for every $x\in\mathbb{Z}\setminus\Gamma$ , either $\mathrm{Frob}(\Gamma)-x\in\Gamma$ or both $x$ and $\mathrm{Frob}(\Gamma)-x$ are pseudo-Frobenius numbers of $\Gamma$ .
+Almost symmetric semigroups of type 1 are precisely the symmetric semigroups. 
+
+ Problem 18 . 
+
+ Let $e\in\mathbb{N}$ .
+Determine $\mathscr{A}(e)=\sup\big\{\mathrm{t}(\Gamma)\,\mid\,\Gamma\text{ is almost symmetric and }\mathrm{edim}(\Gamma)=e\big\}$ . 
+
+ Again, we have $\mathscr{A}(3)=2$ by Theorem 1 , and
+the following theorem solves the case $e=4$ . 
+
+ Theorem 13 ( [ M16 , Theorem 1] ) . 
+
+ We have $\mathscr{A}(4)=3$ . 
+
+ As in Section 4 , it is not known whether $\mathscr{A}(e)$ is finite for every $e\in\mathbb{N}$ . 
+
+ Problem 19 ( [ M16 , Question 13] ) . 
+
+ Is $\mathscr{A}(e) 
+
+ The answer is affirmative when $e=5$ . 
+
+ Theorem 14 ( [ M23 , Theorem 2] ) . 
+
+ Let $\Gamma$ be an almost symmetric semigroup with $\mathrm{edim}(\Gamma)=5$ .
+Then, $\mathrm{t}(\Gamma)\leq 473$ . 
+
+ The exact value of
+ $\mathscr{A}(5)$ is unknown,
+though it is expected to be much smaller than 473. 
+
+ Next, we discuss two generalizations of almost symmetric semigroups.
+A numerical semigroup $\Gamma$ is nearly Gorenstein if the following condition holds:
+for every generator $g_{i}$ of $\Gamma$ there exists a pseudo-Frobenius number $p$ such that $g_{i}+p-q\in\Gamma$ for every pseudo-Frobenius number $q$ [ MS21 ] .
+Every almost symmetric semigroup is nearly Gorenstein, but the converse is not true.
+Theorem 13 was later extended to nearly Gorenstein semigroups: 
+
+ Theorem 15 ( [ MS21 , Theorem 2.4] ) . 
+
+ Let $\Gamma$ be a nearly Gorenstein semigroup with $\mathrm{edim}(\Gamma)=4$ .
+Then, $\mathrm{t}(\Gamma)\leq 3$ . 
+
+ Problem 20 ( [ MS21 , Question 4.2] ) . 
+
+ Let $\Gamma$ be a nearly Gorenstein semigroup with $\mathrm{edim}(\Gamma)=5$ .
+Is it true that $\mathrm{t}(\Gamma)\leq 5$ , and that the equality is attained only if $\Gamma$ is almost symmetric? 
+
+ In particular, this would imply that $\mathscr{A}(5)=5$ .
+We observe that $\mathrm{t}(\Gamma)\leq\mathrm{edim}(\Gamma)$ may fail for almost symmetric semigroups with $\mathrm{edim}(\Gamma)\geq 6$ .
+In fact, the difference $\mathrm{t}(\Gamma)-\mathrm{edim}(\Gamma)$ can be arbitrarily large, cf. [ M16 , p. 277] . 
+
+ A numerical semigroup $\Gamma$ has a canonical reduction if $g_{1}+\mathrm{Frob}(\Gamma)-q\in\Gamma$ for
+every pseudo-Frobenius number $q$ [ MS21 ] .
+Every nearly Gorenstein semigroup has a canonical reduction, but the converse is not true. 
+
+ Problem 21 ( [ MS21 , Question 4.4] ) . 
+
+ Let $\Gamma$ be a numerical semigroup with canonical reduction and $\mathrm{edim}(\Gamma)=4$ .
+Is $\mathrm{t}(\Gamma)\leq 4$ ? 
+
+ One can generalize these problems to all the Betti numbers. 
+
+ Problem 22 ( [ S18 , Question 3.7] ) . 
+
+ Let $\Gamma$ be an almost symmetric or nearly Gorenstein numerical semigroup.
+Are there upper bounds for the Betti numbers $b_{i}(R_{\Gamma})$ in terms of $\mathrm{edim}(\Gamma)$ ? 
+
+ The case $i=1$ of Problem 22 is of particular interest, as it generalizes Bresinsky’s Problem 17 .
+Theorem 11 was extended to almost symmetric semigroups in [ E17 ] and, independently, in [ HW19 ] . 
+
+ Theorem 16 ( [ E17 , HW19 ] ) . 
+
+ If $\Gamma$ is an almost symmetric semigroup with $\mathrm{edim}(\Gamma)=4$ ,
+then $\rho(\Gamma)\leq 7$ . 
+
+ As in Section 4 , by ( 1 ), this implies that all the Betti numbers are bounded. 
+
+ The analogue of Theorem 16 for nearly Gorenstein semigroups is not known. 
+
+ Problem 23 ( [ MS21 , Question 4.3] ) . 
+
+ Let $\Gamma$ be a nearly Gorenstein numerical semigroup which is not almost symmetric.
+Assume that $\mathrm{edim}(\Gamma)=4$ .
+Is it true that $\rho(\Gamma)\in\{5,6\}$ ? 
+
+ 6. Uniform boundedness 
+
+ Inspired by the questions and results of Sections 2 , 4 and 5 ,
+we propose a general problem on the boundedness of Betti numbers. 
+
+ Problem 24 . 
+
+ Let $\mathcal{F}$ be a family of numerical semigroups with fixed embedding dimension $e$ .
+Define $\mathscr{B}_{i}(\mathcal{F})=\sup\big\{b_{i}(R_{\Gamma})\,\mid\,\Gamma\in\mathcal{F}\big\}$ for $i=1,\ldots,e-1$ .
+Is it true that the $\mathscr{B}_{i}(\mathcal{F})$ are either all finite or all infinite? 
+
+ All families of semigroups for which all the Betti numbers are known follow this behavior, see for example
+ [ A99 , B75 , B75b , E17 , FGH86 , GS19 , GSS13 , HW19 , MSS19 , S18 ] . 
+
+ By Theorem 1 , the first interesting case of Problem 24 is $e=4$ ,
+and the problem is already open in this case.
+Recall that, by ( 1 ), we have $b_{2}(R_{\Gamma})=\rho(\Gamma)+\mathrm{t}(\Gamma)-1$ when $\mathrm{edim}(\Gamma)=4$ ,
+thus, it suffices to show that $\rho(\Gamma)$ is bounded if and only if $\mathrm{t}(\Gamma)$ is bounded.
+One direction is settled in the following theorem. 
+
+ Theorem 17 ( [ B88 , Theorem 7] ) . 
+
+ Let $\Gamma$ be a semigroup with $\mathrm{edim}(\Gamma)=4$ .
+Then,
+ $\rho(\Gamma)\leq 4+9\mathrm{t}(\Gamma)$ . 
+
+ It would be therefore interesting, and perhaps feasible, to investigate the other direction, which would settle Problem 24 in the case of embedding dimension 4. 
+
+ Problem 25 . 
+
+ Let $\Gamma$ be a semigroup with $\mathrm{edim}(\Gamma)=4$ .
+Is $\mathrm{t}(\Gamma)$ bounded by a function of
+ $\rho(\Gamma)$ ? 
+
+ We conclude
+with the following compelling question, which relates the first syzygies and the last syzygies of $R_{\Gamma}$ ,
+thus fitting the theme of this section.
+Let $p$ be a pseudo-Frobenius number of a semigroup $\Gamma=\langle g_{1},\ldots,g_{e}\rangle$ .
+An RF-matrix (row-factorization matrix) of $p$ is an $e\times e$ matrix $(a_{ij})$ such that $a_{ii}=-1$ for all $i$ , $a_{ij}\in\mathbb{N}$ whenever $i\neq j$ , and $\sum_{j=1}^{e}a_{ij}g_{j}=p$ for all $i$ [ M16 ] .
+Given two rows $\mathbf{a}_{i},\mathbf{a}_{j}\in\mathbb{Z}^{e}$ of an RF-matrix $(a_{ij})$ ,
+write $\mathbf{a}_{i}-\mathbf{a}_{j}=\mathbf{a}^{+}-\mathbf{a}^{-}$ with $\mathbf{a}^{+},\mathbf{a}^{-}\in\mathbb{N}^{e}$ .
+In the notation of Section 1 , we have $(\mathbf{a}^{+},\mathbf{a}^{-})\in\ker(\varphi)$ ,
+and $(\mathbf{a}^{+},\mathbf{a}^{-})$ is called an RF-relation of $\Gamma$ . 
+
+ (Solved) Problem 26 ( [ HW19 , Question 3.6] ) . 
+
+ Are all minimal relations of a numerical semigroups RF-relations? 
+
+ See [ BGS22 ] for some partial results in small embedding dimension. 
+
+ Problem 26 
+was solved in [ EMMNSW26 , Corollary 3.5] . 
+
+ 7. Complete intersections 
+
+ So far, we have mostly focused on upper bounds for the relations of a numerical semigroup.
+The picture for lower bounds is much clearer: we always have $\rho(\Gamma)\geq\mathrm{edim}(\Gamma)-1$ ,
+and this inequality is sharp.
+A numerical semigroup attaining equality is called a complete intersection .
+Complete intersection semigroups are always symmetric, but the converse is not true if $\mathrm{edim}(\Gamma)\geq 4$ .
+A semigroup $\Gamma$ is a complete intersection if and only if the semigroup ring $A_{\Gamma}$ (equivalently, $R_{\Gamma}$ ) is a complete intersection, and, in this case, $A_{\Gamma}$ is resolved by a Koszul complex
+and $b_{i}(A_{\Gamma})={\mathrm{edim}(\Gamma)-1\choose i}$ . 
+
+ Complete intersections are,
+in some sense,
+the best-behaved numerical semigroups,
+and they have been the subject of extensive research [ AGS13 , DMS14 , GMGSOT24 ] .
+In particular, they can be characterized recursively in terms of gluing [ D76 ] .
+Nevertheless,
+we still do not fully understand the implications of the complete intersection condition, and
+there are important unsolved problems on this topic. 
+
+ The Hilbert series of $A_{\Gamma}$ is the power series $H_{\Gamma}(z)=\sum_{\gamma\in\Gamma}z^{\gamma}\in\mathbb{Z}\llbracket z\rrbracket$ .
+It is a rational function,
+in fact,
+one has $H_{\Gamma}(z)=\frac{P_{\Gamma}(z)}{1-z}$ where
+ $P_{\Gamma}(z)=1+(z-1)\sum_{\gamma\in\mathbb{N}\setminus\Gamma}z^{\gamma}$ .
+The polynomial $P_{\Gamma}(z)$ is monic, with integer coefficients, and degree equal to $\mathrm{Frob}(\Gamma)+1$ .
+A semigroup $\Gamma$ is called cyclotomic if $P_{\Gamma}(z)$ is a product of cyclotomic polynomials.
+Cyclotomic semigroups are always symmetric, but the converse is not true [ CGSM16 , SS18 ] . 
+
+ Problem 27 ( [ CGSM16 , Conjecture 1] ) . 
+
+ A numerical semigroup is a complete intersection if and only if it is cyclotomic. 
+
+ The forward direction of this conjecture is easy,
+since the Hilbert series of a positively
+ $\mathbb{N}$ -graded complete intersection is a product of factors of the form $(1-z^{a})^{b}$ with $a,b\in\mathbb{Z}$ .
+But the backward direction is striking:
+in general,
+the Hilbert series of a graded algebra is a much coarser invariant than its free resolution,
+and it is not possible to detect the complete intersection property from the Hilbert series alone.
+For instance, there exists
+a normal Gorenstein toric domain with the same Hilbert series as a complete intersection, but which is not a complete intersection [ S78 , Example 3.9] .
+However, there are positive results in this spirit,
+for instance,
+notably, Stanley’s theorem
+characterizing the Gorenstein property for
+positively $\mathbb{N}$ -graded
+Cohen-Macaulay domains in terms of a symmetry in the Hilbert series
+ [ S78 , Theorem 4.4] .
+See [ BM04 ] for more discussions on this theme. 
+
+ Problem 27 remains widely open,
+despite some effort [ BHPM21 , CGSHPM22 , SS18 ] .
+It is open already when $\mathrm{edim}(\Gamma)=4$ . 
+
+ The Hilbert function of $G_{\Gamma}=\mathrm{gr}(R_{\Gamma})$ is the numerical function $\mathrm{HF}_{G_{\Gamma}}:\mathbb{N}\to\mathbb{N}$ defined as 
+
+ $\mathrm{HF}_{G_{\Gamma}}(j)=\dim_{\Bbbk}[G_{\Gamma}]_{j}=\dim_{\Bbbk}\big({\mathfrak{m}^{j}}/{\mathfrak{m}^{j+1}}\big).$ 
+
+ Problem 28 (Rossi’s Problem [ R11 , Problem 4.9] ) . 
+
+ Let $\Gamma$ be a complete intersection numerical semigroup.
+Is the Hilbert function $\mathrm{HF}_{G_{\Gamma}}$ non-decreasing? 
+
+ The answer is obviously affirmative when $G_{\Gamma}$ is Cohen-Macaulay.
+However, the fact that the local ring $R_{\Gamma}$ is a complete intersection does not imply that its
+associated graded ring $G_{\Gamma}$ is a complete intersection, or even Cohen-Macaulay.
+This is what makes Problem 28 interesting, and also challenging:
+it is unclear how the assumption on the relations of $R_{\Gamma}$ should constrain the Hilbert function of $G_{\Gamma}$ . 
+
+ When $\mathrm{edim}(\Gamma)\leq 3$ , the answer is affirmative, even without any assumption on $\Gamma$ [ R11 , Theorem 4.6] .
+Problem 28 was originally stated for symmetric semigroups (in fact, for Gorenstein one-dimensional local rings), but the answer is negative in this generality [ OST17 ] .
+But the most interesting case is that of complete intersections, which remains open.
+Some partial results were obtained in [ AM07 , ASS13 ] . 
+
+ We conclude this section with another question about the structure of complete intersection numerical semigroups. 
+
+ (Solved) Problem 29 ( [ EHOOPK24 , Question 7.5] ) . 
+
+ Characterize the pairs $(e,m)$ for which there exists a complete intersection numerical semigroup with $\mathrm{edim}(\Gamma)=e$ and $\mathrm{mult}(\Gamma)=m$ . 
+
+ In [ AGS13 , Proposition 5] , it is proved that complete intersection semigroups satisfy $\mathrm{mult}(\Gamma)\geq 2^{\mathrm{edim}(\Gamma)-1}$ ,
+and that this bound is attained. 
+
+ Problem 29 was actually solved long before this problem list appeared,
+in [ W73 , Theorem 1] . 
+
+ The version of Problem 29 for symmetric semigroups was solved in [ R01 , Theorem 5] ,
+where it is proved that there exists a symmetric numerical semigroup
+with $\mathrm{edim}(\Gamma)=e$ and $\mathrm{mult}(\Gamma)=m$ if and only if $2\leq e\leq m-1$ or $(e,m)=(1,1),(2,2)$ . 
+
+ We refer the reader to [ AGS13 , Section 6] ,
+ [ GSL13 , Section 4] ,
+and
+ [ GMGSOT24 , Sections 3 and 5] for more open questions on complete intersection numerical semigroups. 
+
+ 8. Frobenius number 
+
+ When considering the graded semigroup ring $A_{\Gamma}$ ,
+instead of the local semigroup ring $R_{\Gamma}$ ,
+one can study invariants related to the graded syzygies of $A_{\Gamma}$ and, more generally, to the graded components of (co)homological functors associated to $A_{\Gamma}$ .
+Some care is required, since $A_{\Gamma}$ is a positively $\mathbb{N}$ -graded $\Bbbk$ -algebra, but it is not standard graded;
+see [ DS08 ] for a treatment at this level of generality.
+The most important invariant of graded free resolutions is perhaps the Castelnuovo-Mumford regularity .
+It can be computed in two ways, cf. [ DS08 , Section 3] : 
+
+ (2) 
+
+ $\mathrm{reg}(A_{\Gamma})=\max_{0\leq i\leq e}\big\{j+i\,\mid\,[H^{i}_{\mathfrak{m}}(A_{\Gamma})]_{j}\neq 0\big\}=\max_{0\leq i\leq e}\big\{j-i\,\mid\,b_{i,j}(A_{\Gamma})\neq 0\big\}-\sum_{h=1}^{e}g_{h}+e.$ 
+
+ Here, $\mathfrak{m}$ denotes the homogeneous maximal ideal of $A_{\Gamma}$ ,
+and $H^{i}_{\mathfrak{m}}(A_{\Gamma})$ denotes the $i$ th local cohomology module of $A_{\Gamma}$ .
+Using the first equation in ( 2 ) and the fact that $A_{\Gamma}$ is Cohen-Macaulay of dimension one, it is not hard to see that 
+
+ (3) 
+
+ $\mathrm{reg}(A_{\Gamma})=\mathrm{Frob}(\Gamma)+1.$ 
+
+ This allows to connect the vast literature on the Frobenius problem [ RA05 ] to the topic of free resolutions. 
+
+ One of the most famous open problems about the Frobenius number is Wilf’s Conjecture.
+In order to state it, we define the integer $\eta(\Gamma)=\big|\{\gamma\in\Gamma\,\mid\,\gamma 
+
+ Problem 30 (Wilf’s Conjecture [ W78 ] ) . 
+
+ Let $\Gamma$ be a numerical semigroup,
+then $\mathrm{Frob}(\Gamma) 
+
+ Wilf’s conjecture has been tackled in many papers, and partial progress
+in several directions has been achieved.
+For example, we mention [ E18 ] , where tools from commutative algebra are used to settle the conjecture under the assumption that $\mathrm{Frob}(\Gamma) [ D20 ] .
+Here, we limit ourselves to formulating
+a weaker version of Wilf’s conjecture. 
+
+ By ( 2 ) and ( 3 ), Wilf’s inequality can be regarded as an upper bound on the degrees of the syzygies of the semigroups ring.
+Restricting to the first syzygies, that is, to the defining ideal of $A_{\Gamma}$ , we obtain the following natural question, which may be more tractable than Problem 30 . 
+
+ Problem 31 (Weak Wilf’s Conjecture) . 
+
+ Let $f$ be a minimal generator of the toric ideal of $A_{\Gamma}$ .
+Then, 
+
+ $\deg(f)\leq\mathrm{edim}(\Gamma)(\eta(\Gamma)-1)+\sum_{i=1}^{\mathrm{edim}(\Gamma)}g_{i}+1.$ 
+
+ Acknowledgments 
+
+ We would like to thank
+Pedro A. García-Sánchez,
+Vincenzo Micale,
+Dumitru Stamate,
+Francesco Strazzanti,
+and
+Thanh Vu
+for comments on a preliminary version of this paper. 
+
+ Funding 
+
+ Moscariello was supported by
+the grant “Proprietà locali e globali di
+anelli e di varietà algebriche” PIACERI 2020–22, Università degli Studi di Catania.
+Sammartano was supported by the grant PRIN 2020355B8Y
+ Square-free Gröbner degenerations, special varieties and related topics 
+and by the INdAM – GNSAGA Project CUP E55F22000270001. 
+
+ References 
+
+ [A99] 
+
+F. Arslan,
+ Cohen-Macaulayness of tangent cones ,
+Proc. Am. Math. Soc. 128 (2000), 2243–2251.
+
+ [AM07] 
+
+F. Arslan, P. Mete,
+ Hilbert functions of Gorenstein monomial curves ,
+Proc. Amer. Math. Soc. 135 
+(2007), 1993–2002.
+
+ [ASS13] 
+
+F. Arslan, N. Sipahi, N. Şahin,
+ Monomial curve families supporting Rossi’s conjecture ,
+J. Symbolic
+Comput. 55 (2013), 10–18.
+
+ [AGS13] 
+
+A. Assi, P. A. García-Sánchez,
+ Constructing the set of complete intersection numerical semigroups with a given Frobenius number ,
+Appl. Algebra Eng. Commun. Comput. 24 (2013), 133–148.
+
+ [B06] 
+
+V. Barucci,
+ Numerical semigroup algebras .
+Multiplicative Ideal Theory in Commutative Algebra: A Tribute to the Work of Robert Gilmer. Boston, MA: Springer US (2006), 39–53.
+
+ [BGS22] 
+
+O. P. Bhardwaj, K. Goel, I. Sengupta,
+ On row-factorization relations of certain numerical semigroups ,
+Int. J. Algebra Comput. 32 (2022), 1275–1305.
+
+ [BM04] 
+
+R. Bøgvad, T. Meyer,
+ On algorithmically checking whether a Hilbert series comes from a complete intersection ,
+J. Symb. Comput. 38 (2004), 1487–1506.
+
+ [BHPM21] 
+
+A. Borzì, A. Herrera-Poyatos, P. Moree,
+ Cyclotomic numerical semigroup polynomials with at most two irreducible factors ,
+Semigroup Forum. 103 (2021), 812–828.
+
+ [BE77] 
+
+D. A. Buchsbaum, D. Eisenbud,
+ Algebra structures for finite free resolutions, and some structure theorems for ideals of codimension 3 ,
+Amer. J. Math. 99 (1977), 447–485.
+
+ [B75] 
+
+H. Bresinsky,
+ Symmetric semigroups of integers generated by 4 elements ,
+Manuscripta Math. 17 (1975), 205–219.
+
+ [B75b] 
+
+H. Bresinsky,
+ On prime ideals with generic zero $x_{i}=t^{n_{i}}$ ,
+Proc. Amer. Math. Soc. 47 (1975),
+329–332.
+
+ [B79] 
+
+H. Bresinsky,
+ Monomial gorenstein ideals ,
+Manuscripta Math. 29 (1979), 159–181.
+159-181.
+
+ [B88] 
+
+H. Bresinsky,
+ Binomial generating sets for monomial curves, with applications in $\mathbb{A}^{4}$ ,
+Rend. Sem. Mat. Univ. Politec. Torino 46 (1988), 353–370.
+
+ [BGT02] 
+
+W. Bruns, J. Gubeladze, N. V. Trung,
+ Problems and algorithms for affine semigroups ,
+Semigroup Forum 64 (2002), 180–212.
+
+ [BH97] 
+
+W. Bruns, J. Herzog,
+ Semigroup rings and simplicial complexes ,
+J. Pure Appl. Algebra
+ 122 (1997), 185–208.
+
+ [CM91] 
+
+A. Campillo, C. Marijuan,
+ Higher order relations for a numerical semigroup ,
+Sém. Théor. Nombres Bordeaux 3 (1991), 249–260.
+
+ [CMS24] 
+
+G. Caviglia, A. Moscariello, A. Sammartano,
+ Bounds for syzygies of monomial curves ,
+Proc. Amer. Math. Soc.
+ 152 (2024), 3665–3678.
+
+ [CGSM16] 
+
+E. A. Ciolan, P. A. García-Sánchez, P. Moree,
+ Cyclotomic numerical semigroups ,
+SIAM J. Discrete Math. 30 (2016), 650–668.
+
+ [CGSHPM22] 
+
+E. A. Ciolan, P. A. García-Sánchez, A. Herrera-Poyatos, P. Moree,
+ Cyclotomic exponent sequences of numerical semigroups ,
+Discrete Math. 345 (2022), 112820.
+
+ [DS08] 
+
+G. Dalzotto, E. Sbarra,
+ On non-standard graded algebras ,
+Toyama Math. J. 31 (2008), 33–57.
+
+ [DMS14] 
+
+M. D’Anna, V. Micale, A. Sammartano,
+ Classes of complete intersection numerical semigroups ,
+Semigroup Forum 88 (2014), 453–467.
+
+ [D20] 
+
+M. Delgado,
+ Conjecture of Wilf: a survey ,
+Numerical Semigroups: IMNS 2018 (2020), 39–62.
+
+ [D76] 
+
+C. Delorme,
+ Sous-monoïdes d’intersection complète de $N$ ,
+Ann. Sci. Éc. Norm. Supér. 9 (1976),
+145–154.
+
+ [E95] 
+
+D. Eisenbud,
+ Commutative Algebra: with a view toward algebraic geometry ,
+Vol. 150. Springer Science & Business Media (1995).
+
+ [EGV91] 
+
+J. Elias, A. V. Geramita, G. Valla,
+ On the Cohen-Macaulay type of perfect ideals ,
+Contemp. Math. 159 (1994), 41–49.
+
+ [ERV91] 
+
+J. Elias, L. Robbiano, G. Valla,
+ Number of generators of ideals ,
+Nagoya Math. J. 123 (1991), 39–76.
+
+ [E18] 
+
+S. Eliahou,
+ Wilf’s conjecture and Macaulay’s theorem ,
+J. Eur. Math. Soc. 20 (2018), 2105–2129.
+
+ [EHOOPK24] 
+
+C. Elmacioglu, K. Hilmer, C. O’Neill, M. Okandan, H. Park-Kaufmann,
+ On the cardinality of minimal presentations of numerical semigroups ,
+Algebr. Comb. 7 (2024), 753–771.
+
+ [E17] 
+
+K. Eto,
+ Almost Gorenstein monomial curves in affine four space ,
+J. Algebra 488 (2017), 362–387.
+
+ [EMMNSW26] 
+
+K. Eto, N. Matsuoka, A. Moscariello, T. Numata, A. Sammartano, K. Watanabe,
+ The structure of almost symmetric almost complete intersection numerical semigroups ,
+arXiv 2609.24880 (2026).
+
+ [FGH86] 
+
+R. Fröberg, C. Gottlieb, R. Häggkvist.
+ On numerical semigroups 
+Semigroup Forum 35 (1986), 63–83.
+
+ [GMGSOT24] 
+
+I. García-Marco, P. A. García-Sánchez, I. Ojeda, C. Tatakis,
+ Universally free numerical semigroups ,
+J. Pure Appl. Algebra 228 (2024), 107551.
+
+ [GSL13] 
+
+P. A. Garcia-Sanchez, M. J. Leamer,
+ Huneke–Wiegand conjecture for complete intersection numerical semigroup rings , J. Algebra 391 (2013), 114–124.
+
+ [GSS13] 
+
+P. Gimenez, I. Sengupta, I. Srinivasan,
+ Minimal graded free resolutions for monomial curves defined by arithmetic sequences ,
+J. Algebra 338 (2013), 294–310.
+
+ [GS19] 
+
+P. Gimenez, H. Srinivasan.
+ The structure of the minimal free resolution of semigroup rings obtained by gluing ,
+J. Pure Appl. Algebra 223 (2019), 1411–1426.
+
+ [GS20] 
+
+P. Gimenez, H. Srinivasan.
+ Syzygies of Numerical Semigroup Rings, a Survey Through Examples .
+In: Numerical Semigroups. Springer INdAM Series, vol 40. Springer, Cham.
+(2020).
+
+ [M2] 
+
+D.R. Grayson, M.E. Stillman,
+ Macaulay 2, a software system for research in algebraic geometry .
+
+ [H70] 
+
+J. Herzog,
+ Generators and relations of abelian semigroups and semigroup rings ,
+Manuscr. Math.
+ 3 (1970), 175–193.
+
+ [HH11] 
+
+J. Herzog, T. Hibi,
+ Monomial Ideals ,
+Springer, London (2011).
+
+ [HS14] 
+
+J. Herzog, D. I. Stamate,
+ On the defining equations of the tangent cone of a numerical semigroup ring ,
+J. Algebra 418 (2014), 8–28.
+
+ [HW19] 
+
+J. Herzog, K. Watanabe,
+ Almost symmetric numerical semigroups ,
+Semigroup Forum 98 (2019),
+589–630.
+
+ [K70] 
+
+E. Kunz,
+ The value-semigroup of a one-dimensional Gorenstein ring ,
+Proc. Amer. Math. Soc. 25 (1970), 748–751.
+
+ [LTV24] 
+
+N. P. H. Lan, N. C. Tu, T. Vu,
+ Betti numbers of the tangent cones of monomial space curves ,
+Acta Math. Viet. 49 (2024), 347–365.
+
+ [MSS19] 
+
+R. Mehta, J. Saha, I. Sengupta.
+ Betti numbers of Bresinsky’s curves in $\mathbb{A}^{4}$ ,
+J. Algebra Appl. 18 (2019), 1950143.
+
+ [M16] 
+
+A. Moscariello,
+ On the type of an almost Gorenstein monomial curve ,
+J. Algebra 456 (2016), 266–277.
+
+ [M23] 
+
+A. Moscariello,
+ On the boundedness of the type of an almost Gorenstein monomial curve in $\mathbb{A}^{5}$ ,
+Commun. Algebra 51 (2023), 1179–1185.
+
+ [MS25] 
+
+A. Moscariello, A. Sammartano,
+ On minimal presentations of numerical monoids ,
+Bull. Lond. Math. Soc. 57 (2025), 878–894.
+
+ [MS21] 
+
+A. Moscariello, F. Strazzanti,
+ Nearly Gorenstein vs almost Gorenstein affine monomial curves 
+Mediterr. J. Math. 18 (2021), 127.
+
+ [OST17] 
+
+A. Oneto, F. Strazzanti, G. Tamone,
+ One-dimensional Gorenstein local rings with decreasing Hilbert function ,
+J. Algebra 489 (2017), 91-114.
+
+ [RA05] 
+
+J. L. Ramírez-Alfonsín,
+ The diophantine Frobenius problem ,
+OUP Oxford (2005).
+
+ [R01] 
+
+J. Rosales,
+ Symmetric numerical semigroups with arbitrary multiplicity and embedding dimension ,
+Proc. Amer. Math. Soc. 129 (2001), 2197–2203.
+
+ [RGS98] 
+
+J.C. Rosales , P. A. García-Sánchez,
+ On numerical semigroups with high embedding dimension ,
+J. Algebra 203 (1998), 567–578.
+
+ [RGS09] 
+
+J.C. Rosales , P. A. García-Sánchez,
+ Numerical semigroups ,
+Vol. 20. New York: Springer (2009).
+
+ [R11] 
+
+M.E. Rossi,
+ Hilbert functions of Cohen–Macaulay local rings ,
+Contemp. Math. 555 (2011), 173–200.
+
+ [SS18] 
+
+M. Sawhney, D. Stoner,
+ On symmetric but not cyclotomic numerical semigroups ,
+SIAM J. Discrete Math. 32 (2018), 1296–1304.
+
+ [SZN12] 
+
+L. Sharifan, R. Zaare-Nahandi,
+ A class of monomial curves of homogeneous type ,
+Extended Abstracts of the 22nd Iranian Algebra Seminar, Hakim Sabzevari University,
+Sabzevar, Iran (2012) pp. 255–258.
+
+ [S18] 
+
+D. Stamate,
+ Betti numbers for numerical semigroup rings ,
+Multigraded Algebra and Applications (2016), 133–157.
+
+ [S78] 
+
+R. P. Stanley,
+ Hilbert functions of graded algebras ,
+Adv. Math. 28 (1978), 57–83.
+
+ [V94] 
+
+G. Valla,
+ On the Betti numbers of perfect ideals ,
+Comp. Math. 91 (1994), 305–319.
+
+ [V14] 
+
+T. Vu,
+ Periodicity of Betti numbers of monomial curves ,
+J. Algebra 418 (2014), 66–90.
+
+ [W73] 
+
+K. Watanabe,
+ Some examples of one dimensional Gorenstein domains ,
+Nagoya Math. J. 49 (1973), 101–109.
+
+ [W78] 
+
+H. S. Wilf,
+ A circle-of-lights algorithm for the “money-changing problem” ,
+Amer. Math. Monthly 85 (1978), 562–565.
+
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+
+ L
+ A 
+ T
+ E 
+
+ xml 
+
+ .
+
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+
+ Click the "Report Issue" ( 
+
+ ) button, located in the page header. 
+
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+

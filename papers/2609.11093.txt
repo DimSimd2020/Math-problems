@@ -1,0 +1,2054 @@
+Recursive-Line Zarankiewicz Numbers with Four
+Columns
+Zhiwei Chen∗
+Yannan Chen†
+September 15, 2026
+Abstract
+The recursive-line Zarankiewicz number is defined on augmentations of ex-
+tremal C4-free bipartite graphs. It maximizes the total number of selected one-
+edges and two-edges whose associated sum-of-squares representation has a recur-
+sive irreducibility certificate. We study the four-column case under the strength-
+ened definition of L¨ofberg and Qi. Exact verification and finite exclusion give a
+table for 2 ≤m ≤20: eighteen values are exact, while 37 ≤zRL(14, 4) ≤38. Our
+main result is
+zRL(m, 4) =
+5m + 6
+2
+
+(m ≥15).
+The upper bound follows from the classical identity z(m, 4) = m + 6 and a cell
+count.
+For the lower bound, one 16 × 4 seed generates every even order by
+extending two parallel chains. Deleting a fixed row gives every odd order starting
+at fifteen. We prove admissibility by a grounded path-transport argument and
+a column-wise induction. The appendix gives a complete elementary certificate
+for the seed. The same formula holds for the second-order number z2(m, 4). For
+m ≥15, every extremal configuration has no holes when m is even and exactly
+one hole when m is odd.
+Keywords:
+Zarankiewicz number; extremal bipartite graph; sum-of-squares
+rank; double-chain construction.
+MSC2020: 05C35; 90C35.
+∗School of Mathematical Sciences, South China Normal University, Guangzhou 510631, China
+(email: javenchen2002@163.com).
+†School of Mathematical Sciences, South China Normal University, Guangzhou 510631, China
+(email: ynchen@scnu.edu.cn). This author was supported by the National Natural Science Founda-
+tion of China (12671423, 12471351).
+1
+arXiv:2609.11093v2  [math.CO]  13 Sep 2026
+
+
+--- PAGE ---
+
+1
+Introduction
+The recursive-line Zarankiewicz problem is an optimization problem at the interface of
+extremal combinatorics, polynomial optimization, and semidefinite modeling. An aug-
+mented bipartite configuration encodes a sparse sum-of-squares (SOS) decomposition
+of a biquadratic polynomial: one-edges represent monomial squares, whereas two-edges
+represent squares of two-term bilinear forms. Thus the quantity being maximized is si-
+multaneously a combinatorial packing objective and the size of a structured SOS/Gram
+decomposition subject to coefficient-matching, disjoint-support, and recursive-rank con-
+straints. This perspective is consistent with recent work on semidefinite complementar-
+ity, trust-region global optimization, and tensor-norm regularization [8, 10, 20]. In our
+setting, the optimization viewpoint is not merely motivational: it guides the exact finite
+searches, the symmetry reductions, the extremal upper bound, and the certificate-replay
+arguments that establish the infinite four-column formula.
+The classical Zarankiewicz problem asks for the largest number of edges in a bipartite
+graph that contains no K2,2, or equivalently no 4-cycle. In grid form, it asks for the
+largest number of occupied cells in an m×n array with no fully occupied 2×2 subarray.
+We denote this number by z(m, n). The basic theory goes back to Zarankiewicz [19],
+K˝ov´ari, S´os and Tur´an [9], ˇCul´ık [4], and Reiman [17]. Later work improved finite and
+asymptotic bounds; see, for example, [18, 6, 7, 1, 5]. When the number of columns is
+fixed, the extremal graphs have strong structure. In particular, ˇCul´ık’s result [4] gives
+the four-column skeleton used in this paper.
+The augmented problem is motivated by sums of squares of biquadratic forms. A
+one-edge represents a monomial square, while a two-edge represents the square of a two-
+term bilinear form. The selected cells therefore encode a sparse SOS representation. The
+goal is to use as many displayed squares as possible while keeping the representation
+irreducible. This connects the combinatorial problem with coefficient identities and
+Gram-rank questions.
+Background on polynomial sums of squares can be found in
+[2, 3]. The augmented-graph model and several related constructions were developed
+in [15, 13, 16, 14].
+The parameter studied here is based on a recursive certificate for these coefficient
+identities. Qi, L¨ofberg and Chen [12] studied weak limited augmented numbers in the
+three-column case. L¨ofberg and Qi [11] introduced the second-order number z2 and the
+recursive-line number zRL. Their strengthened closure replaces a literal empty-cross-cell
+condition by finitely many line and rectangle rules. In the formulation used here, they
+prove
+BSR(m, n) ≥z2(m, n) ≥zRL(m, n) ≥zwL(m, n) ≥z(m, n),
+(1)
+and the exact three-column identity
+zRL(m, 3) = z2(m, 3) = 2m,
+(m ≥3),
+(2)
+as well as several small four-column values. The eventual behavior for four columns
+remains open in that manuscript.
+Throughout the paper we use [11, Definition 4.11]: the configuration is simple, its
+one-edge graph is C4-free, and it satisfies strengthened recursive admissibility. This
+paper has two main contributions.
+First, we give certified data for 2 ≤m ≤20,
+including all values for 8 ≤m ≤13 and the bounds 37 ≤zRL(14, 4) ≤38. Second, the
+zero-or-one-hole pattern for 15 ≤m ≤20 leads to an explicit infinite family and the
+following theorem.
+2
+
+
+--- PAGE ---
+
+Theorem 1.1. Under Definition 2.2, for every integer m ≥15,
+zRL(m, 4) = z2(m, 4) =
+5m + 6
+2
+
+.
+(3)
+Every extremal configuration for zRL(m, 4) has H = 0 holes when m is even and H = 1
+hole when m is odd.
+The lower-bound construction extends two parallel chains. Each step adds two rows,
+two one-edges, and three net two-edges. Deleting one fixed row gives the odd-order
+family, starting at order fifteen. The proof combines a distance-decreasing transport
+lemma, a finite seed certificate, and a column-wise induction. Exhaustive computation
+is used only for the small-order exclusions. Equality with z2 follows from the hierarchy
+and the same cell bound; it does not determine BSR(m, 4).
+Section 2 gives the definitions, the closure rules, and a deletion lemma. Section 3
+presents the finite computation, the table for 2 ≤m ≤20, and sample witnesses.
+Section 4 proves the upper bound and constructs the infinite family. Section 5 discusses
+m = 14, the stabilization threshold, and further questions.
+2
+Recursive-line admissibility
+This section recalls the augmented-grid framework and the recursive-line admissibility
+criterion from L¨ofberg and Qi [11, Definitions 4.1, 4.2, 4.5 and 4.11]. The terminology
+and definitions below are included for completeness.
+For a positive integer r, let [r] = {1, . . . , r}. Identify the edges of the complete
+bipartite graph with parts [m] and [n] with the cells of [m] × [n]. A set E1 of one-edges
+is therefore an ordinary bipartite graph.
+A two-edge is an unordered pair {p, q} of
+distinct cells. If p = (i, j) and q = (k, ℓ), it is row-degenerate when i = k, column-
+degenerate when j = ℓ, and nondegenerate when i̸ = k and j̸ = ℓ. Two nondegenerate
+two-edges are complementary when they are the two diagonals of the same genuine
+rectangle.
+For a one-edge e = (i, j), set supp(e) = {(i, j)}; for a two-edge e = {p, q}, set
+supp(e) = {p, q}. An augmented configuration is G = ([m], [n], E1 ∪E2). Its simplicity
+condition (S) says that supports of distinct selected edges are disjoint. Thus a cell
+cannot be used twice, although different selected edges may meet the same row or
+column vertex. Write
+Ω= E1 ∪
+[
+e∈E2
+e,
+H = mn −|Ω|,
+N(G) = |E1| + |E2|.
+A two-edge uses two cells but contributes only one to N(G). The configuration is limited
+if |E1| = z(m, n). This is an equality requirement: one may not replace one-edges by
+additional two-edges while leaving the same parameter unchanged.
+The one-edge graph is C4-free precisely when no genuine rectangle has all four
+corners in E1. This does not prohibit a rectangle whose corners belong to two-edges.
+We depict each one-edge by •, each hole by ◦, and each two-edge by a letter or integer
+occurring exactly twice. Different black dots always denote different one-edges.
+3
+
+
+--- PAGE ---
+
+A
+A
+A
+A
+A
+◦
+•
+A
+A
+B
+B
+A
+row-degenerate
+column-degenerate
+hole-assisted
+complementary pair
+Figure 1: Local grid patterns illustrating resolution of selected two-edges. The first two
+use the line rule. The third uses rectangle transfer from a diagonal containing a hole.
+In the last pattern, the two A-cells are identified and the two B-cells are identified, but
+the two edges are not identified with each other. The patterns are local illustrations,
+not assertions that each displayed subgrid is itself limited.
+For distinct cells p, q, define
+δ(p, q) =
+(
+1,
+{p, q} ∈E2,
+0,
+otherwise.
+A genuine rectangle has diagonals {p, q} and {r, s}, where
+p = (i, j),
+q = (k, ℓ),
+r = (i, ℓ),
+s = (k, j),
+i̸ = k,
+j̸ = ℓ.
+Following [11, Definitions 4.1 and 4.5], construct the least equivalence relation ∼on Ω
+and the least symmetric certified-orthogonality relation ⊥R closed under the following
+rules.
+• Line rule.
+For two occupied cells on the same row or column, certify their
+prescribed value: if δ(p, q) = 0, add p ⊥R q; if δ(p, q) = 1, add p ∼q.
+• Saturation rule. If p ∼p′, q ∼q′, and p′ ⊥R q′, then add p ⊥R q.
+• Rectangle transfer. Suppose the companion diagonal {r, s} is already certified
+to have its prescribed value. For value zero, this means that at least one of its
+cells is a hole, or that r ⊥R s. For value one, both cells must be occupied and
+r ∼s. Then certify the target diagonal: if p, q are occupied and δ(p, q) = 0, add
+p ⊥R q; if δ(p, q) = 1, add p ∼q.
+• Complementary-pair rule. If both diagonals of a genuine rectangle are selected
+two-edges {p, q} and {r, s}, identify the two halves of each diagonal simultane-
+ously: p ∼q and r ∼s.
+The closure is a least fixed point: only consequences reached by finitely many appli-
+cations of these rules are certified. In particular, an algebraic argument involving an
+ungrounded cycle of equations is not automatically a valid closure certificate.
+Definition 2.1 (Strengthened recursive admissibility, see [11, Definitions 4.2 and 4.5]).
+A simple augmented configuration satisfies (RW3+) if its strengthened closure has the
+following properties: every selected two-edge has its two halves identified; distinct se-
+lected edges determine distinct equivalence classes; and, for any distinct selected edges
+e, f, there exist p ∈supp(e) and q ∈supp(f) such that p ⊥R q.
+Definition 2.2 (Recursive-line Zarankiewicz number). In the sense of [11, Definition
+4.11],
+zRL(m, n) = max
+G
+
+|E1| + |E2| :
+|E1| = z(m, n), G satisfies (S),
+G1 is C4-free, G satisfies (RW3+)
+
+.
+(4)
+4
+
+
+--- PAGE ---
+
+Here G1 = ([m], [n], E1), and row- and column-degenerate two-edges are allowed. No
+additional dependency-acyclicity or opposite-one-edge restriction is imposed.
+Associate with G the doubly simple biquadratic form
+PG(x, y) =
+X
+(i,j)∈E1
+(xiyj)2 +
+X
+{(i,j),(k,ℓ)}∈E2
+(xiyj + xkyℓ)2.
+(5)
+The SOS rank SOS(PG) is the minimum number of squares of real bilinear forms in
+an SOS representation. In any such representation with r squares, let vp ∈Rr be the
+vector of coefficients of the monomial associated with cell p. Coefficient comparison
+gives
+∥vp∥2 = 1
+(p ∈Ω),
+vp = 0
+(p /∈Ω),
+(6)
+⟨vp, vq⟩= δ(p, q)
+for distinct cells on a line,
+(7)
+⟨vp, vq⟩+ ⟨vr, vs⟩= δ(p, q) + δ(r, s)
+for the two diagonals of a rectangle.
+(8)
+For a complementary selected pair, the right-hand side of (8) is two. Each inner product
+is at most one, so both equal one and both selected edges resolve. This explains the
+last pattern of Figure 1.
+Proposition 2.3 (Soundness; [11]). If G satisfies (RW3+), then
+SOS(PG) = N(G).
+The second-order number z2(m, n) [11, Definition 3.1] is the maximum N(G) over
+simple, limited configurations with C4-free one-edge graph for which (5) is irreducible,
+whether or not the chosen closure certifies it. Proposition 2.3 gives z2 ≥zRL.
+Lemma 2.4 (Deletion of complete selected edges). If an augmented configuration sat-
+isfies (RW3+), deleting any collection of complete selected edges, together with all cells
+in their supports, preserves (RW3+) on the retained configuration. This statement con-
+cerns admissibility; the limited equality must be checked separately. An entirely empty
+row or column can subsequently be removed without affecting admissibility.
+Proof. Retained occupied cells have the same selected-edge membership and the same
+pair values δ as before. Reproduce the original derivation in order, retaining the conclu-
+sions concerning retained cells. Every identification joins the two halves of one selected
+two-edge, so no retained equivalence class needs a deleted cell as an intermediate rep-
+resentative. A line or complementary-pair step on retained cells remains valid. In a
+rectangle step, either the companion cells are both retained, in which case their previ-
+ously certified value is reproduced, or one is deleted, in which case the new companion
+is automatically certified zero. The target is still certified to its prescribed value by
+the rectangle rule. Saturation is therefore preserved as well. The final identifications
+and orthogonality obligations for retained edges all survive. The word “orthogonal”
+consequently concerns coefficient vectors, not the angle between drawn graph edges.
+If a row is empty, a rectangle containing that row cannot have both target corners
+occupied: each diagonal meets the empty row. Such a rectangle supplies no necessary
+conclusion about a pair of retained occupied cells. The empty row may thus be removed
+and the others relabelled. The column statement is identical.
+5
+
+
+--- PAGE ---
+
+3
+Finite computations and exact verification
+Computational search was used to find candidate configurations and extension patterns.
+Every reported lower bound is checked by the exact closure rules of Section 2. One
+program records a finite derivation, and an independent replay checker verifies every
+rule application and every final obligation. All data are discrete, so no floating-point
+tolerance is used.
+A positive certificate proves that one explicit configuration is admissible, and hence
+gives a lower bound. It gives an exact value only when a matching upper bound is also
+known. For m = 13 and 15 ≤m ≤20, the elementary cell bound in Section 4 supplies
+this upper bound. For 8 ≤m ≤12, we instead use exhaustive finite exclusions.
+For m ≥6, Lemma 4.1 reduces all one-edge extremal graphs to six fixed pair-
+rows and m −6 singleton rows. Up to row and column permutations, their types are
+parametrized by
+0 ≤a1 ≤a2 ≤a3 ≤a4,
+a1 + a2 + a3 + a4 = m −6,
+(9)
+where aj counts the singleton rows whose one-edge is in column j. For each type, the
+search enumerates disjoint two-edge families on the remaining cells, allowing both kinds
+of degenerate edges and complementary pairs. On f free cells, the unpruned number
+of families with k pairs is
+M(f, k) =
+f!
+(f −2k)! 2kk!.
+(10)
+This counts labelled pair families before quotienting by further automorphisms; it does
+not count isomorphism classes.
+The search branches on an unassigned free cell. The cell is either left as a hole or
+paired with a later free cell. Lemma 2.4 gives a hereditary pruning rule. Treat the
+unassigned cells as holes. If the chosen partial family fails the full closure test, then no
+admissible completion can contain it; otherwise deleting the future edges from such a
+completion would contradict the lemma. The archived implementation also uses pair
+and triple compatibility, necessary matching conditions, and permutations of identical
+untouched singleton rows.
+Table 1 gives eighteen exact values of zRL(m, 4) for 2 ≤m ≤20. The remaining
+value satisfies
+37 ≤zRL(14, 4) ≤38.
+(11)
+The quantities |E2| and H in the table describe the supplied witness; in the row m = 14,
+that witness is only a lower-bound construction.
+The exact two- and three-column results of [11] give zRL(2, 4) = 5 and zRL(3, 4) = 8.
+The same source gives the entries for m = 4, 5, 6, 7.
+For 8 ≤m ≤12, Table 2 specifies the complete exclusion tasks. Each listed one-
+edge type was exhausted and no admissible configuration at the stated target size was
+found. Configurations of larger size are excluded as well: deleting complete two-edges
+would produce a configuration at the forbidden target size with the same one-edge
+set. Together with the witnesses, this proves the five exact values. These upper-bound
+computations are the archived exhaustive runs.
+For m = 13 and 15 ≤m ≤20, the witness size equals Um, establishing equality by
+the universal upper bound. At m = 14, the verified witness has 20 + 17 = 37 edges,
+whereas U14 = 38. The evidence establishes only the interval (11).
+6
+
+
+--- PAGE ---
+
+m
+zRL(m, 4)
+|E1|
+|E2|
+H
+Um
+N(G)
+2
+
+Basis
+2
+5
+5
+0
+3
+6
+10
+P
+3
+8
+7
+1
+3
+9
+28
+P
+4
+10
+9
+1
+5
+12
+45
+P
+5
+13
+10
+3
+4
+15
+78
+P
+6
+16
+12
+4
+4
+18
+120
+P
+7
+19
+13
+6
+3
+20
+171
+P
+8
+21
+14
+7
+4
+23
+210
+E
+9
+24
+15
+9
+3
+25
+276
+E
+10
+27
+16
+11
+2
+28
+351
+E
+11
+29
+17
+12
+3
+30
+406
+E
+12
+32
+18
+14
+2
+33
+496
+E
+13
+35
+19
+16
+1
+35
+595
+C
+14
+[37, 38]
+20
+17
+2
+38
+666
+Lower bound
+15
+40
+21
+19
+1
+40
+780
+C
+16
+43
+22
+21
+0
+43
+903
+C
+17
+45
+23
+22
+1
+45
+990
+C
+18
+48
+24
+24
+0
+48
+1128
+C
+19
+50
+25
+25
+1
+50
+1225
+C
+20
+53
+26
+27
+0
+53
+1378
+C
+Table 1: Certified data. Here Um = ⌊(4m + z(m, 4))/2⌋is the universal cell bound. P
+denotes a value inherited from [11], possibly by transposition; E denotes complete finite
+exclusion above the supplied witness; C denotes attainment of the cell bound. Every
+listed witness has all
+N(G)
+2
+
+distinct-edge orthogonality obligations certified.
+The four configurations in Figure 2 illustrate the finite discovery stage. Their totals
+are 40, 43, 45, 48 and their hole counts are 1, 0, 1, 0. The proof in Section 4 will use only
+the sixteen-row witness, after a column permutation; all larger even orders and all odd
+orders in the theorem follow from that single seed. Figure 3 displays the normalized
+seed and its regular twenty-row extension. The odd witnesses obtained by deletion need
+not be isomorphic to the historical witnesses shown here.
+4
+An eventual formula from a sixteen-row double
+chain
+This section proves the main construction theorem. The proof has two distinct tasks.
+First, we resolve every selected two-edge, meaning that its two occupied cells are certi-
+fied to carry the same label. Second, we certify orthogonality between every two distinct
+labels. The construction is organized as follows: a fixed sixteen-row core is extended by
+two parallel chains; the chain labels are resolved in a prescribed order; path transport
+proves orthogonality inside the new part; and a column-wise argument proves orthog-
+onality between the new part and the old core. The case t = 0 is a separate finite base
+case, verified in Appendix A.
+7
+
+
+--- PAGE ---
+
+m
+Target N
+Target |E2|
+Target H
+Skeleton types
+Result
+8
+22
+8
+2
+2
+All excluded
+9
+25
+10
+1
+3
+All excluded
+10
+28
+12
+0
+5
+All excluded
+11
+30
+13
+1
+6
+All excluded
+12
+33
+15
+0
+9
+All excluded
+Table 2: Complete upper-bound exclusions supporting the exact values for 8 ≤m ≤12
+in Table 1. Types are the partitions in (9). The number of types is not the number of
+pair families or backtracking states.
+Proof roadmap. The ordinary skeleton gives the upper bound. The construc-
+tion then proceeds through five checkpoints:
+1. define the fixed core and the two-chain family Kt;
+2. resolve the retained core pairs and then the new chain pairs;
+3. prove orthogonality inside the two chains by grounded path transport;
+4. prove the old–new interface, first in column four and then in all columns;
+5. replay the seed certificate and obtain the even and odd orders.
+A reduction arrow P ⇝Q is not an equality: it means that one genuine rectangle
+rule transfers the obligation P to the obligation Q. Every reduction chain is
+read backwards from a terminal relation already grounded by a common row, a
+common column, or an earlier lemma.
+4.1
+The ordinary skeleton and the upper bound
+The first step is independent of the recursive certificate.
+It identifies the ordinary
+extremal skeleton and converts the cell count into the upper bound used later.
+Lemma 4.1 (The four-column ordinary skeleton, see [4]). For m ≥6, z(m, 4) = m+6.
+Every extremal one-edge graph consists, up to row and column permutations, of the six
+degree-two rows with column pairs 12, 13, 14, 23, 24, 34, and m −6 degree-one rows.
+Corollary 4.2 (Cell bound, see [11][Corollary 3.4]). For m ≥6, every configuration
+admitted in Definition 2.2 satisfies
+N(G) = 5m + 6 −H
+2
+,
+H ≡m
+(mod 2).
+(12)
+Consequently,
+zRL(m, 4) ≤z2(m, 4) ≤
+5m + 6
+2
+
+.
+(13)
+4.2
+A fixed core, two parallel chains, and a terminal row
+The construction has three visible parts: the old fifteen-row core, two parallel paths of
+two-edges, and a terminal row. The symbols Ai and Si denote the two paths, while Ri
+8
+
+
+--- PAGE ---
+
+m = 15
+1
+2
+3
+4
+1
+•
+•
+1
+2
+2
+•
+3
+•
+4
+3
+•
+5
+5
+•
+4
+6
+•
+•
+7
+5
+8
+•
+2
+•
+6
+3
+9
+•
+•
+7
+7 10
+8
+•
+8
+◦11
+• 12
+9 13
+• 14 15
+10 16 10
+• 16
+11 11
+6
+•
+9
+12
+1
+• 13 12
+13
+4
+• 15 14
+14 17 17
+• 18
+15 18 19
+• 19
+N = 40, H = 1.
+m = 16
+1
+2
+3
+4
+1
+•
+•
+1
+1
+2
+•
+2
+•
+3
+3
+•
+4
+5
+•
+4
+6
+•
+•
+7
+5
+8
+•
+9
+•
+6 10
+6
+•
+•
+7 11 12
+• 13
+8 13
+7
+• 11
+9 14 15 16
+•
+10 16 17 14
+•
+11 15 18 10
+•
+12 19 19 17
+•
+13 12
+3
+8
+•
+14 20 21 21
+•
+15 18
+5 20
+•
+16
+2
+9
+4
+•
+N = 43, H = 0.
+m = 17
+1
+2
+3
+4
+1
+•
+•
+1
+2
+2
+•
+3
+•
+4
+3
+•
+5
+2
+•
+4
+4
+•
+•
+6
+5
+7
+•
+8
+•
+6
+9 10
+•
+•
+7 10
+9 11
+•
+8 12
+7
+•
+3
+9 13 14 15
+•
+10 15
+8 16
+•
+11
+• 11 13
+5
+12
+◦
+• 17 18
+13 19 20
+• 21
+14 21 12
+• 19
+15 22
+• 18 17
+16 16
+• 22
+1
+17 14
+6
+• 20
+N = 45, H = 1.
+m = 18
+1
+2
+3
+4
+1
+•
+•
+1
+2
+2
+•
+3
+•
+4
+3
+•
+5
+2
+•
+4
+4
+•
+•
+6
+5
+7
+•
+8
+•
+6
+9 10
+•
+•
+7 10
+9 11
+•
+8 12
+• 12 13
+9 14
+7
+•
+3
+10 15 16 17
+•
+11 17
+8 18
+•
+12
+• 11 15
+5
+13 13
+• 19 20
+14 21 22
+• 23
+15 23 14
+• 21
+16 24
+• 20 19
+17 18
+• 24
+1
+18 16
+6
+• 22
+N = 48, H = 0.
+Figure 2: Historical witnesses from the finite discovery stage. They all meet the cell
+bound. Only the sixteen-row witness is needed as a seed in the uniform proof; its full
+elementary verification is supplied in the appendix.
+joins the two rows in the ith new block. We now give one construction for every even
+m ≥16. The odd orders will follow by deleting one fixed row.
+Let K0 be the sixteen-row seed in Figure 3. The integer j denotes the two-edge
+Bj, and every • is a different one-edge. This is the earlier sixteen-row witness after
+the column permutation (2, 3, 1, 4). The complete elementary verification of the seed
+is given in Appendix A. In particular, its admissibility does not require running an
+external checker.
+The first six rows constitute the classical degree-two core; the fixed fifteen-row part
+also includes nine degree-one rows. The two edges to be lengthened are
+B2 = {(2, 1), (16, 3)},
+B4 = {(3, 1), (16, 2)}.
+(14)
+For t ≥1, retain the first fifteen rows, replacing (2, 1) by A0 and (3, 1) by S0. Retain
+every Bj except B2, B4. Set
+m = 16 + 2t,
+ui = 14 + 2i,
+vi = 15 + 2i
+(1 ≤i ≤t),
+w = 16 + 2t.
+Insert the following rows between the fixed core and the last row:
+1
+2
+3
+4
+ui
+Ai
+Ui
+Ai−1
+Ri
+vi
+Si
+Si−1
+Vi
+Ri
+w
+B9
+St
+At
+W
+(15)
+Here Ui, Vi, W are distinct one-edges, not paired labels. Each Ri is a column-degenerate
+two-edge. The A-edges form a path using columns one and three; the S-edges form a
+9
+
+
+--- PAGE ---
+
+The normalized seed K0
+1
+2
+3
+4
+1
+•
+1
+•
+1
+2
+2
+•
+•
+3
+3
+4
+5
+•
+•
+4
+•
+•
+6
+7
+5
+•
+9
+8
+•
+6
+6
+•
+10
+•
+7
+12
+•
+11
+13
+8
+7
+•
+13
+11
+9
+15
+16
+14
+•
+10
+17
+14
+16
+•
+11
+18
+10
+15
+•
+12
+19
+17
+19
+•
+13
+3
+8
+12
+•
+14
+21
+21
+20
+•
+15
+5
+20
+18
+•
+16
+9
+4
+2
+•
+m = 16,
+N = 43,
+H = 0.
+The regular twenty-row member K2
+1
+2
+3
+4
+1
+•
+1
+•
+1
+2
+A0
+•
+•
+3
+3
+S0
+5
+•
+•
+4
+•
+•
+6
+7
+5
+•
+9
+8
+•
+6
+6
+•
+10
+•
+7
+12
+•
+11
+13
+8
+7
+•
+13
+11
+9
+15
+16
+14
+•
+10
+17
+14
+16
+•
+11
+18
+10
+15
+•
+12
+19
+17
+19
+•
+13
+3
+8
+12
+•
+14
+21
+21
+20
+•
+15
+5
+20
+18
+•
+16
+A1
+•
+A0
+R1
+17
+S1
+S0
+•
+R1
+18
+A2
+•
+A1
+R2
+19
+S2
+S1
+•
+R2
+20
+9
+S2
+A2
+•
+m = 20,
+N = 53,
+H = 0.
+Figure 3: One seed and two parallel paths. Integers denote Bj and black dots are
+distinct one-edges. The boxed pairs B2, B4 in K0 are lengthened into the A- and S-
+paths. The first fifteen rows remain fixed apart from their two port labels. The twenty-
+row member consists of that fixed core, two identically patterned two-row blocks, and
+a terminal row; it is not the irregular twenty-row seed of the earlier construction.
+second path using columns one and two. In coordinates, put
+a0 = 2,
+ai = ui (1 ≤i ≤t),
+at+1 = w,
+s0 = 3,
+si = vi (1 ≤i ≤t),
+st+1 = w.
+Then the replacement pairs are exactly
+Ai = {(ai, 1), (ai+1, 3)},
+Si = {(si, 1), (si+1, 2)}
+(0 ≤i ≤t),
+Ri = {(ui, 4), (vi, 4)}
+(1 ≤i ≤t).
+(16)
+Thus two old pairs are replaced by 3t + 2 pairs. No old occupied cell becomes a hole.
+Denote the resulting configuration by Kt. Its counts are
+|E1(Kt)| = 22+2t = m+6,
+|E2(Kt)| = 21+3t,
+N(Kt) = 43+5t = 5m + 6
+2
+,
+H(Kt) = 0.
+(17)
+The new one-edges are (ui, 2), (vi, 3), so they introduce no new one-edge quadrilateral.
+Simplicity follows immediately from the displayed supports. In the displayed column
+order, the degree-one rows are distributed as (0, t + 2, t, 8); this count is not sorted into
+a canonical skeleton type.
+10
+
+
+--- PAGE ---
+
+The operation from Kt to Kt+1 lengthens both terminal pairs before the last row.
+It adds two rows, two one-edges, and three net two-edges. It is not a claim that an
+arbitrary two-row block can be appended to an arbitrary admissible graph.
+4.3
+Resolving all pairs without a computer-assisted initializa-
+tion
+The next two lemmas concern resolution only. They do not yet prove all orthogonality
+obligations. The first lemma initializes the fixed core; the second resolves the double
+chain in an order forced by its dependency structure. For the rest of the proof with
+t ≥1, an old row means one of the first fifteen rows or the last row. We give the last
+row the old name 16 when referring to the seed pattern, but its physical row number
+is w. Let prc denote the occupied cell in old row r, column c. At a black dot write xrc
+for its one-edge label. This convention does not identify any pair prematurely.
+A reduction arrow below means that a genuine rectangle transfers the obligation
+on the left to that on the right.
+It is read backwards, starting with its grounded
+terminal pair. Saturation may use a second representative only after the corresponding
+edge has been resolved. Thus the tables below are finite mathematical derivations, not
+compressed computer traces.
+Lemma 4.3 (Elementary core initialization). In every Kt, t ≥1, the sixteen retained
+two-edges
+Bj,
+j ∈{1, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21},
+resolve using only the first fifteen rows. No identification of A0, At, S0, St, or of B3, B8, B9,
+is used.
+This lemma supplies the ground layer for the later construction. It deliberately
+avoids the two opened port pairs and the three pairs that will be reached through the
+double chain.
+Proof. The line rule resolves B1, B19, B21. The complementary-pair rule resolves B11, B13
+on rows 7, 8 and columns 3, 4, and B14, B16 on rows 9, 10 and columns 2, 3.
+The remaining nine identifications follow in the order of Table 3. For each row, first
+certify the companion diagonal by reading its reduction chain backwards; its last pair
+has already resolved representatives on a common line. Then the rectangle of Bj certifies
+value one and identifies its two halves. For example, the companion reductions for B5
+use successively rows 3, 14, columns 1, 3, and rows 3, 14, columns 2, 3; the terminal B20
+has its other representative at (15, 2). The cell p32 need not yet be identified with p15,1.
+Thus there is no circular use of the identification being proved. All other rows have
+exactly the same explicitly checkable interpretation.
+Each use of prc refers to the indicated cell, even if its two-edge has not yet resolved.
+Every Bj used as a movable label has resolved on an earlier line. The table therefore
+gives a finite mathematical derivation, rather than a reference to a stored program
+trace.
+Lemma 4.4 (Uniform resolution of the double chain). Every two-edge of Kt resolves
+for every t ≥1.
+11
+
+
+--- PAGE ---
+
+Resolve
+Companion reductions; the final pair is grounded by a line
+B17
+(B14, B19)
+B15
+(B14, p11,1) ⇝(B17, p11,2)
+B18
+(B15, p15,1)
+B20
+(B18, B21)
+B5
+(B20, p3,1) ⇝(B21, x3,3) ⇝(B20, p3,2)
+B10
+(B15, x6,2) ⇝(B16, p6,1) ⇝(B17, p6,3) ⇝(B19, x6,2) ⇝(B17, p6,1)
+B6
+(B10, x4,1) ⇝(B18, x4,2) ⇝(B20, p4,3)
+B7
+(B11, x4,1) ⇝(B6, p7,1)
+B12
+(B11, p13,1) ⇝(B7, x13,4)
+Table 3: A nine-row mathematical initialization for the fixed core. Raw cell symbols
+prc are not identified in advance. A single entry in the second column means that the
+companion is already grounded.
+The left-to-right order for the S-path and the right-to-left order for the A-path are
+forced: each step uses a pair resolved at the preceding step. The endpoint cases are
+stated separately because the next block does not exist there.
+Proof. All Ri resolve by the column rule. Resolve S0, S1, . . . , St from left to right. For
+S0, the companion diagonal is B5 at (3, 2) and (v1, 1); B5 also has a representative
+in column one. For 1 ≤i < t, the companion for Si contains Si−1 and (vi+1, 1), and
+Si−1 already has a column-one representative. At the endpoint the second cell is B9 at
+(w, 1), with the same conclusion. Hence every Si resolves.
+Next B9 = {(5, 2), (w, 1)} resolves: its companion is x51 and St at (w, 2), and St has
+a column-one representative. Then B8 = {(5, 3), (13, 2)} resolves, since its companion
+labels B9, B12 both have column-one representatives.
+Resolve At first. Its companion is (ut, 3) and B9 at (w, 1). Instead use B9 at (5, 2):
+the corresponding companion pair is Ut and B8 at (5, 3). These are orthogonal because
+B8 also occurs at (13, 2). Thus At resolves. For i = t −1, . . . , 0, the companion for Ai
+contains Ai+1 and a column-three cell in the preceding path row. The resolved Ai+1
+has a column-three representative, so this companion is grounded. This includes i = 0,
+where the preceding path row is old row 2.
+Only B3 = {(2, 4), (13, 1)} remains. Its companion labels are A0, x13,4. They have
+the reduction chain
+(A0, x13,4) ⇝(R1, B12) ⇝(A1, B13).
+The first rectangle uses A0 at (u1, 3) and x13,4; the second uses R1 at (u1, 4) and B12
+at (7, 1). The terminal pair shares column three, since B13 occurs at (8, 3). Therefore
+B3 resolves. Every identification used above joins the two halves of a prescribed pair,
+so distinct selected edges stay distinct classes.
+12
+
+
+--- PAGE ---
+
+4.4
+A path-transport lemma and orthogonality inside the chain
+We now change tasks: all relevant pairs have been resolved, and we begin proving or-
+thogonality. The defect notation below treats ordinary orthogonality and the unit-norm
+identity in one formula. From now on a resolved label also denotes its common coef-
+ficient vector. To avoid a possible confusion when a companion is a selected diagonal,
+set
+[X, Y ] = ⟨X, Y ⟩−1X=Y .
+For distinct labels, [X, Y ] = 0 is ordinary orthogonality; for the same label it is the
+already known unit-norm identity. A rectangle gives equality of one defect with the
+negative of the companion defect.
+All uses of such identities below terminate at a
+known correct value. We do not infer a new certificate merely from an ungrounded
+equation of the form f = −f.
+Lemma 4.5 (Grounded path transport). Let r0, . . . , rk be distinct rows and a, b, c dis-
+tinct columns. Suppose the pairs
+ej = {(rj, a), (rj+1, b)},
+0 ≤j < k,
+are resolved, and that all side cells yi = (ri, c) are occupied. For every 0 ≤i ≤k and
+0 ≤j < k, the closure certifies yi ⊥R ej.
+The point of this lemma is distance reduction. A far-away inner product is trans-
+ferred to one with a smaller index gap, and the process ends at a same-row zero. The
+word “grounded” means that the transfer chain terminates at such a known zero rather
+than at an ungrounded relation of the form f = −f.
+Proof. Write fij = ⟨yi, ej⟩. The target labels are distinct, since no ej uses column c.
+Same-row relations ground
+fj,j = fj+1,j = 0.
+If i < j, the rectangle on rows ri, rj and columns c, a gives fij = −fji. If i = j −1,
+the latter is grounded. If i < j −1, a second rectangle on rows ri+1, rj and columns b, c
+gives
+fij = fi+1,j−1.
+(18)
+The index gap decreases by two. If i > j +1, the rectangle on rows rj+1, ri and columns
+b, c gives fij = −fj+1,i−1, reducing to a grounded or previously treated case. Thus every
+target has a finite transfer path to a same-row zero. Reading that path backwards is a
+valid closure derivation.
+Apply Lemma 4.5 to the A-path with side columns 2, 4, and to the S-path with side
+columns 3, 4. Besides all path-side relations, this gives
+Ai ⊥R x22, B3, W, St,
+Si ⊥R x33, x34, W, At
+(0 ≤i ≤t).
+(19)
+Both types of path edge are orthogonal to every Rj.
+Pairs of A-edges, pairs of S-
+edges, and a pair Ai, Sj share column one. For the remaining types of new edges, the
+companion pairs are
+target
+companion labels
+Ui, Vj
+Ai−1, Sj−1
+Ui, Rj
+Ri, Sj−1
+Vi, Rj
+Ri, Aj−1
+13
+
+
+--- PAGE ---
+
+using Rj in row vj for the middle line and in row uj for the last. Edges of the same
+type U, V, R share a column. Consequently all distinct labels in
+C = {A0, . . . , At, S0, . . . , St} ∪{Ui, Vi, Ri : 1 ≤i ≤t}
+(20)
+are certified mutually orthogonal.
+4.5
+The interface with the old grid: a column-wise proof
+The new labels are already mutually orthogonal. We next connect them to the old grid.
+We first prove all relations with the old fourth column, because the other columns can
+then be reduced to that column by rectangles. The following argument replaces the
+former large symbolic interface certificate. Its induction has only sixteen old-row cases,
+followed by a short boundary calculation and column completion. Write
+Xrc = the label in old cell (r, c),
+Fr = Xr4,
+F16 = W.
+Statements involving an old label and a chain label are always understood for distinct
+labels. If both names denote the same edge, its prescribed value one is already certified.
+Lemma 4.6 (Fourth-column propagation). For every t ≥1, every 0 ≤i ≤t, and every
+old row r, the closure certifies
+[Ai, Fr] = [Si, Fr] = 0.
+(21)
+Here Ti(r) is a bookkeeping device: the same companion pair expresses both [Ai, Fr]
+and [Si, Fr]. The induction propagates the zero value of Ti(r) through the sixteen old
+rows and through the chain index i.
+Proof. Step 1: three elementary transfer laws. For 1 ≤i ≤t, the two rectangles using
+old row r and rows ui, vi give
+[Ai, Fr] = −[Ri, Xr1] = [Si, Fr] =: Ti(r).
+(22)
+For a retained old pair with the indicated supports, the same argument yields
+Bj = {(r, 1), (s, 3)}
+=⇒
+Ti(r) = [Ai−1, Fs],
+(23)
+Bj = {(r, 1), (s, 2)}
+=⇒
+Ti(r) = [Si−1, Fs].
+(24)
+A pair with support {(r, 3), (s, 2)} gives
+Ti(r) = Ti(s).
+(25)
+Indeed, for i < t both sides reduce to −[Ri+1, Bj], using the column-three representative
+of Ai and the column-two representative of Si. For i = t use their terminal representa-
+tives in row w; both sides then reduce to −[W, Bj]. Thus (25) remains valid at the last
+block, without assuming a nonexistent next block. These are pairs of ordinary rectangle
+transfers, not solutions of a simultaneous linear system.
+For i ≥1, Ai and Si are orthogonal to every retained Bj. Common columns prove
+this except for Ai, B1 and Si, B11, B13. Each exceptional Bj occurs in column four, and
+14
+
+
+--- PAGE ---
+
+(22) changes to the other chain type, which does have a common column. This settles
+the exceptions.
+Step 2: the A0 boundary. Use A0 at (2, 1) and Fr at (r, 4). The companion is B3
+and Xr1, whose prescribed value is known from column one, because B3 also occurs
+at (13, 1). When r = 13, this companion is the selected pair B3 and has value one,
+not zero; the defect formulation gives the same valid transfer. For r = 2 the target is
+already a same-row pair. Hence
+[A0, Fr] = 0
+(1 ≤r ≤16).
+(26)
+Step 3: the sixteen old rows. For i ≥1 the following table proves Ti(r) = 0. Process
+i = 1, 2, . . . , t, and within each i read the rows in the displayed order. A reference to
+Ai−1 is grounded by (26) when i = 1, and otherwise by the preceding induction step.
+Old row r
+Grounding or reduction
+1, 2, 4, 7, 8
+Fr is respectively B1, B3, B7, B13, B11; use Step 1.
+3, 16
+The S-path gives Si ⊥R x34, W; use (22).
+13
+Ti(13) = −[Ri, B3] = 0, since both labels have column-four
+representatives.
+5
+Ti(5) = Ti(13) by B8 and (25).
+6
+Ti(6) = [Ai−1, F4] = [Ai−1, B7] = 0 by B6 and a common col-
+umn.
+11
+Ti(11) = Ti(6) by B10 and (25).
+9
+Ti(9) = [Ai−1, F11] = 0 by B15 and induction.
+10
+Ti(10) = Ti(9) by B14 and (25).
+12
+Ti(12) = [Ai−1, F12] = 0 by B19 and induction.
+15
+Ti(15) = [Si−1, F3] = 0 by B5 and the S-path.
+14
+Ti(14) = Ti(15) by B20 and (25).
+For instance, the within-row pair B19 is precisely what gives the simple recurrence at
+row 12. A row-degenerate pair is therefore an aid to this proof, not an irregularity to
+be excluded.
+Step 4: the S0 boundary.
+Three short calculations handle the exceptional old
+column-two singletons. First, all pairs in the chain
+(A0, x82) ⇝(x22, B7) ⇝(B3, x42) ⇝(B8, x41) ⇝(B6, x51)
+(27)
+are certified by reading backwards from the terminal common-column pair. The rect-
+angles use, respectively, rows 2, 8 and columns 1, 2; rows 2, 4 and columns 2, 4; rows
+4, 13 and columns 1, 2; and rows 4, 5 and columns 1, 3.
+Next S0 ⊥R B11 follows from rows 3, 7, columns 1, 3, whose companion is x33, B12.
+The latter share column three. The reductions
+(S0, B13) ⇝(R1, x72) ⇝(U1, B13) ⇝(A0, x82),
+(28)
+(S0, F6) ⇝(x34, B6) ⇝(x33, B7) ⇝(S0, B13)
+(29)
+are now grounded. In (28), the consecutive rectangles use rows v1, 7, columns 2, 4; rows
+u1, 7, columns 2, 4; and rows u1, 8, columns 2, 3. Equation (29) uses rows 3, 6, columns
+1, 4; rows 3, 4, columns 3, 4; and rows 3, 8, columns 1, 3.
+15
+
+
+--- PAGE ---
+
+At this stage R1 is orthogonal to every old cell in columns 1, 3, 4: rectangle transfer
+reduces these targets to [A1, Fr], [A0, Fr], or a same-column relation. In old column
+two, every nonsingleton label has another representative in one of these three columns.
+Thus [R1, Xr2] = 0 unless r ∈{2, 4, 6, 7, 8}. Transferring via row v1 gives [S0, Fr] = 0
+for all other rows. For the five exceptions, F2 = B3 and F4 = B7 share column one with
+S0; F6 is handled by (29); and F7 = B13, F8 = B11 were handled above. This completes
+every boundary case.
+Lemma 4.7 (Completion of the interface). Every chain label in C is orthogonal to every
+distinct label occurring in the old rows.
+This final interface lemma is best read in four blocks: first Ri, then Ai, then Si, and
+finally Ui, Vi. In each block, common-column cases are immediate; only the exceptional
+singleton cells require a displayed reduction chain.
+Proof. First take Ri and an old cell Xrc. For c = 1, 2, 3, use Ri in the appropriate row
+of its block. Its companion pair is, respectively,
+(Ai, Fr),
+(Si−1, Fr),
+(Ai−1, Fr),
+all certified by Lemma 4.6. Column four is immediate. Thus every Ri is orthogonal to
+every old label.
+For Ai, common columns handle old columns one and three, and Lemma 4.6 handles
+column four. Every retained two-edge has a representative in these columns; the port
+labels are already handled by (20). It remains to treat only the five old one-edges in
+column two, at rows 2, 4, 6, 7, 8. The first is covered by the A-path lemma. The others
+have the following reductions; statements at i = t are given separately so that every
+endpoint is explicit.
+Target
+Reduction and grounding
+Ai, x62
+For i < t the companion is Ui+1, B10, a common-column pair;
+for i = t it is St, B10, also sharing column two.
+Ai, x42
+For i < t reduce to Ui+1, B6, then to Ai+1, x62; for i = t the
+companion St, B6 shares column one.
+Ai, x72
+Using the column-one representative, reduce first to Yi, B12,
+then to Zi, B8, where (Yi, Zi) = (Ui, Ai−1) for i ≥1 and
+(Y0, Z0) = (x22, x23). The last pair shares column three.
+Ai, x82
+The case i = 0 is (27). For 1 ≤i < t, reduce to Ui+1, B13 and
+then to Ri+1, x72. For i = t, the companion is St, B13, handled
+in Step 1 of Lemma 4.6.
+These reductions are valid also at t = 1; no interior block is required.
+For Si, only the old column-three one-edges at rows 1, 2, 3 remain. Row 3 is covered
+by the S-path. For row 2, use the column-one representative of Si: its companion is
+Vi, A0 when i ≥1, and x33, A0 when i = 0, both common-column pairs. For row 1 and
+i < t, using the column-two representative gives Vi+1, B1; transfer using B1 at (1, 4)
+reduces to Ri+1, x13. If i = t, the companion is At, B1, already settled. The retained
+pairs B11, B13 at i = 0 were explicitly handled in Lemma 4.6; hence there is no omitted
+disjoint-column case.
+16
+
+
+--- PAGE ---
+
+Finally, a target Ui, Xrc with c̸ = 2 transfers to Xr2 paired with Ai, Ai−1, or Ri,
+according as c = 1, 3, 4.
+A target Vi, Xrc with c̸ = 3 transfers to Xr3 paired with
+Si, Si−1, or Ri. All of these relations have just been proved. Same-column cases are
+immediate. This completes the interface by four column cases, rather than by a large
+precomputed list of old-label obligations.
+4.6
+Completing the proof and obtaining every odd order
+The replay lemma reconnects the extended construction to the finite seed certificate.
+Once the even-order family is certified, deleting one fixed old row gives the odd-order
+family and leaves exactly one hole.
+Lemma 4.8 (Replaying an old certificate after splitting pairs). Suppose an admissible
+old grid is embedded with the same occupied cells, but some selected pairs are split into
+distinct resolved port labels. Assume that all retained old pairs resolve, and that every
+port label has its correct relation to every old label, including the other ports. Then all
+relations between distinct retained old labels follow by replaying the old certificate.
+Proof. Proceed by induction on the old derivation. Omit the identifications of pairs
+that were split. A conclusion involving a port is already supplied by the hypothesis.
+Identifications and saturation involving retained labels are unchanged. For a rectangle
+concluding a relation between retained labels, a companion not involving a port retains
+its old prescribed value and is supplied by induction. A companion involving ports has
+its new prescribed value by hypothesis. In particular, a formerly selected diagonal may
+now have prescribed value zero rather than one; it is incorrect to keep its old value, but
+the rectangle rule requires only the new correct value, which is available. Thus every
+required target relation between retained labels survives.
+This is a derivation-level
+argument and does not require enumerating an old finite trace again.
+Proposition 4.9 (All even orders from sixteen). Every Kt, t ≥0, satisfies (RW3+).
+Consequently, zRL(16 + 2t, 4) = 43 + 5t.
+Proof. The elementary seed proof for t = 0 is in Appendix A. For t ≥1, Lemmas 4.3
+and 4.4 resolve every pair without identifying distinct edges. The path argument settles
+every pair of distinct chain labels, and Lemma 4.7 settles all old–new obligations.
+Apply Lemma 4.8 to the seed, with B2 replaced by the two port labels A0, At and B4
+replaced by S0, St. For t ≥1 these four labels are distinct. All port relations required
+by the lemma have been proved, including the relations between the two halves of each
+opened seed pair. Hence all old–old obligations are certified as well. Counts (17) and
+the upper bound complete the extremal assertion.
+Proposition 4.10 (All odd orders from fifteen). For every t ≥0, deleting old row 12
+of Kt, together with the complete two-edges B19, B17, gives an admissible extremal graph
+on 15 + 2t rows with one hole and 40 + 5t selected edges.
+Proof. Old row 12 is (B19, B17, B19, x12,4). Delete B19 and B17 completely, and delete
+the one-edge x12,4. The row becomes empty and may be removed by Lemma 2.4. The
+other half of B17, at old (10, 1), is the unique hole; both halves of B19 lie in the deleted
+row. Thus the counts are
+m = 15+2t,
+|E1| = 21+2t = m+6,
+|E2| = 19+3t,
+H = 1,
+N = 40+5t =
+5m + 6
+2
+
+.
+17
+
+
+--- PAGE ---
+
+The one-edge graph remains quadrilateral-free, so the limited condition and all admis-
+sibility requirements hold. The upper bound proves optimality.
+Proof of Theorem 1.1. Propositions 4.9 and 4.10 cover all integers m ≥15, with no
+exceptional base orders. They attain (13), hence both zRL and z2 equal the stated
+integer. Equation (12) then forces every extremal graph, not just the displayed family,
+to have H = 0 at even orders and H = 1 at odd orders.
+No classification up to
+isomorphism is claimed.
+5
+Conclusions and further directions
+Under the strengthened definition, the four-column recursive-line problem has an exact
+formula for all m ≥15. The one-edge skeleton is classical, but the augmented problem
+has a global condition: resolving every two-edge is not enough; distinct edge classes
+must also be certified orthogonal. The finite computations show this distinction. The
+double-chain construction turns the zero-or-one-hole pattern into an infinite family.
+The same formula determines z2 in this range, but it does not settle the full biquadratic
+SOS-rank problem.
+5.1
+The exceptional order and the stabilization threshold
+The most immediate finite question is the following.
+Problem 5.1. Is zRL(14, 4) = 37 or zRL(14, 4) = 38? Equivalently, does any extremal
+14 × 4 one-edge skeleton admit a hole-free pairing of its thirty-six free cells satisfying
+(RW3+)?
+A thirty-eight-edge witness would settle the question positively. A negative answer
+requires a proof excluding every one of the fifteen skeleton types, not just an unsuccessful
+heuristic search or the completed exclusion of (0, 0, 0, 8).
+There is a sharper consequence of the existing table. Define the stabilization thresh-
+old
+M∗= min{M ≥6 : zRL(m, 4) = ⌊(5m + 6)/2⌋for every m ≥M}.
+Theorem 1.1 ensures existence. Since the bound is not attained at m = 12, is attained
+at m = 13, and is attained for all m ≥15, the present results imply
+M∗∈{13, 15}.
+More precisely, M∗= 13 if zRL(14, 4) = 38, and M∗= 15 if zRL(14, 4) = 37. Thus
+settling a single finite case determines the least eventual threshold; the theorem alone
+does not prove that fifteen is minimal.
+5.2
+Structure, certificates, and higher widths
+A structural classification of the extremal augmented graphs remains open. The number
+of holes is forced by Theorem 1.1, but their possible positions, the allowable singleton-
+row distributions, and the nonisomorphic two-edge patterns are not classified. It is
+18
+
+
+--- PAGE ---
+
+natural to ask whether every sufficiently large extremal graph has a bounded-size por-
+tion that can be reduced by a local rewiring operation, or whether genuinely different
+infinite families occur.
+The double-chain construction separates a reusable path-transport mechanism from
+the finite seed. It remains useful to seek a conceptual classification of seeds that support
+the same extension, or a shorter structural proof of the sixteen-row seed instead of an
+explicit finite derivation. Another direction is formal verification of the ordinary math-
+ematical argument. These are simplification and verification questions, not unproved
+steps in the present infinite-family proof.
+For fixed n ≥5, the corresponding ordinary skeleton has
+n
+2
+
+pair-rows once m ≥
+n
+2
+
+,
+and the cell bound [11] becomes
+zRL(m, n) ≤
+$
+(n + 1)m +
+n
+2
+
+2
+%
+.
+It is worth determining which widths admit eventual attainment and which admit
+reusable bounded-interface constructions. Such attainment must not be presumed for
+every width: the revised three-column theorem gives zRL(m, 3) = 2m, whereas cell
+counting allows 2m + 1 [11]. The four-column result therefore reflects more than a
+general parity principle.
+Finally, the relationship between z2 and zRL remains unresolved outside the families
+in which both meet a common upper bound. Failure of the recursive certificate does
+not by itself prove that the displayed SOS representation is reducible. Conversely, the
+equality proved here does not determine BSR(m, 4), since general SOS forms need not
+have the doubly simple limited structure. Exact Gram-matrix methods and additional
+sound coefficient rules may be useful for separating these questions.
+A
+An elementary verification of the sixteen-row seed
+The notation xrc denotes the one-edge at (r, c), with x16,4 = W. This appendix supplies
+the finite base used in Section 4. The tables are explicit applications of the line and
+rectangle rules to the displayed sixteen-row matrix; they are not a reference to an
+external computational decision. They can be checked directly from Figure 3. The
+optional verification code merely cross-checks the same printed derivations.
+A.1
+Identification of all twenty-one pairs
+The core initialization in Lemma 4.3 is valid in the unsplit seed as well: the table
+uses only the first fifteen rows, where no prescribed pair value changes. After those
+sixteen pairs resolve, the remaining five resolve in the following order. As in Table 3,
+the second column begins with the companion diagonal of the selected pair and ends
+with a grounded same-line pair.
+19
+
+
+--- PAGE ---
+
+Resolve
+Companion reductions
+B4
+(B5, p16,1)
+B9
+(B4, x5,1)
+B8
+(B12, B9)
+B2
+(B9, x2,3) ⇝(B8, x2,2)
+B3
+(B2, x13,4) ⇝(B12, x16,4) ⇝(B13, B9) ⇝(B2, B7)
+For B3, the last reduction uses rows 8, 16 and columns 1, 3; its companion is B7, B2, a
+common-column pair. Thus all twenty-one two-edges resolve. Each identification joins
+only the two cells of a selected edge.
+A.2
+Orthogonality of two-edges
+All but twenty-five of the
+21
+2
+
+= 210 distinct two-edge pairs share a row or column.
+Table 4 handles every exception. For an operator ρc,d
+r,s, use the genuine rectangle on
+rows r, s and columns c, d, changing the current diagonal to its companion. Operators
+are applied from left to right, but their certificates are read from the final grounded
+pair backwards. The initial labels, rectangle word, and final pair therefore specify every
+step, including the longer reductions. Every final pair is grounded by a common line
+after the resolutions above.
+A.3
+Orthogonality between one-edges and two-edges
+There are 22·21 = 462 targets of this type. Of these, 232 share a row or column. Table 5
+specifies another 120 one-rectangle reductions to a same-line pair or a pair of two-edges,
+already settled above. For a target xrc, Bj, the entry jϵ means: use the ϵ-th cell of Bj
+in increasing lexicographic order of its coordinates, form its rectangle with (r, c), and
+take the companion diagonal. Thus the superscript is a choice of representative, not a
+power.
+The remaining 110 targets occur in the transfer chains of Tables 6–7. For a fixed
+side column c, abbreviate (xrc, Bj) by jr. An arrow jr ⇝ks means that, for some
+column a̸ = c, the displayed grid has Bj at (s, a) and Bk at (r, a); the rectangle on rows
+r, s and columns a, c gives the reduction. The two subscripts identify the rows, so the
+arrow is directly checkable in the seed matrix. The last state of each chain is either a
+same-line target or a target in Table 5. Every intermediate target is thereby grounded,
+not just the initial state. In the two end steps where the singleton changes column, the
+notation jr;c′ explicitly overrides the side column and means (xr,c′, Bj). These steps use
+respectively ρ3,4
+3,4 and ρ1,2
+4,13. A line break only continues the same chain.
+These three sets of one-edge–two-edge targets are disjoint and exhaustive: 232 +
+120 + 110 = 462. Their coverage can be checked by listing the twenty-two black-dot
+positions and the twenty-one pairs in the seed; every non-line target is explicitly in
+Table 5 or occurs in one of the chains. All arrows terminate at previously grounded
+values, so there is no use of an ungrounded cycle.
+20
+
+
+--- PAGE ---
+
+A.4
+Completion of the seed proof
+Take two distinct one-edges. A common row or column gives orthogonality immediately.
+Otherwise their rectangle has at least one companion cell belonging to a two-edge, since
+four one-edges would form a forbidden C4. The companion pair is consequently either
+a one-edge–two-edge pair, two distinct two-edges, or the two halves of one resolved
+two-edge. Its correct prescribed value has already been proved in all three cases, and
+one rectangle transfer certifies the target. Thus every one-edge pair is orthogonal as
+well.
+We have proved all
+43
+2
+
+= 903 obligations from explicit rules. Together with sim-
+plicity, |E1| = 22 = z(16, 4), and the one-edge skeleton visible in the grid, this proves
+K0 is admissible and extremal. This finite base and the arbitrary-index arguments of
+Section 4 provide a self-contained mathematical proof of Theorem 1.1.
+References
+[1] G. Chen, D. Horsley and A. Mammoliti, Zarankiewicz numbers near the triple
+system threshold, Journal of Combinatorial Designs 32 (2024), 556–576. doi:10.
+1002/jcd.21948.
+[2] M.-D. Choi, Positive semidefinite biquadratic forms, Linear Algebra and its Appli-
+cations 12 (1975), 95–100. doi:10.1016/0024-3795(75)90058-0.
+[3] M.-D. Choi, T. Y. Lam and B. Reznick, Sums of squares of real polynomials, in
+B. Jacob and A. Rosenberg (eds.), K-Theory and Algebraic Geometry: Connections
+with Quadratic Forms and Division Algebras, Part 2, Proceedings of Symposia in
+Pure Mathematics 58.2, American Mathematical Society, Providence, RI, 1995,
+103–126. doi:10.1090/pspum/058.2/1327293.
+[4] K. ˇCul´ık, Teilweise L¨osung eines verallgemeinerten Problems von K. Zarankiewicz,
+Annales Polonici Mathematici 3 (1956), 165–168.
+[5] S. Davies, P. Gill and D. Horsley, Improved upper bounds on Zarankiewicz num-
+bers, Discrete Mathematics 349 (2026), Article 114924. doi:10.1016/j.disc.
+2025.114924.
+[6] Z. F¨uredi, An upper bound on Zarankiewicz’ problem, Combinatorics, Probability
+and Computing 5 (1996), 29–33. doi:10.1017/S0963548300001814.
+[7] Z. F¨uredi and M. Simonovits, The history of degenerate (bipartite) extremal graph
+problems, in Erd˝os Centennial, Bolyai Society Mathematical Studies 25, Springer,
+2013, 169–264. doi:10.1007/978-3-642-39286-3_7.
+[8] Y. Gao, Y. Qu and C. Cui, Improving generalization via coupled tensor norm
+regularization, Pacific Journal of Optimization 21 (2025), starting at 307. doi:10.
+61208/pjo-2024-010.
+[9] T. K˝ov´ari, V. T. S´os and P. Tur´an, On a problem of K. Zarankiewicz, Colloquium
+Mathematicum 3 (1954), 50–57. doi:10.4064/cm-3-1-50-57.
+21
+
+
+--- PAGE ---
+
+[10] X. Li, C.-L. Hao, Y. Xu, J.-Y. Gao and Z.-P. Li, Some global optimization strate-
+gies of feasible trust-region method for extreme Z-eigenvalues of symmetric ten-
+sors, Pacific Journal of Optimization 21 (2025), starting at 31. doi:10.61208/
+pjo-2023-024.
+[11] J. L¨ofberg and L. Qi, Second order Zarankiewicz number, preprint, arXiv:2608.
+30555v2, 2026.
+[12] L. Qi, J. L¨ofberg and Y. Chen, Exact and asymptotic values for weak limited
+augmented Zarankiewicz numbers in the m×3 case, preprint, arXiv:2608.06050v3,
+2026.
+[13] L. Qi, C. Cui and Y. Xu, Biquadratic SOS rank and augmented Zarankiewicz
+number, Mathematics 14 (2026), Article 1552. doi:10.3390/math14091552.
+[14] L. Qi, C. Cui and Y. Xu, New lower bounds for the limited augmented Zarankiewicz
+number based on complete graphs, Symmetry 18 (2026), Article 1076. doi:10.
+3390/sym18071076.
+[15] L. Qi, C. Cui and Y. Xu, Sum of squares decompositions and rank bounds for bi-
+quadratic forms, Mathematics 14 (2026), Article 635. doi:10.3390/math14040635.
+[16] L. Qi, C. Cui and Y. Xu, A weak condition for limited augmented Zarankiewicz
+numbers, Mathematics 14 (2026), Article 3052. doi:10.3390/math14173052.
+[17] I. Reiman, ¨Uber ein Problem von K. Zarankiewicz, Acta Mathematica Academiae
+Scientiarum Hungaricae 9 (1958), 269–273. doi:10.1007/BF02020254.
+[18] S. Roman, A problem of Zarankiewicz, Journal of Combinatorial Theory, Series
+A 18 (1975), 187–198. doi:10.1016/0097-3165(75)90007-2.
+[19] K. Zarankiewicz, Problem P 101, Colloquium Mathematicum 2 (1951), 301.
+[20] X. Zhao, A. Zhou and J. Fan, Polynomial semidefinite complementarity prob-
+lems, Pacific Journal of Optimization 21 (2025), starting at 195. doi:10.61208/
+pjo-2023-040.
+22
+
+
+--- PAGE ---
+
+Target
+Rectangle word
+Grounded pair
+(B1, B2)
+ρ1,4
+1,2
+(B3, x1,1)
+(B1, B6)
+ρ3,4
+1,4 ρ1,3
+1,8 ρ1,4
+1,7 ρ2,3
+1,13
+(B8, x1,3)
+(B1, B12)
+ρ2,3
+1,13
+(B8, x1,3)
+(B1, B15)
+ρ2,3
+1,11
+(B10, x1,3)
+(B1, B18)
+ρ2,3
+1,15
+(B20, x1,3)
+(B1, B19)
+ρ1,2
+1,12
+(B17, x1,1)
+(B10, B3)
+ρ1,3
+6,13
+(B12, B6)
+(B14, B3)
+ρ1,3
+9,13
+(B12, B15)
+(B16, B3)
+ρ1,3
+10,13
+(B12, B17)
+(B20, B3)
+ρ1,3
+13,14
+(B12, B21)
+(B11, B4)
+ρ1,3
+3,7
+(B12, x3,3)
+(B13, B4)
+ρ2,3
+8,16 ρ1,2
+2,8 ρ2,4
+2,4 ρ1,2
+4,13 ρ1,3
+4,5
+(B6, x5,1)
+(B11, B5)
+ρ1,3
+7,15
+(B12, B18)
+(B13, B5)
+ρ1,3
+8,15
+(B18, B7)
+(B7, B8)
+ρ1,3
+5,8 ρ1,4
+5,7 ρ3,4
+5,13
+(B8, x13,4)
+(B10, B7)
+ρ3,4
+4,6
+(B6, x6,4)
+(B14, B7)
+ρ1,2
+8,10
+(B17, x8,2)
+(B16, B7)
+ρ1,2
+8,9 ρ2,3
+8,11
+(B10, B13)
+(B20, B7)
+ρ1,2
+8,15
+(B5, x8,2)
+(B11, B9)
+ρ1,3
+7,16
+(B12, B2)
+(B13, B9)
+ρ1,3
+8,16
+(B2, B7)
+(B11, B17)
+ρ1,3
+7,10
+(B12, B16)
+(B11, B21)
+ρ2,3
+7,14
+(B20, x7,2)
+(B13, B17)
+ρ2,3
+8,12 ρ1,2
+8,12
+(B17, B7)
+(B13, B21)
+ρ2,3
+8,14
+(B20, x8,2)
+Table 4: All two-edge pairs not already grounded by a common line.
+23
+
+
+--- PAGE ---
+
+One-edge
+Two-edge and representative choices for one transfer
+x1,1
+82, 101, 111, 131, 142, 161, 202
+x1,3
+32, 42, 52, 71, 92, 172, 212
+x2,2
+122, 152, 182, 191
+x2,3
+42, 52, 71, 92, 171, 212
+x3,3
+32, 72, 92, 172, 212
+x3,4
+21, 92, 121, 202
+x4,1
+12, 81, 101, 112, 132, 141, 162, 201
+x4,2
+22, 112, 122, 152, 182, 191
+x5,1
+11, 102, 111, 132, 142, 161, 202
+x5,4
+21, 42, 61, 122
+x6,2
+22, 32, 111, 122, 132, 152, 181, 191
+x6,4
+21, 121, 152
+x7,2
+22, 32, 152, 181, 191
+x8,2
+22, 32, 122, 152, 182, 191
+x9,4
+21, 61, 121, 181
+x10,4
+21, 61, 121, 191
+x11,4
+21, 52, 61, 121, 141
+x12,4
+21, 61, 121, 142
+x13,4
+21, 41, 52, 61, 91, 151, 171, 181, 191, 211
+x14,4
+21, 61, 121, 182
+x15,4
+21, 41, 61, 121, 152, 212
+x16,4
+51, 61, 121
+Table 5: The 120 nontrivial one-transfer targets after all two-edge pairs have been
+settled. Same-line targets are not repeated.
+24
+
+
+--- PAGE ---
+
+Side column c
+Transfer chains
+4
+143 ⇝510 ⇝1715 ⇝2012 ⇝1914 ⇝2112 ⇝1714 ⇝
+2110 ⇝1414 ⇝209 ⇝1615 ⇝1810 ⇝1711 ⇝1012 ⇝
+196 ⇝612
+4
+193 ⇝412 ⇝1716 ⇝910 ⇝145 ⇝89 ⇝1613 ⇝
+1210
+4
+146 ⇝109 ⇝1611 ⇝1510 ⇝179 ⇝1612 ⇝1910
+4
+215 ⇝914 ⇝2116 ⇝414 ⇝213 ⇝514 ⇝2115
+4
+1915 ⇝1812 ⇝1911 ⇝1512 ⇝199 ⇝1412
+4
+1514 ⇝2011 ⇝1015 ⇝186 ⇝611
+4
+219 ⇝1614 ⇝2010 ⇝1415 ⇝189
+4
+512 ⇝173 ⇝410 ⇝1416 ⇝29
+2
+76 ⇝68 ⇝134 ⇝77 ⇝128
+4
+86 ⇝105 ⇝911 ⇝1816 ⇝215
+4
+153 ⇝49 ⇝1616 ⇝210
+4
+155 ⇝811 ⇝1013 ⇝126
+4
+165 ⇝99 ⇝1516 ⇝211
+4
+175 ⇝912 ⇝1916 ⇝212
+4
+183 ⇝411 ⇝1016 ⇝26
+4
+185 ⇝815 ⇝2013 ⇝1214
+4
+206 ⇝1014 ⇝2111 ⇝1814
+4
+163 ⇝59 ⇝1515
+4
+166 ⇝1010 ⇝1411
+4
+195 ⇝812 ⇝1713
+4
+205 ⇝915 ⇝516
+4
+46 ⇝63 ⇝73;3
+4
+810 ⇝1413 ⇝129
+Table 6: Grounded one-edge–two-edge chains, part 1. The notation jr means (xrc, Bj)
+for the side column in the first column.
+25
+
+
+--- PAGE ---
+
+Side column c
+Transfer chains
+3
+12 ⇝31
+3
+13 ⇝51
+4
+103 ⇝511
+2
+112 ⇝38
+2
+132 ⇝37
+4
+176 ⇝610
+4
+2016 ⇝415
+4
+216 ⇝614
+2
+34 ⇝84;1
+4
+55 ⇝93
+4
+56 ⇝615
+2
+62 ⇝26
+2
+67 ⇝114
+2
+72 ⇝28
+4
+814 ⇝2113
+4
+816 ⇝25
+4
+83 ⇝513
+4
+96 ⇝616
+Table 7: Grounded one-edge–two-edge chains, part 2. The notation jr means (xrc, Bj)
+for the side column in the first column.
+26

@@ -1,0 +1,8 @@
+diff --git a/notes/P04_TranspositionCayley_Conj1.md b/notes/P04_TranspositionCayley_Conj1.md
+--- a/notes/P04_TranspositionCayley_Conj1.md
++++ b/notes/P04_TranspositionCayley_Conj1.md
+@@ -108,3 +108,3 @@
+ 
+-Now apply the exact same argument to the reversed word $w^{\mathrm{rev}} = (a_{2v-2}, \dots, a_1) \in W(C_v)$. Its prefixes are $\rho_s = \tau_{a_{2v-2}} \cdots \tau_{a_{2v-1-s}} = \pi_{2v-2-s}^{-1}$. Since $\mathrm{cyc}(\sigma^{-1}) = \mathrm{cyc}(\sigma)$, we have
++Now apply the exact same argument to the reversed word $w^{\mathrm{rev}} = (a_{2v-2}, \dots, a_1) \in W(C_v)$. Its prefix products satisfy $\rho_s = \tau_{a_{2v-2}} \cdots \tau_{a_{2v-1-s}} = \pi_{2v-2-s}$, since reversing the suffix inverts its product and the full word has product $1$. Thus
+ $$\mathrm{cyc}(\rho_s) - \mathrm{cyc}(\rho_{s-1}) = \mathrm{cyc}(\pi_{2v-2-s}) - \mathrm{cyc}(\pi_{2v-1-s}) = -\bigl(\mathrm{cyc}(\pi_{2v-1-s}) - \mathrm{cyc}(\pi_{2v-2-s})\bigr).$$

@@ -1,0 +1,1906 @@
+Is the Signed Zarankiewicz Number the Same as the
+Recursive-line Zarankiewicz Number?
+Zhiwei Chen∗
+Yannan Chen†
+Liqun Qi‡
+September 18, 2026
+Abstract
+L¨ofberg and Qi introduced the second order Zarankiewicz number z2, the recursive-line
+Zarankiewicz number zRL, and the signed Zarankiewicz number zSL for doubly simple
+biquadratic forms. It was shown that
+z2(m, n) ≥zSL(m, n) ≥zRL(m, n)
+for all m and n. However, there was no evidence that there exist particular m and n such
+that zSL(m, n) > zRL(m, n). The motivation for introducing zSL was as follows: during the
+study of the exceptional case m = 15, n = 6, L¨ofberg and Qi showed that
+z2(15, 6) = zSL(15, 6) = 60,
+but the exact value of zRL(15, 6) was unknown then.
+In this paper we show that
+zRL(15, 6) = 60.
+This eliminates the motivation for introducing zSL. Whether zSL(m, n) = zRL(m, n) in
+general remains an open problem. Recently, Lebedev presented an explicit construction
+separating the augmented Zarankiewicz number zA from the limited augmented Zarankiewicz
+number zL at m = n = 1893. We hope that the separation problem for zSL and zRL can
+also be solved.
+We also present the exact values of zRL(m, 6) for 6 ≤m ≤16.
+Keywords: biquadratic form; sum of squares; SOS rank; Zarankiewicz number; second order
+Zarankiewicz number; irreducible doubly simple form; C4-free graph
+MSC: 14P10; 05C35; 11E25; 15A69; 90C22
+∗School
+of
+Mathematical
+Sciences,
+South
+China
+Normal
+University,
+Guangzhou
+510631,
+China
+(javenchen2002@163.com).
+†School
+of
+Mathematical
+Sciences,
+South
+China
+Normal
+University,
+Guangzhou
+510631,
+China
+(ynchen@scnu.edu.cn).
+‡Jiangsu Provincial Scientific Research Center of Applied Mathematics, Nanjing 211189, China. Depart-
+ment of Applied Mathematics, The Hong Kong Polytechnic University, Hung Hom, Kowloon, Hong Kong.
+(maqilq@polyu.edu.hk)
+1
+arXiv:2609.20071v1  [math.CO]  17 Sep 2026
+
+
+--- PAGE ---
+
+1
+Introduction
+The classical Zarankiewicz problem asks for the maximum number z(m, n) of 1’s in an m × n
+binary matrix containing no all-one 2×2 submatrix, equivalently the maximum number of edges in
+a C4-free bipartite graph with parts of sizes m and n. The problem originates from Zarankiewicz
+[16]; early fundamental contributions include [9, 6, 14, 7]. For modern accounts and recent exact
+values we refer to [12, 3, 4, 13].
+The study of biquadratic forms and their sum-of-squares (SOS) representations has classical
+connections to both algebraic geometry [5] and extremal combinatorics [1]. L¨ofberg and Qi [11]
+introduced several refinements of the Zarankiewicz number in connection with the SOS rank of
+biquadratic forms:
+• the second order Zarankiewicz number z2;
+• the recursive-line Zarankiewicz number zRL;
+• the signed Zarankiewicz number zSL.
+These parameters are defined for doubly simple biquadratic forms, i.e. forms whose bipartite
+incidence graph is simple on both sides. The basic chain of inequalities is
+z2(m, n) ≥zSL(m, n) ≥zRL(m, n)
+for all m, n.
+(1)
+The parameter zSL was introduced because of the exceptional case m = 15, n = 6. In [11] it
+was shown that
+z2(15, 6) = zSL(15, 6) = 60,
+while the exact value of zRL(15, 6) was left open. Thus the possibility remained that zSL(15, 6) >
+zRL(15, 6), which would have justified the introduction of zSL as a strictly stronger parameter.
+In this paper we settle this question: we prove
+zRL(15, 6) = 60.
+Consequently zSL(15, 6) = zRL(15, 6) = 60, and the original motivation for introducing zSL
+disappears. The general question whether zSL(m, n) = zRL(m, n) for all m, n remains open; see
+Section 6.
+We also determine the exact values of zRL(m, 6) for all 6 ≤m ≤16:
+m
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+zRL(m, 6)
+24
+28
+33
+37
+41
+45
+48
+52
+56
+60
+63
+These values are recorded in Table 1. The case m = 15 is the cyclic extremal 15× 6 grid displayed
+in Figure 1; it has
+zRL(15, 6) = 60,
+|E1| = 30,
+|E2| = 30,
+H = 0.
+The paper is organized as follows. Section 2 fixes notation and recalls the recursive-line
+framework and the counting upper bound. Section 3 proves zRL(15, 6) = 60 via the cyclic grid.
+Section 4 gives the exact values for 6 ≤m ≤16, including the unified counting identity, the
+m = 6, 7 skeleton exclusion, and the certification procedure. Section 5 concludes. Section 6 lists
+open problems. Section 7 describes data and computational reproducibility.
+2
+
+
+--- PAGE ---
+
+2
+Preliminaries
+2.1
+Notation and the recursive-line framework
+We follow the definitions and numbering of [11, Definitions 4.1, 4.2, 4.5, 4.11]. Let A be an m × n
+doubly simple biquadratic form, equivalently an m × n grid whose cells may be
+• single edges (one-edge cells), counted by |E1|;
+• double edges (two-edge cells), counted by |E2|;
+• empty cells, counted by H.
+A double edge occupies two cells but contributes only one edge to the objective. Thus, writing
+N = |E1| + |E2| for the total number of selected edges of a given grid,
+N = |E1| + |E2|,
+|E1| + 2|E2| + H = mn.
+(2)
+The recursive-line number zRL(m, n) is the maximum of N over grids satisfying the recursive-line
+conditions below. For the six-column case n = 6, the second identity reads
+|E1| + 2|E2| + H = 6m.
+(3)
+The recursive-line condition is the requirement that the double edges admit a full strengthened
+recursive certification (RW3+), as specified in [11, Definitions 4.5 and 4.11]. In particular, the
+one-edge part must be C4-free and must itself attain the ordinary extremal value z(m, 6):
+|E1| = z(m, 6).
+(4)
+2.2
+General upper bound
+The following upper bound is [11, Proposition 3.2]. We recall its short proof because it will be
+used repeatedly.
+Proposition 2.1 (Universal cell bound). For all m, n ≥2,
+zRL(m, n) ≤
+mn + z(m, n)
+2
+
+.
+In particular, for n = 6,
+zRL(m, 6) ≤
+6m + z(m, 6)
+2
+
+.
+Proof. Any grid counted by zRL(m, n) is limited, simple, and satisfies (RW3+). The condition
+(RW3+) forces the one-edge graph G1 to be C4-free: if four one-edges occupied a rectangle, the
+corresponding monomials a, b, c, d on the two diagonals would satisfy ad = bc, whence
+a2 + b2 + c2 + d2 = (a + d)2 + (b −c)2,
+and the displayed decomposition would be reducible. Thus |E1| ≤z(m, n). Simplicity gives
+|E1| + 2|E2| ≤mn. Combining these inequalities,
+2
+|E1| + |E2|
+
+= |E1| +
+|E1| + 2|E2|
+
+≤z(m, n) + mn.
+Taking floors yields the stated bound. The six-column case is the specialisation n = 6.
+3
+
+
+--- PAGE ---
+
+The classical Zarankiewicz numbers with six columns are
+z(m, 6) =
+
+
+
+3m + 15
+2
+
+,
+6 ≤m ≤14,
+m + 15,
+m ≥15.
+(5)
+Substituting (5) into Proposition 2.1 gives, for m ≥15,
+zRL(m, 6) ≤
+7m + 15
+2
+
+.
+The coarser estimate zRL(m, 6) ≤3m + 15 is therefore valid only for m ≥15; it is not a general
+six-column bound (already for m = 6 one has zRL(6, 6) = 24 < 33).
+For the one-edge part, the classical C4-free upper bound applies. If di is the one-edge degree
+of row i, then no column pair can occur in two rows, hence
+m
+X
+i=1
+di
+2
+
+≤
+6
+2
+
+= 15.
+(6)
+Using
+d
+2
+
+≥2d −3 for every nonnegative integer d yields
+|E1| ≤min
+3m + 15
+2
+
+, m + 15
+
+.
+(7)
+For m ≥15, the bound m + 15 is attained by using fifteen rows to place all fifteen column pairs
+and putting one single edge in each remaining row. In the equality case m = 15, every row has
+one-edge degree two and every unordered pair of columns occurs in exactly one row; thus the
+ordinary extremal graph is the incidence graph of K6, uniquely up to relabelling [1]. For m < 15,
+the bound m + 15 is not attainable; for example z(11, 6) = 24, not 26.
+3
+The cyclic extremal 15 × 6 grid: zRL(15, 6) = 60
+3.1
+The cyclic construction
+Figure 1 displays the cyclic extremal 15 × 6 grid. Each • is a different one-edge cell. Two
+occurrences of the same uppercase label form one two-edge cell. The sixth column is named ∞;
+all other indices are modulo 5.
+Equivalently, the three-row pattern in relative column order is
+i
+i + 1
+i + 2
+i + 3
+i + 4
+∞
+Ri
+•
+Qi+1
+Pi+1
+Di
+Di
+•
+Si
+Ci
+•
+Ci
+Bi
+•
+Ai
+Ti
+Pi
+Qi
+•
+•
+Ai+1
+Bi+1
+3.2
+Counting
+The grid of Figure 1 occupies all 90 cells:
+|E1| = 30,
+|E2| = 30,
+H = 0.
+4
+
+
+--- PAGE ---
+
+0
+1
+2
+3
+4
+∞
+R0
+•
+Q1
+P1
+D0
+D0
+•
+S0
+C0
+•
+C0
+B0
+•
+A0
+T0
+P0
+Q0
+•
+•
+A1
+B1
+R1
+D1
+•
+Q2
+P2
+D1
+•
+S1
+•
+C1
+•
+C1
+B1
+A1
+T1
+A2
+P1
+Q1
+•
+•
+B2
+R2
+D2
+D2
+•
+Q3
+P3
+•
+S2
+B2
+•
+C2
+•
+C2
+A2
+T2
+•
+A3
+P2
+Q2
+•
+B3
+R3
+P4
+D3
+D3
+•
+Q4
+•
+S3
+C3
+B3
+•
+C3
+•
+A3
+T3
+•
+•
+A4
+P3
+Q3
+B4
+R4
+Q0
+P0
+D4
+D4
+•
+•
+S4
+•
+C4
+B4
+•
+C4
+A4
+T4
+Q4
+•
+•
+A0
+P4
+B0
+Figure 1: The cyclic extremal 15 × 6 grid. Each • is a different one-edge. Two occurrences of the
+same uppercase label form one two-edge. The sixth column is ∞; all other indices are modulo 5.
+The unified identity (3) is saturated,
+|E1| + 2|E2| + H = 30 + 60 + 0 = 90 = 6 · 15,
+and the selected-edge total is
+N = |E1| + |E2| = 60.
+The thirty labels Ai, Bi, Ci, Di, Pi, Qi (i ∈Z5) each appear twice, so they form thirty distinct
+two-edges: ten row-degenerate edges Ci, Di, no column-degenerate two-edges, and twenty diagonal
+two-edges Ai, Bi, Pi, Qi. The ten complementary rectangles are {Pi, Qi} on rows Ti, Ri−1 and
+{Ai+1, Bi+1} on rows Ti, Si+1.
+Theorem 3.1. zRL(15, 6) = 60.
+Proof. We first show that the cyclic grid G of Figure 1 is counted by zRL(15, 6), whence zRL(15, 6) ≥
+60. We then match the universal cell bound.
+Simplicity.
+Every nonempty cell of G belongs to exactly one selected edge: each • is a distinct
+one-edge, and each uppercase label occupies exactly two cells. Thus (S) holds, and H = 0.
+The one-edge graph is extremal and C4-free.
+Every row has one-edge degree two, with
+supports
+Ri : {i, ∞},
+Si : {i + 1, i + 4},
+Ti : {i + 2, i + 3}
+(i ∈Z5).
+These fifteen column pairs are pairwise distinct and exhaust
+6
+2
+
+= 15. Hence G1 is C4-free and
+|E1| = 15 · 2 = 30 = z(15, 6),
+so G is limited.
+5
+
+
+--- PAGE ---
+
+Identification of two-edges.
+The line-and-rectangle closure of [11, Definitions 4.1 and 4.5],
+strengthened by the complementary-pair rule, resolves every two-edge of G.
+1. Line rule. Each row-degenerate two-edge Ci (resp. Di) occupies two cells of the same row
+Si (resp. Ri), so those two cells are identified. This accounts for all ten row-degenerate
+two-edges.
+2. Complementary-pair rule. The pairs {Pi, Qi} and {Ai+1, Bi+1} are the two diagonals of
+genuine rectangles, so both selected diagonals are identified simultaneously. This accounts
+for the remaining twenty diagonal two-edges.
+Thus all thirty two-edges have identified halves.
+Distinct selected classes.
+The only identifications that occur glue the two halves of a single
+two-edge. Distinct selected edges have disjoint supports, so they determine sixty distinct ∼-classes.
+Orthogonality on a common line.
+If two distinct selected edges share a row or a column,
+the line rule certifies orthogonality of the corresponding occupied cells. There are 765 such pairs
+among the
+60
+2
+
+= 1770 unordered pairs of selected edges.
+Vertex-disjoint pairs.
+The remaining 1005 pairs are vertex-disjoint. For these pairs the line
+rule, complementary identifications, saturation, and rectangle transfer generate a finite certificate
+closure on the 15 × 6 grid. The closure terminates with an orthogonality certificate for every such
+pair: all 1770 pairs of distinct selected edges are certified orthogonal, and no two selected edges
+collapse to the same class. An independent cell-level replay of this closure is recorded in Section 7
+(command python verify all.py).
+As a typical transfer, consider the complementary rectangle of {Pi, Qi} on rows Ti and Ri−1.
+After the complementary-pair rule identifies each diagonal, the one-edges of those two rows lie
+on common lines with the identified cells, so the line rule and saturation make those one-edges
+orthogonal to both diagonals; rectangle transfer then propagates the same orthogonality to further
+vertex-disjoint selected edges. The cyclic action of Z5 repeats the argument in every residue class.
+Therefore G satisfies (RW3+). Combined with (S), C4-freeness of G1, and |E1| = z(15, 6), the
+definition of zRL yields
+zRL(15, 6) ≥|E1| + |E2| = 60.
+This cyclic grid is a different witness from the K6 incidence construction of [11], which was
+certified at total 60 by the signed criterion (RW3±) rather than by (RW3+). That construction is
+the case p = 3 of the nested perfect one-factorization family of [11]: the columns are the vertices of
+K2p and the rows its edges, while the pairing of nonincidence cells uses a perfect one-factorization
+of K2p. Such a factorization exists for every odd prime p [8]; a survey of perfect one-factorizations
+is given in [2].
+Upper bound.
+By (5) one has z(15, 6) = 30. Proposition 2.1 therefore gives
+zRL(15, 6) ≤
+6 · 15 + 30
+2
+
+= 60.
+Hence equality holds.
+6
+
+
+--- PAGE ---
+
+Corollary 3.2. zSL(15, 6) = zRL(15, 6) = 60. Consequently the original motivation for introducing
+zSL is eliminated in the exceptional case m = 15, n = 6.
+Proof. By (1), zSL(15, 6) ≥zRL(15, 6) = 60. By [11, Theorem 7.5], zSL(15, 6) ≤z2(15, 6) = 60.
+Hence zSL(15, 6) = 60.
+4
+Exact values of zRL(m, 6) for 6 ≤m ≤16
+4.1
+The table of exact values
+m
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+zRL(m, 6)
+24
+28
+33
+37
+41
+45
+48
+52
+56
+60
+63
+|E1|
+16
+18
+19
+21
+22
+24
+25
+27
+28
+30
+31
+|E2|
+8
+10
+14
+16
+19
+21
+23
+25
+28
+30
+32
+H
+4
+4
+1
+1
+0
+0
+1
+1
+0
+0
+1
+Table 1: Exact values of zRL(m, 6) for 6 ≤m ≤16.
+Theorem 4.1. For 6 ≤m ≤16,
+zRL(m, 6) =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+24,
+m = 6,
+28,
+m = 7,
+33,
+m = 8,
+37,
+m = 9,
+41,
+m = 10,
+45,
+m = 11,
+48,
+m = 12,
+52,
+m = 13,
+56,
+m = 14,
+60,
+m = 15,
+63,
+m = 16.
+4.2
+Two optimality proofs
+For m = 8, 9, . . . , 16, the constructions in Figures 2, 3, and 4 satisfy (S), have C4-free one-edge
+graphs with |E1| = z(m, 6), and meet the cell bound of Proposition 2.1:
+|E1| + |E2| =
+6m + z(m, 6)
+2
+
+.
+Thus the equality zRL(m, 6) = ⌊(6m + z(m, 6))/2⌋is immediate from the construction and the
+upper bound. Equivalently,
+|E1| + 2|E2| + H = 6m.
+7
+
+
+--- PAGE ---
+
+Corollary 4.2. For 8 ≤m ≤16, let
+Um :=
+6m + z(m, 6)
+2
+
+.
+Then
+z2(m, 6) = zSL(m, 6) = zRL(m, 6) = Um.
+Proof. The preceding constructions give zRL(m, 6) = Um. By (1),
+z2(m, 6) ≥zSL(m, 6) ≥zRL(m, 6) = Um.
+On the other hand, the universal cell bound of [11, Proposition 3.2] applies to every form counted
+by z2(m, 6), so z2(m, 6) ≤Um. The displayed chain is therefore an equality throughout.
+For m = 6, 7, the constructions attain 24 and 28 respectively; the remaining task is to exclude
+all larger total edge counts. This is done by a complete finite exclusion over the unique ordinary
+extremal skeleton, described in Section 4.3.
+4.3
+The unique skeleton for m = 6, 7
+When m = 7 and |E1| = 18, equality holds in both (6) and
+d
+2
+
+≥2d −3. Hence every row has
+degree 2 or 3, with exactly four degree-3 rows and three degree-2 rows.
+When m = 6 and |E1| = 16, the sum of the differences (di −2)(di −3)/2 is at most 1. Only
+three candidate degree profiles are possible:
+1. four degree-3 rows and two degree-2 rows;
+2. one degree-1 row and five degree-3 rows;
+3. one degree-4 row, two degree-3 rows, and three degree-2 rows.
+The second profile is impossible because each column can enter at most two degree-3 rows, so five
+degree-3 rows would require fifteen column incidences, while only twelve are available. The third
+profile is impossible because two degree-3 rows and one degree-4 row intersect in at most one
+column each; hence both degree-3 rows must contain the two columns outside the degree-4 row,
+creating a repeated column pair. Therefore only the first profile survives: four degree-3 rows and
+two degree-2 rows.
+In both cases, the four degree-3 rows make each of the six columns appear exactly twice.
+Viewing the four degree-3 rows as four vertices, each column joins the two degree-3 rows containing
+it, yielding a K4 without multiple edges. Hence the degree-3 row system is unique. The unused
+column pairs are three mutually symmetric opposite pairs: for m = 6 one chooses two of them, and
+for m = 7 one chooses all three. Thus the ordinary extremal skeleton is unique up to relabelling
+rows and columns in each of the two dimensions.
+8
+
+
+--- PAGE ---
+
+m
+target total edges
+H
+pruned backtracking states
+result
+6
+26
+0
+114
+no admissible configuration
+6
+25
+2
+4810
+no admissible configuration
+7
+30
+0
+1466
+no admissible configuration
+7
+29
+2
+115972
+no admissible configuration
+Table 2: Finite exclusions for m = 6, 7. The state counts are pruned backtracking states, not raw
+pairings, non-isomorphic graphs, or random trials.
+4.4
+Complete finite exclusion and independent certification
+Starting from the unique ordinary extremal skeleton of Section 4.3, one enumerates all admissible
+pairings and empty-cell positions of the non-single-edge cells. Degenerate pairs in the same
+row, degenerate pairs in the same column, and complementary double edges are all allowed; no
+additional weak admissibility condition is imposed. The four necessary exclusion tasks are:
+All four searches terminate normally and reproduce the same exclusion conclusion when rerun
+from the final data package. Larger values are already excluded by the grid upper bound, so
+together with the witnesses this gives
+zRL(6, 6) = 24,
+zRL(7, 6) = 28.
+Why pruning is valid.
+Deleting a complete selected double edge and its occupied cells preserves
+(RW3+): replaying the retained derivation in the original certificate order, if a rectangle-adjacent
+diagonal encounters a deleted cell, that cell is now empty and can be certified as zero directly;
+otherwise the original pairing prescription is unchanged. When one edge of a complementary pair
+is deleted, the other edge is also initiated by an empty cell. Normalized saturation propagates
+only within complete edges. Therefore any subfamily of one, two, or three edges of an admissible
+completion, as well as any pairing prefix, must also be admissible. The program uses this necessary
+condition for pruning; the remaining pairing-graph isolated points, odd connected components,
+and untouched row permutations provide only additional necessary prunings and never delete an
+admissible completion.
+Complete certification.
+All eleven grids are first checked for simplicity, C4-freeness, and
+|E1| = z(m, 6); then the closure is generated according to the row/column, saturation, rectangle-
+transitivity, and complementary-pair rules. Finally it is required that every double edge is
+normalized, distinct selected edges remain in distinct classes, and every pair of distinct selected
+edges has an orthogonal certificate. An independent replay checks each rule line by line and does
+not depend on the search score. The number of uncertified edge pairs is zero for every grid.
+A fast decision procedure and a cell-wise closure agree on 1907 random or structured samples,
+including all double-edge subfamilies of the two witnesses for m = 6, 7. This is an additional cross-
+check and does not replace the complete enumeration for the upper bound. The data package
+contains all pairing tables, cell-wise certificates, search sources, and termination records; no
+floating-point tolerances, numerical Gram-matrix decisions, or odd-cycle reasoning from unknown
+starting points are used.
+9
+
+
+--- PAGE ---
+
+4.5
+Reproducibility commands
+Python uses only the standard library, runs normally, and does not use assertions-disabling -O:
+python verify_all.py
+python computation/rerun_upper.py
+The first command checks all witnesses and independently replays them; the second reruns
+the four exclusions with a C++17 compiler supporting unsigned int128. Internal JSON cell
+numbering starts from zero; the figures number rows and columns starting from one.
+4.6
+The figures
+m = 6 : zRL = 24, |E1| = 16, |E2| = 8, H = 4
+1
+2
+3
+4
+5
+6
+1
+•
+•
+7
+1
+2
+5
+2
+◦
+2
+•
+•
+5
+4
+3
+•
+◦
+•
+6
+•
+3
+4
+7
+•
+4
+•
+•
+◦
+5
+6
+•
+•
+◦
+8
+•
+6
+•
+3
+8
+•
+1
+•
+m = 7 : zRL = 28, |E1| = 18, |E2| = 10, H = 4
+1
+2
+3
+4
+5
+6
+1
+•
+•
+1
+2
+6
+3
+2
+◦
+9
+•
+•
+5
+2
+3
+•
+◦
+•
+1
+•
+4
+4
+3
+•
+8
+•
+•
+◦
+5
+9
+•
+•
+5
+7
+•
+6
+•
+6
+◦
+•
+8
+•
+7
+7
+4
+10
+10
+•
+•
+m = 8 : zRL = 33, |E1| = 19, |E2| = 14, H = 1
+1
+2
+3
+4
+5
+6
+1
+•
+•
+1
+11
+2
+10
+2
+•
+7
+•
+7
+12
+11
+3
+4
+•
+•
+3
+6
+4
+4
+•
+9
+8
+•
+5
+◦
+5
+13
+•
+9
+14
+•
+8
+6
+6
+10
+•
+•
+•
+5
+7
+14
+•
+2
+•
+1
+•
+8
+•
+12
+13
+3
+•
+•
+m = 9 : zRL = 37, |E1| = 21, |E2| = 16, H = 1
+1
+2
+3
+4
+5
+6
+1
+•
+•
+1
+◦
+2
+7
+2
+•
+5
+•
+15
+10
+6
+3
+3
+•
+•
+4
+8
+9
+4
+•
+6
+14
+•
+8
+5
+5
+4
+•
+16
+3
+•
+12
+6
+11
+14
+•
+•
+•
+13
+7
+9
+10
+•
+7
+11
+•
+8
+13
+•
+2
+•
+1
+•
+9
+•
+16
+15
+12
+•
+•
+Figure 2: Extremal grids for m = 6, 7, 8, 9. Each • is an independent one-edge; ◦is an empty
+cell. Two occurrences of the same positive integer form one double edge. Each figure is numbered
+independently; double edges occupy two cells and count once.
+For m = 6:
+|E1| = 16,
+|E2| = 8,
+H = 4,
+and all 276 distinct edge pairs pass certification.
+For m = 7:
+|E1| = 18,
+|E2| = 10,
+H = 4,
+and all 378 distinct edge pairs pass certification.
+For m = 8:
+|E1| = 19,
+|E2| = 14,
+H = 1,
+and all 528 distinct edge pairs pass certification.
+For m = 9:
+|E1| = 21,
+|E2| = 16,
+H = 1,
+10
+
+
+--- PAGE ---
+
+m = 10 : zRL = 41, |E1| = 22, |E2| = 19, H = 0
+1
+2
+3
+4
+5
+6
+1
+•
+•
+4
+2
+3
+5
+2
+•
+17
+•
+3
+2
+13
+3
+•
+19
+5
+•
+10
+4
+4
+1
+•
+•
+•
+1
+18
+5
+12
+•
+10
+8
+•
+9
+6
+13
+16
+•
+9
+•
+8
+7
+6
+18
+7
+•
+•
+17
+8
+7
+•
+6
+15
+12
+•
+9
+19
+14
+•
+11
+14
+•
+10
+•
+15
+16
+11
+•
+•
+m = 11 : zRL = 45, |E1| = 24, |E2| = 21, H = 0
+1
+2
+3
+4
+5
+6
+1
+•
+•
+3
+16
+2
+3
+2
+•
+13
+•
+12
+15
+12
+3
+•
+15
+8
+•
+9
+17
+4
+1
+•
+•
+•
+1
+19
+5
+4
+•
+19
+5
+•
+16
+6
+5
+10
+•
+4
+•
+11
+7
+13
+11
+14
+•
+•
+10
+8
+20
+•
+9
+18
+8
+•
+9
+21
+17
+•
+20
+2
+•
+10
+14
+6
+7
+•
+18
+•
+11
+•
+7
+6
+21
+•
+•
+m = 12 : zRL = 48, |E1| = 25, |E2| = 23, H = 1
+1
+2
+3
+4
+5
+6
+1
+•
+21
+22
+2
+18
+23
+2
+•
+•
+1
+8
+4
+5
+3
+10
+•
+•
+10
+16
+9
+4
+5
+•
+12
+•
+7
+14
+5
+6
+11
+•
+•
+14
+7
+6
+12
+•
+13
+19
+•
+8
+7
+16
+20
+•
+15
+•
+21
+8
+•
+23
+9
+•
+•
+19
+9
+11
+•
+18
+15
+1
+•
+10
+•
+17
+•
+3
+22
+•
+11
+◦
+13
+6
+•
+4
+•
+12
+20
+3
+2
+17
+•
+•
+m = 13 : zRL = 52, |E1| = 27, |E2| = 25, H = 1
+1
+2
+3
+4
+5
+6
+1
+•
+•
+14
+19
+20
+10
+2
+•
+25
+•
+3
+7
+◦
+3
+9
+•
+•
+4
+12
+11
+4
+•
+6
+8
+•
+21
+25
+5
+24
+•
+18
+•
+8
+17
+6
+12
+10
+•
+•
+5
+6
+7
+•
+16
+16
+13
+•
+5
+8
+4
+•
+22
+24
+•
+3
+9
+11
+1
+•
+19
+•
+9
+10
+•
+23
+13
+15
+2
+•
+11
+17
+•
+2
+20
+7
+•
+12
+18
+15
+•
+23
+1
+•
+13
+14
+22
+21
+•
+•
+•
+Figure 3: Extremal grids for m = 10, 11, 12, 13. Conventions as in Figure 2.
+and all 666 distinct edge pairs pass certification.
+For m = 10:
+|E1| = 22,
+|E2| = 19,
+H = 0,
+and all 820 distinct edge pairs pass certification.
+For m = 11:
+|E1| = 24,
+|E2| = 21,
+H = 0,
+and all 990 distinct edge pairs pass certification.
+For m = 12:
+|E1| = 25,
+|E2| = 23,
+H = 1,
+and all 1128 distinct edge pairs pass certification.
+For m = 13:
+|E1| = 27,
+|E2| = 25,
+H = 1,
+and all 1326 distinct edge pairs pass certification.
+For m = 14:
+|E1| = 28,
+|E2| = 28,
+H = 0,
+and all 1540 distinct edge pairs pass certification.
+For m = 15:
+|E1| = 30,
+|E2| = 30,
+H = 0,
+and all 1770 distinct edge pairs pass certification.
+11
+
+
+--- PAGE ---
+
+m = 14 : zRL = 56, |E1| = 28, |E2| = 28, H = 0
+1
+2
+3
+4
+5
+6
+1
+•
+8
+2
+25
+4
+7
+2
+•
+•
+20
+17
+15
+19
+3
+•
+22
+•
+14
+14
+9
+4
+11
+•
+•
+11
+25
+27
+5
+•
+24
+5
+•
+10
+1
+6
+7
+•
+10
+•
+5
+4
+7
+18
+21
+•
+•
+19
+28
+8
+20
+•
+12
+26
+•
+9
+9
+13
+3
+•
+6
+•
+21
+10
+28
+22
+16
+•
+•
+16
+11
+18
+•
+1
+12
+27
+•
+12
+26
+13
+•
+15
+17
+•
+13
+23
+2
+8
+•
+24
+•
+14
+•
+6
+23
+3
+•
+•
+m = 15 : zRL = 60, |E1| = 30, |E2| = 30, H = 0
+1
+2
+3
+4
+5
+6
+1
+•
+•
+8
+25
+1
+13
+2
+•
+11
+•
+27
+11
+14
+3
+15
+•
+•
+16
+26
+19
+4
+•
+3
+22
+•
+25
+18
+5
+5
+•
+28
+•
+24
+1
+6
+21
+14
+•
+•
+19
+26
+7
+•
+9
+18
+6
+•
+27
+8
+16
+•
+17
+13
+•
+15
+9
+3
+10
+•
+7
+•
+8
+10
+2
+20
+10
+•
+•
+20
+11
+•
+23
+24
+4
+28
+•
+12
+7
+•
+22
+6
+23
+•
+13
+12
+9
+•
+12
+4
+•
+14
+30
+30
+5
+•
+21
+•
+15
+17
+2
+29
+29
+•
+•
+m = 16 : zRL = 63, |E1| = 31, |E2| = 32, H = 1
+1
+2
+3
+4
+5
+6
+1
+•
+25
+24
+7
+31
+16
+2
+•
+•
+28
+22
+14
+6
+3
+•
+26
+•
+27
+24
+11
+4
+2
+•
+•
+10
+17
+2
+5
+•
+29
+31
+•
+28
+12
+6
+18
+•
+14
+•
+21
+9
+7
+17
+19
+•
+•
+3
+6
+8
+•
+23
+12
+19
+•
+23
+9
+30
+•
+7
+27
+•
+1
+10
+3
+18
+•
+8
+•
+32
+11
+9
+5
+1
+•
+•
+30
+12
+•
+11
+◦
+4
+21
+•
+13
+32
+•
+29
+16
+15
+•
+14
+20
+25
+•
+5
+13
+•
+15
+8
+13
+4
+•
+26
+•
+16
+22
+10
+20
+15
+•
+•
+Figure 4: Extremal grids for m = 14, 15, 16. Conventions as in Figure 2.
+12
+
+
+--- PAGE ---
+
+For m = 16:
+|E1| = 31,
+|E2| = 32,
+H = 1,
+and all 1953 distinct edge pairs pass certification.
+4.7
+Parity relation for m ≥15
+For m ≥15, the one-edge count is
+|E1| = m + 15.
+From (3) and |E1| = m + 15,
+N = |E1| + |E2| = 7m + 15 −H
+2
+,
+so
+H ≡m −1
+(mod 2).
+Thus, when the counting upper bound is attained, odd rows should have no empty cell, and even
+rows should have exactly one empty cell. The implementations for m = 15, 16 realize this; the
+present finite computation does not prove that all larger six-column sizes attain the upper bound.
+5
+Conclusions
+We have proved that
+zRL(15, 6) = 60,
+thereby eliminating the original motivation for introducing the signed Zarankiewicz number zSL
+in the exceptional case m = 15, n = 6. We have also determined the exact values of zRL(m, 6) for
+all 6 ≤m ≤16:
+m
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+zRL(m, 6)
+24
+28
+33
+37
+41
+45
+48
+52
+56
+60
+63
+For m = 8, . . . , 16, the constructions attain the grid counting upper bound, so optimality follows
+directly. For m = 6, 7, the unique ordinary extremal skeleton is identified and a complete finite
+exclusion rules out all larger total edge counts.
+The general question whether zSL(m, n) = zRL(m, n) for all m, n remains open. In view of
+Lebedev’s recent separation of zA and zL at m = n = 1893 [10], it is natural to ask whether an
+analogous separation exists for zSL and zRL.
+6
+Open Problems
+1. Equality of zSL and zRL. Is it true that
+zSL(m, n) = zRL(m, n)
+for all m, n? The case m = 15, n = 6 no longer provides a counterexample, but no general
+proof is known.
+13
+
+
+--- PAGE ---
+
+2. Separation of zSL and zRL. Does there exist a pair (m, n) such that
+zSL(m, n) > zRL(m, n)?
+If so, find an explicit construction, in analogy with Lebedev’s separation of zA and zL at
+m = n = 1893 [10].
+3. Small-side six-column equality. The equality z2 = zSL = zRL is known for 5 × 4 and
+6 × 4 [4], and for 4 × 4, 7 × 4, 8 × 4, and 5 × 5 [15]. By Corollary 4.2, it is also known for
+m × 6 with 8 ≤m ≤16. Do we have
+z2(6, 6) = zSL(6, 6) = zRL(6, 6)
+and
+z2(7, 6) = zSL(7, 6) = zRL(7, 6)?
+4. Six columns beyond m = 16. Determine zRL(m, 6) for m ≥17. In particular, is
+zRL(m, 6) =
+7m + 15
+2
+
+for every m ≥15?
+5. Four columns. Exact small-parameter equalities for four columns are now known for
+m = 4, 5, 6, 7, 8 [4, 15]. Can these methods determine further exact values or a general
+formula in that family?
+6. Higher second-order parameters. The chain (1) relates z2, zSL, and zRL. Are there
+further refinements of the Zarankiewicz number that are strictly stronger than zRL and
+strictly weaker than z2?
+14
+
+
+--- PAGE ---
+
+7
+Data and computational reproducibility
+The data package accompanying this paper contains:
+• all eleven extremal grids for m = 6, . . . , 16, in machine-readable form;
+• the cell-wise certificates for every double edge and every pair of distinct selected edges;
+• the complete finite-exclusion search sources and termination records for m = 6, 7;
+• the independent replay tool verify all.py;
+• the exclusion rerun tool computation/rerun upper.py.
+The verification commands are
+python verify_all.py
+python computation/rerun_upper.py
+The first command checks all witnesses and independently replays them. The second reruns
+the four exclusions with a C++17 compiler supporting unsigned int128. Internal JSON cell
+numbering starts from zero; the figures number rows and columns starting from one. No floating-
+point tolerances, numerical Gram-matrix decisions, or odd-cycle reasoning from unknown starting
+points are used.
+Acknowledgments
+This work was partially supported by Jiangsu Provincial Scientific Research Center of Applied
+Mathematics (Grant No. BK20233002), Research Center for Intelligent Operations Research, The
+Hong Kong Polytechnic University (4-ZZT8), and the National Natural Science Foundation of
+China (Nos. 12171168, 12071159).
+References
+[1] Bollob´as, B. Extremal Graph Theory. Dover Publications, 2004.
+[2] Bryant, D. et al. Perfect 1-factorizations. Mathematica Slovaca 2019, 69, 479–496.
+[3] Chen, G.; Horsley, D.; Mammoliti, A. Zarankiewicz numbers near the triple system threshold.
+J. Comb. Des. 2024, 32, 556–576.
+[4] Chen, Z.; Chen, Y. Recursive-line Zarankiewicz numbers with four columns. arXiv 2026,
+arXiv:2609.11093v2.
+[5] Choi, M. D.; Lam, T. Y.; Reznick, B. Sums of squares of real polynomials. Proc. Symp. Pure
+Math. 1995, 58, 103–126.
+[6] ˇCul´ık, K. Teilweise L¨osung eines verallgemeinerten Problems von K. Zarankiewicz. Annales
+Polonici Mathematici 1956, 3, 165–168.
+15
+
+
+--- PAGE ---
+
+[7] Guy, R. K. A many-faceted problem of Zarankiewicz. In The Many Facets of Graph Theory;
+Chartrand, G., Kapoor, S. F., Eds.; Springer, 1969; pp. 129–141.
+[8] Kobayashi, M. On perfect one-factorization of the complete graph K2p. Graphs and Combi-
+natorics 1989, 5, 351–353.
+[9] Kov´ari, T.; S´os, V.; Tur´an, P. On a problem of K. Zarankiewicz. Coll. Math. 1954, 3, 50–57.
+[10] Lebedev, N. Density and separation for augmented Zarankiewicz numbers. arXiv 2026,
+arXiv:2609.16555v1.
+[11] L¨ofberg, J.; Qi, L. Second order Zarankiewicz number. arXiv 2026, arXiv:2608.30555v3.
+[12] Nikiforov, V. A contribution to the Zarankiewicz problem. Linear Algebra Appl. 2010, 432,
+1405–1411.
+[13] Qi, L.; Cui, C.; Xu, Y. Biquadratic SOS rank and augmented Zarankiewicz number. Mathe-
+matics 2026, 14, 1552.
+[14] Reiman, I. ¨Uber ein Problem von K. Zarankiewicz. Acta Math. Acad. Sci. Hung. 1958, 9,
+269–273.
+[15] Xu, Y.; Yan, X. Exact values, extremal classifications, and sum-of-squares reductions for
+second-order Zarankiewicz numbers. arXiv 2026, arXiv:2609.18429v1.
+[16] Zarankiewicz, K. Problem P 101. Coll. Math. 1951, 2, 301.
+16

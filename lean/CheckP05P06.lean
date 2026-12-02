@@ -1,0 +1,19 @@
+import Math22
+
+#print axioms Math22.P05.wordMoment_eq_of_cayleyCumulant_eq
+#print axioms Math22.P05.cayleyCumulant_eq_sum_copy_profiles
+#print axioms Math22.P05.egirth_and_shortest_cycleCount_eq_of_cayleySpectrum_eq
+#print axioms Math22.P06.prime_order_extraction_of_regular_decompositions
+#print axioms Math22.P06.prime_pow_extraction_of_regular_decompositions
+#print axioms Math22.P05.tree_supportCumulant_sign
+#print axioms Math22.P05.supportCumulant_cycle_minimum
+
+#check Math22.P06.prime_pow_extraction_of_regular_decompositions
+#check Math22.P05.egirth_and_shortest_cycleCount_eq_of_cayleySpectrum_eq
+
+#print axioms Math22.P05.shapeCopies_eq_of_single_weighted_difference
+#print axioms Math22.P05.tree_shapeWeight_ne_zero
+#print axioms Math22.P05.tree_shapeCopies_eq_of_cayleySpectrum_eq
+#print axioms Math22.P05.HTreePairings.pairingA_sub_pairingB
+#print axioms Math22.P05.HTreePairings.pairingB_sub_pairingC
+#print axioms Math22.P05.HTreePairings.pairingC_le_pairingB_le_pairingA

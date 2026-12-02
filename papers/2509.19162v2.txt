@@ -1,0 +1,4856 @@
+ 
+
+ CayleyPy Growth:Efficient growth computationsand hundreds of new conjectureson Cayley graphs(Brief version) 
+
+ Skip to main content 
+
+ Report GitHub Issue 
+ × 
+
+ Title: 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+
+ Submit without GitHub 
+ Submit in GitHub 
+
+ Why HTML? 
+
+ Report Issue 
+
+ Back to Abstract 
+
+ Download PDF 
+
+ Contents 
+
+ Reading mode 
+
+ Colour theme 
+
+ Abstract. 
+ 1 Introduction 
+
+ 1.1 Context. Cayley graphs as a testbed for RL methods 
+ 1.2 Problem statements on Cayley graphs from the mathematical perspective 
+ 1.3 Main Contributions 
+
+ 2 Background and related works 
+
+ 2.1 Reminder on Cayley graphs, diameters, growth 
+ 2.2 Related works 
+
+ 3 Results Summary 
+
+ 3.1 Brief features of CayleyPy 
+
+ 3.1.1 Main features 
+ 3.1.2 Examples and Tutorials 
+ 3.1.3 Benchmarks for growth computations 
+ 3.1.4 Benchmarks for AI path-finding 
+
+ 3.2 Diameter quasi-polynomiality conjecture 
+ 3.3 Table of results: hundreds of new conjectures on Cayley graphs 
+ 3.4 Largest diameters found (and known) for $n\leq 15$ 
+ 3.5 Distribution of diameter over conjugacy classes pairs – involutions strikes 
+ 3.6 Graphical representation for any generators – pattern ”square with whiskers” 
+ 3.7 New generators with large diameter: ‘Sheveleva2‘ and ‘Koltsov3involutions‘ (directed and undirected cases) 
+ 3.8 Refinement of the Babai-like conjecture for $S_{n}$ 
+ 3.9 Bounds on the diameters of unitriangular groups 
+ 3.10 Distribution of distances in finite nilpotent groups 
+ 3.11 Benchmark Kaggle Challenges 
+ 3.12 LLM ResearchArena – CayleyBench 
+
+ 4 Case study: LX/LRX (Sigma/Tau) – transposition and the longest cycle/s, V. M. Glushkov 1968 problem, Sigma-Tau (Nijenhuis, Wilf 1975) problem 
+
+ 4.1 Definition, diameter conjecture and related works 
+ 4.2 Further results and conjectures on growth 
+
+ 5 Case study – Biologically Relevant Generators 
+
+ 5.1 Definitions and review 
+
+ 5.1.1 Group‐theoretic Preliminaries 
+ 5.1.2 Core Generators 
+ 5.1.3 Key Rearrangement Models and Algorithms 
+ 5.1.4 Reversals 
+ 5.1.5 Transposons (block transpositions) 
+
+ 5.2 Growth of Reversals and Transposons on binary cosets 
+
+ 6 Case study – consecutive 4-cycles $(i,i+1,i+2,i+3)$ , use of AI 
+ References 
+
+ License: CC BY 4.0
+
+arXiv:2509.19162v2 [math.CO] 01 Apr 2026 
+
+ CayleyPy Growth:
+ Efficient growth computations
+ and hundreds of new conjectures
+ on Cayley graphs
+ (Brief version) Thanks:  S. Galkin is supported by CNPq grants PQ 315747 and PQ 308303, and Coordenação de Aperfeiçoamento de Pessoal de Nível Superior-Brasil (CAPES)-Finance Code 001. 
+
+ A. Chervov
+
+ Address:  Institut Curie, CNRS UMR168, Paris, France
+
+ Email address, A. Chervov : al.chervov@gmail.com 
+
+ , 
+ D. Fedoriaka
+
+ Address:  University of Washington
+
+ Email address, D. Fedoriaka : fedimser@cs.washington.edu 
+
+ , 
+ E.V. Konstantinova
+
+ Address:  Three Gorges Mathematical Research Center, China Three Gorges University, 
+ 8 University Avenue, Yichang 443002, Hubei Province, P.R. China
+ Sobolev Institute of Mathematics, Ak. Koptyug av. 4, Novosibirsk, 630090, Russia
+ Novosibirsk State University, Pirogova str. 2, Novosibirsk, 630090, Russia
+
+ Email address, Elena V. Konstantinova : e_konsta@ctgu.edu.cn, e_konsta@math.nsc.ru 
+
+ , 
+ A. Naumov
+
+ Address:  Independent Researcher
+
+ Email address, A. Naumov : anton.yr.naumov@gmail.com 
+
+ , 
+ I. Kiselev
+
+ Address:  Accenture
+
+ Email address, I. Kiselev : igor.kiselev@gmail.com 
+
+ , 
+ A. Sheveleva
+
+ Address:  Moscow State University
+
+ Email address, A. Sheveleva : anastasiia.sheveleva@math.msu.ru, art2005art.463@gmail.com 
+
+ , 
+ I. Koltsov
+
+ Address:  Independent Researcher
+
+ Email address, I. Koltsov : ivankolt@gmail.com 
+
+ , 
+ S. Lytkin
+
+ Address:  Kazakh-British Technical University
+
+ Email address, S. Lytkin : smlytkin@gmail.com 
+
+ , 
+ A. Smolensky
+
+ Address:  Neapolis University Pafos, Cyprus
+
+ Email address, A. Smolensky : andrei.smolensky@gmail.com 
+
+ , 
+ A. Soibelman
+
+ Address:  IHES
+
+ Email address, A. Soibelman : asoibelman@gmail.com 
+
+ , 
+ F. Levkovich-Maslyuk
+
+ Address:  City St George’s, University of London
+
+ Email address, F. Levkovich-Maslyuk : fedor.levkovich@gmail.com 
+
+ , 
+ R. Grimov
+
+ Address:  Independent Researcher
+
+ Email address, R. Grimov : grimovr@gmail.com 
+
+ , 
+ D. Volovich
+
+ Address:  Hebrew University of Jerusalem
+
+ Email address, D. Volovich : d.e.volovich@gmail.com 
+
+ , 
+ A. Isakov
+
+ Address:  ITMO University
+
+ Email address, A. Isakov : aoisakov@itmo.ru 
+
+ , 
+ A. Kostin
+
+ Address:  Moscow Center for Advanced Studies
+
+ Email address, A. Kostin : anton.kostin@gmail.com 
+
+ , 
+ M. Litvinov
+
+ Address:  National Research University Higher School of Economics
+
+ Email address, M. Litvinov : litvinovmitch11@gmail.com 
+
+ , 
+ N. Vilkin-Krom
+
+ Address:  Ariel University
+
+ Email address, N. Vilkin-Krom : askuaov@gmail.com 
+
+ , 
+ A. Bidzhiev
+
+ Address:  Saint-Petersburg Pasteur Institute
+
+ Email address, A. Bidzhiev : alimbj09@gmail.com 
+
+ , 
+ A. Krasnyi
+
+ Address:  Criteo AI Lab, Berlin, Germany
+
+ Email address, A. Krasnyi : artkrasnyy@gmail.com 
+
+ , 
+ M. Evseev
+
+ Address:  University of Bologna
+
+ Email address, M. Evseev : mixnota@gmail.com 
+
+ , 
+ E. Geraseva
+
+ Address:  Faculty of Bioengineering and Bioinformatics, Lomonosov Moscow State University, 119234, Moscow, Russia
+
+ Email address, E. Geraseva : geraseva@fbb.msu.ru 
+
+ , 
+ L. Grunwald
+
+ Address:  Sobolev Institute of Mathematics
+
+ Email address, L. Grunwald : mathmanlily@gmail.com 
+
+ , 
+ S. Galkin
+
+ Address:  PUC-Rio, Departamento de Matemática, Rua Marquês de São Vicente 225, Gávea, Rio de Janeiro, Brazil
+
+ Email address, S. Galkin : sergey@puc-rio.br 
+
+ , 
+ E. Koldunov
+
+ Address:  Researcher at Banner Stat
+
+ Email address: koldunov.eduard1@gmail.com 
+
+ , 
+ S. Diner
+
+ Address:  Independent Researcher
+
+ Email address, S. Diner : stanislav.diner@gmail.com 
+
+ , 
+ A. Chevychelov
+
+ Address:  Independent Researcher
+
+ Email address, A. Chevychelov : heavy4evy@gmail.com 
+
+ , 
+ E. Kudasheva
+
+ Address:  Independent Researcher
+
+ Email address, E. Kudasheva : evelinn_a@mail.ru 
+
+ , 
+ A. Sychev
+
+ Address:  MIREA — Russian Technological University
+
+ Email address, A. Sychev : sychev.a.e@edu.mirea.ru, arseniysychev2015@gmail.com 
+
+ , 
+ A. Kravchenko
+
+ Address:  Independent Researcher
+
+ Email address, A. Kravchenko : outsidenessx@gmail.com 
+
+ , 
+ Z. Kogan
+
+ Address:  Independent Researcher
+
+ Email address, Z. Kogan : zahar1991@gmail.com 
+
+ , 
+ A. Natyrova
+
+ Address:  Independent Researcher
+
+ Email address, A. Natyrova : natyrovaaltana@gmail.com 
+
+ , 
+ L. Shishina
+
+ Address:  Independent Researcher
+
+ Email address, L. Shishina : ldsisina@gmail.com 
+
+ , 
+ L. Cheldieva
+
+ Address:  Independent Researcher
+
+ Email address, L. Cheldieva : liuda.tarusina@gmail.com 
+
+ , 
+ V. Zamkovoy
+
+ Address:  Independent Researcher
+
+ Email address, V. Zamkovoy : zamkovoyvladislav@gmail.com 
+
+ , 
+ D. Kovalenko
+
+ Address:  Independent Researcher
+
+ Email address, D. Kovalenko : caymon14@gmail.com 
+
+ , 
+ O. Papulov
+
+ Address:  Independent Researcher
+
+ Email address, O. Papulov : ob.papulov@gmail.com 
+
+ , 
+ S. Kudashev
+
+ Address:  Independent Researcher
+
+ Email address, S. Kudashev : sergey0474@gmail.com 
+
+ , 
+ D. Shiltsov
+
+ Address:  Independent Researcher
+
+ Email address, D. Shiltsov : da.shiltsov@gmail.com 
+
+ , 
+ R. Turtayev
+
+ Address:  Independent Researcher
+
+ Email address, R. Turtayev : u1am.n1t7@gmail.com 
+
+ , 
+ O. Nikitina
+
+ Address:  Independent Researcher
+
+ Email address, O. Nikitina : ol.ya.nik.dev@gmail.com 
+
+ , 
+ D.Mamayeva
+
+ Address:  Independent Researcher
+
+ Email address, D. Mamayeva : dmamayeva367@gmail.com 
+
+ , 
+ S. A. Nikolenko
+
+ Address:  Independent Researcher
+
+ Email address, S. A. Nikolenko : Nikolenko.Sergei@icloud.com 
+
+ , 
+ M. Obozov
+
+ Address:  Research Center of the Artificial Intelligence Institute, Innopolis University
+
+ Email address, M. Obozov : obozovmark9@gmail.com 
+
+ , 
+ A. Titarenko
+
+ Address:  Independent Researcher
+
+ Email address, A. Titarenko : titarenkoav.84@mail.ru 
+
+ , 
+ A. Dolgorukova
+
+ Address:  Independent Researcher
+
+ Email address, A. Dolgorukova : an.dolgorukova@gmail.com 
+
+ , 
+ A. Aparnev
+
+ Address:  Inpdependent Researcher
+
+ Email address, A. Aparnev : apich238@gmail.com 
+
+ , 
+ O. Debeaupuis
+
+ Address:  Institut Curie, CNRS UMR168
+ Imagine Institute, INSERM UMR 1163, Paris, France
+
+ Email address, O. Debeaupuis : orianne.debeaupuis@curie.fr, orianne.debeaupuis@institutimagine.org, orianne.debeaupuis@gmail.com 
+
+ , 
+ Simo Alami C
+
+ Address:  LIX, Ecole Polytechnique/CNRS, IP Paris
+
+ Email address, Simo Alami C. : mohamed.alami-chehboune@polytechnique.edu 
+
+ and 
+ H. Isambert
+
+ Address:  Institut Curie, CNRS UMR168, Paris, France
+
+ Email address, H. Isambert : Herve.Isambert@curie.fr 
+
+ Abstract. 
+
+ This is the third paper of the CayleyPy project applying artificial intelligence methods to problems in group theory.
+We announce the first public release of CayleyPy, an open-source Python library for computations with Cayley and Schreier (coset) graphs. Compared with state-of-the-art systems based on classical methods, such as GAP and Sage, CayleyPy handles significantly larger graphs and performs several orders of magnitude faster. 
+
+ Using CayleyPy we obtained about 200 new mathematical conjectures on Cayley and Schreier graphs, with special regard to their diameters and growths, which we present in this paper. 
+
+ For many Cayley graphs of symmetric groups $S_{n}$ we observe quasi-polynomial diameter formulas: a small set of quadratic or linear polynomials indexed by $n\mod s$ , and conjecture that it is a general phenomenon. These lead to efficient diameter computation, despite the problem being NP-hard in general. We propose refinement of the Babai-type conjecture on diameters of $S_{n}$ :
+ $\frac{1}{2}n^{2}+4n$ upper bounds for the diameters in the standard undirected case,
+as compared to prior conjectural bounds of $O(n^{2})$ .
+We also provide explicit generator families, related to involutions in a simple “square-with-whiskers” pattern,
+which we conjecture to maximize the diameter; extensive (and in some cases exhaustive) search confirms this for all $n\leq 15$ .
+We conjecture an answer to the celebrated open question raised by the ”founding father of Soviet cybernetics” V. M. Glushkov in 1968: the diameter of the directed Cayley graph generated by the left cyclic shift and the transposition of the first two elements is equal to $(3n^{2}-8n+9)/4$ for $n$ odd, and to $(3n^{2}-8n+12)/4$ for $n$ even. 
+
+ For nilpotent groups we conjecture an improvement of J. S. Ellenberg’s results on the diameters of the upper unitriangular matrices over $\mathbb{Z}/p\mathbb{Z}$ , presenting a phenomenon of linear dependence of the diameter on $p$ . Moreover, the growth for nilpotent groups is conjectured to closely follow Gaussian distributions, that is, to exhibit a central limit phenomenon similar to the results of P. Diaconis for $S_{n}$ . 
+
+ Some of our conjectures are ”LLM-friendly” — they can be stated as sorting problems, which are easy to formulate for LLM, and their solutions can be given by an algorithm or by a Python code, which is easy to verify, so they can be used to test LLM’s abilities to solve research problems.
+To benchmark various methods of path-finding on Cayley graphs we create more than 10 benchmark datasets in the form of Kaggle challenges, making benchmarking easy and public to the community.
+CayleyPy works with arbitrary permutation or matrix groups, and supports a pre-defined collection of more than a hundred generators
+including puzzle groups.
+Our code for direct growth computation outperforms similar functions on the standard computer algebra system GAP/SAGE up to 1000 times both in speed and in maximum sizes of the graphs that it can handle. 
+
+ Project page:
+    https://github.com/CayleyPy/CayleyPy 
+
+ Key words and phrases:  Machine learning, reinforcement learning, Cayley graphs
+
+ Contents 
+
+ 1 Introduction 
+
+ 1.1 Context. Cayley graphs as a testbed for RL methods 
+ 1.2 Problem statements on Cayley graphs from the mathematical perspective 
+ 1.3 Main Contributions 
+
+ 2 Background and related works 
+
+ 2.1 Reminder on Cayley graphs, diameters, growth 
+ 2.2 Related works 
+
+ 3 Results Summary 
+
+ 3.1 Brief features of CayleyPy 
+ 3.2 Diameter quasi-polynomiality conjecture 
+ 3.3 Table of results: hundreds of new conjectures on Cayley graphs 
+ 3.4 Largest diameters found (and known) for $n\leq 15$ 
+ 3.5 Distribution of diameter over conjugacy classes pairs – involutions strikes 
+ 3.6 Graphical representation for any generators – pattern ”square with whiskers” 
+ 3.7 New generators with large diameter: ‘Sheveleva2‘ and ‘Koltsov3involutions‘ (directed and undirected cases) 
+ 3.8 Refinement of the Babai-like conjecture for $S_{n}$ 
+ 3.9 Bounds on the diameters of unitriangular groups 
+ 3.10 Distribution of distances in finite nilpotent groups 
+ 3.11 Benchmark Kaggle Challenges 
+ 3.12 LLM ResearchArena – CayleyBench 
+
+ 4 Case study: LX/LRX (Sigma/Tau) – transposition and the longest cycle/s, V. M. Glushkov 1968 problem, Sigma-Tau (Nijenhuis, Wilf 1975) problem 
+
+ 4.1 Definition, diameter conjecture and related works 
+ 4.2 Further results and conjectures on growth 
+
+ 5 Case study – Biologically Relevant Generators 
+
+ 5.1 Definitions and review 
+ 5.2 Growth of Reversals and Transposons on binary cosets 
+
+ 6 Case study – consecutive 4-cycles $(i,i+1,i+2,i+3)$ , use of AI 
+ References 
+
+ 1. Introduction 
+
+ Brief. 
+Deep learning methods have shown tremendous success in various fields. The goal of the CayleyPy project is to apply deep learning methods to group and graph theories providing ability to work with googol size graphs and groups, with a current focus on Cayley graphs of finite groups.
+In the first paper of the project, [ CayleyPyCube ] , we proposed a new deep learning method for decomposing a given group element into a product of generators (or, equivalently, finding a path on the Cayley graph), which significantly outperforms all known analogs—in particular, the randomized Schreier–Sims algorithm implemented in the standard computer algebra system GAP/SAGE. In the second paper, [ CayleyPyRL ] , we provided the first demonstration of how these methods can be used to advance concrete open mathematical conjectures such as OEIS-A186783 . In a nutshell, the pipeline is as follows: computational experiments + observe pattern + try to prove it + iterate. 
+
+ The goal of the present paper is to demonstrate that this pipeline scales quite well for Cayley graph tasks. We analyze nearly half a hundred various Cayley/Schreier graphs, producing nearly 200 new mathematical conjectures, several new constructions and theorems. 
+
+ The other goal of the paper is to briefly present the first release of “CayleyPy”, an AI-based Python open-source library, which provides a simple interface for mathematicians to make computational experiments with Cayley graphs more efficiently than other analogs, in particular, the standard computer algebra systems GAP/SAGE. The current release supports working with arbitrary generators provided by the user, and also includes built-in support for dozens of known Cayley graphs of $S_{n},A_{n}$ and matrix groups. The focus of the release is direct growth computations by efficient versions of breadth first search algorithm,
+which outperforms GAP up to 1000 times both in speed and achievable sizes of the groups. Visualizations of Cayley graphs, random walks on them, and beam-search algorithms are also supported. The current version also provides limited support for the deep learning component, which will be polished in the next versions. The project links: 
+
+ • 
+
+ Project : https://github.com/cayleypy/cayleypy ; 
+
+ • 
+
+ Documentation : https://cayleypy.github.io/cayleypy-docs/api.html . 
+
+ 1.1. Context. Cayley graphs as a testbed for RL methods 
+
+ The narrow context is the study of Cayley graphs which are of fundamental importance for mathematics.
+The broader context: graph path-finding represents a much wider class of “planning/reinforcement learning” problems
+important in various fields. In a nutshell one needs to perform a sequence of elementary actions such that the final output achieves a
+certain goal. In the group theory setting these elementary actions are generators of the group (edges of the Cayley graph),
+in games like Go or Chess these are the “game moves”,
+in robotics these are the elementary moves of a robot manipulator,
+in LLM these are tokens generated one by one,
+in automatic theorem proving in mathematics these are arguments generated one by one, which should lead to a correct proof.
+All these problems are approached by the same technique of reinforcement learning and its variations.
+The setup of reinforcement learning is practically identical to the graph setup; one has the following dictionary:
+states corresponds to nodes of the graph, actions correspond to edges, rewards correspond to weights of edges, and thus the goal of optimizing cumulative reward
+corresponds to minimizing the path length, i.e., optimal graph path-finding. 
+
+ From that perspective, Cayley graphs represent an ideal testbed for the more general problem mentioned above, because it is extremely easy to create Cayley graphs, just by picking sets of matrices or permutations.
+There are many open research problems which successful approaches can help to resolve and thus write names
+into history of science. One can easily choose between tasks with different levels of complexity, from elementary to very difficult.
+The actions (moves) are easy to describe as matrix multiplication or as permutation applications, which work very fast on GPU and CPU, thus the training data is practically unlimited. For example, solving Rubik’s cube or other puzzles is a prototypical example
+of the Cayley graph path-finding — developing optimal solvers for $4\times 4\times 4$ Rubik’s cube and higher, as well as estimating their diameters
+(“God’s numbers”), are classical hard problems unresolved for almost half a century, representing other difficult problems on Cayley graphs. 
+
+ Moreover, the present time is characterized by growing interest in and number of applications of deep learning methods
+to mathematics: machine learning has been emerging as “a tool in theoretical science”  [ Douglas22 ] .
+In recent years, this has led to several noteworthy applications to mathematical problems:  [ Charton19 , Davies21 , Bao23 , Romera24 , Coates23 , Hayat25 , Williamson24 , Gukov24 , Kohli25 , HashemiCorominasGiacchetto25 , He24 ] .
+Seewoo Lee created a repository that collects papers in AI for mathematics, 
+Awesome AI for Math . 
+
+ 1.2. Problem statements on Cayley graphs from the mathematical perspective 
+
+ Cayley graphs are fundamental in group theory  [ Gromov93 ] , [ Tao15 ] , and have various applications: bioinformatics
+  [ Pevzner95 , Pevzner99 , Bulteau19 ] ; processor interconnection networks  [ Akers89 , Cooperman91 , Heydemann97 ] ; coding theory and cryptography  [ Wigderson06 , Zémor94 , Petit11 ] ; quantum computing  [ Kohli24 , Sarkar24 , Vidick23 , Acevedo06 , Gromada22 ] , etc. 
+
+ There are many open conjectures in the subject and making progress in their understanding is a fundamental challenge in the field. Two of these that are quite well-known, easy to formulate, wide open and most relevant to us are: 
+
+ • 
+
+ Babai-like conjecture: for any choices of generators the diameter of $S_{n}$ is $O(n^{2})$ (see, e.g.,   [ Helfgott14 ] , [ Helfgott19 ] , [ Helfgott15 ] ); 
+
+ • 
+
+ Diaconis conjecture [ Diaconis13 ] : the mixing time for random walks is $O(n^{3}\log n)$ (again for any choices of generators). 
+
+ An important characteristic of a Cayley graph $G$ is its growth 
+— the vector of sizes of spheres (or layers ) containing all elements at the same distance
+(length of the shortest path) from some fixed element $g_{0}\in G$ .
+It is easy to see that for Cayley graphs (in strict sense) growth does not depend on the choice of $g_{0}$ .
+The growth of a graph $G$ contains a lot of information on it: for example, the diameter is just the length of the growth vector minus one.
+It is suggestive to view growth as an unnormalized probability distribution over $\mathbb{N}$ , as in P. Diaconis’ works.
+Then the diameter is just the maximum of a random variable. And it is important to understand its other characteristics:
+its mean, mode, moments, etc. Ideally, the goal is to understand from what family of distributions it comes,
+and, hopefully, to observe some universality phenomena, such as the distribution approaching something known for large values of $n$ .
+For example, the Gaussian normal distribution trivially arises in the case of abelian groups,
+while in the case of $S_{n}$ with generators close to commutative — like Coxeter’s neighbor transpositions $(i,i+1)$ — the appearance of the Gaussian normal approximation has been demonstrated by P. Diaconis (in some sense
+based on classical works in statistics by Kendall, Mann, Whitney, Wilcoxon). 
+
+ So, having some elements in, say, the permutation group $S_{n}$ (or in some other group), one constructs
+the Cayley graph, and there is a set of natural questions and lines of investigation: 
+
+ • 
+
+ What group is obtained? 
+
+ • 
+
+ What is its diameter? 
+
+ • 
+
+ Growth statistical characteristics: mean, mode, moments, what distribution does it follow (or at least asymptotically as $n\to\infty$ )? 
+
+ • 
+
+ Algorithm: is there an effective/polynomial algorithm which decomposes a given element into a product of generators (optimally/sub-optimally)? 
+
+ • 
+
+ Antipodes (“super-flips”): is there an explicit description of the longest elements? 
+
+ • 
+
+ Can one explicitly describe the word-metric (i.e., number of generators in the decomposition of an element — the length of the shortest path on the Cayley graph)? 
+
+ • 
+
+ What can be said about the graph’s spectrum? 
+
+ • 
+
+ What is the mixing time? 
+
+ For the vast majority of Cayley graphs, many fundamental questions remain open and
+they represent important research problems in the field. 
+
+ On the one hand, there are theoretical barriers that limit the prospect for complete solutions of the problems outlined above.
+Finding the shortest paths on generic finite Cayley graphs is an NP-hard problem  [ EvenGoldreich81 ] (even P-space complete [ Jerrum85 ] ). And it is NP-complete for many specific group families, such as $N\times N\times N$ Rubik’s Cube groups  [ Demaine17 ] and others  [ Bulteau15 ] . Determining the diameters of generic groups is NP-hard (again  [ EvenGoldreich81 ] ). 
+
+ On the other hand, there are positive results for many generators and it is a huge and active field of research to study questions similar to the above. For example, Coxeter’s generators $(i,i+1)$ represent an extreme case where almost all of the above questions have well-known and beautiful answers, see e.g. the bubble sort algorithm which provides an optimal decomposition.
+It is not the only example and progress can be achieved in many other cases, as we aim to show. 
+
+ 1.3. Main Contributions 
+
+ The aim of the present paper is to make progress in the direction of fundamental problems described above
+(i.e. understanding of various properties of Cayley graphs)
+with the help of the new tool which we are developing: the AI-based Python open-source library CayleyPy
+which allows one to make computational experiments orders of magnitude more effectively than
+standard computer algebra systems GAP/SAGE. 
+
+ • 
+
+ We present the first release of the CayleyPy library with documentation and tutorial notebooks,
+which provides the ability for non-professionals in software engineering
+to use the power of the effective implementations and GPU computations
+for several tasks for Cayley graphs, mainly growth computations and elements decompositions (path-finding). For example, our direct growth computation outperforms similar functions in the standard computer algebra system GAP/SAGE up to 1000 times in speed and achievable sizes of the graphs. 
+
+ • 
+
+ We generate around 200 conjectures on various properties of Cayley graphs,
+which are backed up by extensive computational experiments on nearly 50 Cayley graphs.
+The conjectures are summarized in Tables  4 and  5 .
+All these generators are included in CayleyPy as named generators, and the results of hard computations are available on GitHub.
+More than 250 notebooks with computational experiments are publicly available on the Kaggle platform, where it is easy to reproduce them. 
+
+ • 
+
+ In particular, we propose the following: 
+
+ – 
+
+ We conjecture that the diameters of many $S_{n}$ -Cayley graphs are quasi-polynomials (quadratic/linear) in $n$ (i.e. several polynomials depending on $n$ modulo some $s$ ), allowing one to find them rather efficiently, which is surprising since it is NP-hard in general. Additionally, distances from identity to constructive elements
+(i.e. their ” word metric ”) are observed to be quasi-polynomials,
+and that is conjectured to be a general phenomenon. 
+
+ – 
+
+ The improvement of the L. Babai-type conjecture for $S_{n}$ . Specifically, the diameters are bounded by $n^{2}/2+4n$ 
+for standard undirected Cayley graphs of $S_{n}$ ,
+improving on the earlier conjectural $O(n^{2})$ bounds. Moreover, we present explicit families of generators for $S_{n}$ which conjecturally provide the largest (or nearly largest) diameters. They are related to involutions and follow a rather simple and beautiful pattern (that we call “square-with-whiskers”). They were found by an extensive (and in some cases exhaustive) search of the generators with maximum diameter for $n\leqslant 15$ , the outcomes of which we also present. 
+
+ – 
+
+ For nilpotent groups we conjecture an improvement of J. S. Ellenberg’s results on the diameter of upper unitriangular matrices over $\mathbb{Z}/p\mathbb{Z}$ , presenting the phenomenon of linear dependence of the diameter on $p$ . Moreover, the growth for nilpotent groups is conjectured to follow Gaussian distributions (a central limit phenomenon, similar to certain results of P. Diaconis for $S_{n}$ ). 
+
+ – 
+
+ We present a conjectural answer to the question raised by “ one of the founding fathers of Soviet cybernetics ” V. M. Glushkov in 1968, which has been much studied but not yet resolved: the diameter of the directed Cayley graph generated by the left cyclic shift and the transposition $(1,2)$ is equal to $(3n^{2}-8n+9)/4$ for odd $n$ , and to $(3n^{2}-8n+12)/4$ for even $n$ . 
+
+ • 
+
+ Some of our conjectures are “LLM-friendly” — they can be stated as sorting problems and thus are easy to formulate for LLMs. Moreover, solutions can be given by an algorithm or a Python code which is easy to verify, so they can be used to test abilities of LLMs to solve research problems. 
+
+ • 
+
+ To benchmark various methods of path-finding on Cayley graphs we create more than 10 benchmark datasets in the form of Kaggle challenges, making benchmarking easy and public to community. 
+
+ 2. Background and related works 
+
+ 2.1. Reminder on Cayley graphs, diameters, growth 
+
+ Cayley (and more general Schreier coset ) graphs represent a fundamental concept in mathematics. 
+
+ Non-technical definition. A (generalized) Cayley graph is defined by any set of vectors $V=\{v_{i}\}$ and any set of matrices $\mathcal{M}=\{M_{k}\}$ (“moves”), as follows: the nodes of the graph correspond to $v_{i}$ , and there is an edge between $i$ and $j$ if there exists a matrix $M_{k}$ from our set $\mathcal{M}$ such that $v_{i}=M_{k}v_{j}$ . 
+
+ In the strict mathematical sense, Cayley and Schreier graphs are distinguished by imposing certain conditions on $v_{i}$ and $M_{k}$ .
+While a detailed distinction is not critical for the scope of this paper, we mention the formal requirements for completeness.
+For both cases: $M_{k}$ are invertible matrices (this corresponds to the “group” part);
+the set of vectors is closed under the $M_{k}$ action, that is, $M_{k}v_{i}\in V$ for any $M_{k}$ and $v_{i}$ (i.e. ”no forbidden moves”); and the graphs are connected. Another requirement for Cayley graphs is the absence of fixed vectors for any $M_{k}$ in $V$ ,
+which implies that $V$ actually coincides with the set generated by all $M_{k}$ , i.e. with the group generated by $M_{k}$ . 
+
+ Clearly the concept is rather general and represents a more general idea of state-transition graph:
+for any system which has some set of states and transitions between them, these states can be taken as nodes,
+with edges connecting those states for which the transition exists.
+Several examples are: positions in the Go/Chess game with edges corresponding to moves between positions,
+in reinforcement learning the states correspond to graph nodes and the actions correspond to edges,
+for Rubik’s cubes and other puzzles the nodes correspond to all positions of the puzzle and the
+edges correspond to moves, in bioinformatics the gene sequences correspond to nodes while “mutations”
+define edges, etc. 
+
+ For any graph $G$ the distance between two vertices $u,v\in G$ is the length of the shortest path between $u$ and $v$ : 
+
+ $d(u,v)=\min\{n\colon u\leftrightarrow v_{1}\leftrightarrow v_{2}\leftrightarrow\ldots\leftrightarrow v_{n-1}\leftrightarrow v\}\ .$ 
+
+ Definition 1 . 
+
+ Diameter of the graph $G$ is the distance between the two most distant nodes:
+ $\mathrm{diam}(G)=\max\limits_{u,v\in G}d(u,v)$ . 
+
+ In the context of puzzles, the diameter of the corresponding state-transition graph is known as ”God’s number”.
+It represents the number of moves needed to solve the hardest configuration, i.e. the ”worst case performance”. If the graph represents a communication network, God’s number corresponds to the largest latency in the network. 
+
+ Estimating the diameters of various Cayley and other graphs is typically a difficult problem.
+It was proven to be NP-hard for general Cayley graphs [ EvenGoldreich81 ] ,
+and is very difficult to solve in particular cases. For example, it took 40 years to determine ”God’s number”
+for the standard Rubik’s cube [ Rokicki14 ] , and it is still unknown for its variations and higher versions.
+It is the subject of many deep mathematical conjectures like the L. Babai’s conjecture discussed above. 
+
+ Definition 2 . 
+
+ Growth $\gamma_{G}$ of the graph $G$ 
+is the vector of sizes of nonempty layers containing all elements at the same distance from some fixed element $v_{0}\in G$ : 
+
+ $\gamma_{G}(m)=|\{v\in G\colon d(v,v_{0})=m\}|,\quad m\in\mathbb{N}\cup\{0\},\quad v_{0}\in G.$ 
+
+ Cayley graphs (in strict mathematical sense) are highly symmetric, and growth does not depend on the choice of $v_{0}$ , thus being a natural characteristic of the graph and the group itself.
+Growth encapsulates a wealth of important information; in particular, $\mathrm{diam}(G)=\mathrm{len}(\gamma_{G})-1$ . Making progress in understanding growth for various Cayley graphs is an important research problem. 
+
+ 2.2. Related works 
+
+ There is an enormous volume of work on Cayley graphs, some notable monographs are  [ Gromov93 ] and  [ Tao15 ] .
+There are also various applications: in bioinformatics
+  [ Pevzner95 , Pevzner99 , Bulteau19 ] for estimation of the evolutionary distances; in processor interconnection networks  [ Akers89 , Cooperman91 , Heydemann97 ] 
+(as previously mentioned, there the diameter corresponds to the worst latency and one is interested in choosing the graphs with the least diameter); in coding theory and cryptography  [ Wigderson06 , Zémor94 , Petit11 ] ; in quantum computing  [ Kohli24 , Sarkar24 , Vidick23 , Acevedo06 , Gromada22 ] , etc. 
+
+ Diameters estimation. Huge interest in mathematics is attracted to the problem of the diameters estimation.
+An excellent survey [ GlukhovZubov99 ] covers many developments from 60s and up to 2000,
+providing more than 20 concrete examples of generators of permutations realizing the diameters (part of the CayleyPy collection of generators is borrowed from there).
+It also covers many Soviet school developments not well known worldwide.
+Unfortunately, this survey does not seem to be translated to English.
+The survey [ Konstantinova08 ] additionally covers some extra topics such as Hamiltonicity and special graphs of interest to molecular biologists (e.g. sorting by reversals).
+In recent years, much work has been done on Babai’s conjecture and its variations.
+This conjecture predicts in some sense that the diameters are “small”: bound by $\log^{c}(|G|)$ , where $|G|$ is the number of elements in the group, and $c$ is some universal constant.
+See, for example, [ Tao11 , Tao12 , Breuillard15 , Eberhard23 ] and
+H. Helfgott’s surveys   [ Helfgott14 , Helfgott19 , Helfgott15 ] . In addition,
+ A. Seress’s slides and S. Eberhand’s informal blog-posts ( 2023 , 2020Talk , 3random ) provide a non-technical introduction. 
+
+ Decomposing elements into products of generators (path-finding on Cayley graphs). 
+Another relevant line of research is the algorithmic problem of decomposing an element of the group into a product of generators — in other words, solving Rubik’s cube or other puzzles, or Cayley graph path-finding, or the sorting problem in computer science (all these formulations are equivalent).
+Some important milestones: 
+
+ • 
+
+ The Schreier–Sims algorithm [ Sims70 ] can in principle work for arbitrary permutation groups.
+Its improved randomized version by Donald Knuth  [ Knuth91 ] is implemented in GAP/SAGE. However, this algorithm is known to be impractical for large groups (e.g., of order $10^{4}0$ ), as the outputs ”are usually exponentially long”  [ Shamir89 ] . 
+
+ • 
+
+ It is NP-hard to optimally decompose elements for generic finite groups [ EvenGoldreich81 ] , improved to
+ P-space complete in [ Jerrum85 ] 
+
+ • 
+
+ (1998-now) Optimal decomposition is NP-complete for many concrete families of generators like Rubik’s cube  [ Demaine17 ] , pancakes   [ Bulteau15 ] , etc. 
+
+ • 
+
+ Optimal decomposition nevertheless can be achieved for groups of non extra-huge sizes: [ Korf97 ] 
+proposed the general method of “pattern databases” and provided the first demonstration of the possibility to solve the $3\times 3\times 3$ Rubik’s cube ( $4.3\times 10^{19}$ states) optimally. The solver was very slow, but it is currently improved to several cubes per second (see ” God’s algorithm ”). A big challenge is achieving optimal solution for higher group sizes like $10^{30}$ – $10^{40}$ ; hopefully, it might be resolved by machine learning which is one of the CayleyPy project goals. 
+
+ • 
+
+ Some examples of algorithms for particular generator families are known.
+ [ BafnaPevzner98 ] presented a surprising breakthrough by showing that despite usual reversal sorting being NP-complete, for signed reversals they found an optimal polynomial algorithm. This made possible effective computations of evolutionary distance in biology and stimulated many further developments (survey: [ Bulteau19 ] ).
+Classical algorithms include bubble sort – for Coxeter generators (optimal), pancake sorting algorithm (suboptimal) [ BillGatesPapadimitriou79 ] , Rubik’s cube solvers (suboptimal), etc.
+ [ Larsen03 ] proposed an algorithm for $SL_{2}(\mathbb{Z}/p\mathbb{Z})$ with complexity $O(\log(p)\log(\log p))$ , near optimal $O(\log p)$ .
+Participants of the Kaggle Challenge Santa 2023 proposed methods which can effectively solve some puzzles with sizes up to $10^{1000}$ (like Rubik’s cube $33\times 33\times 33$ ). They used a remarkable idea: first finding ”small support” elements expressed via original generators, then using these new small support generators one can, for example, run beam search just with Hamming distance as guiding heuristics. However the generality of such an approach is unclear — it is unknown and not even investigated by mathematical community, to the best our knowledge, for what permutation groups those ”small support” elements can be effectively found. It is known that a restriction on the support of even a single generator of the form $\operatorname{supp}\leq 0.63n$ implies a polynomial bound on the diameter [ Seress14 ] , see also
+ A Seress’s slides . 
+
+ After the deep learning revolution it became natural to try deep learning methods on this problem. However, systematic investigations applying deep learning across diverse families of Cayley graphs appear to have been limited prior to our project.
+Nevertheless for the specific case of $3\times 3\times 3$ Rubik’s cube there were two notable works which have demonstrated that deep learning methods can effectively solve it: the DeepCube 
+series of papers  [ McAleer19 , Agostinelli19 , Agostinelli24 , Agostinelli24q ] , and later the Efficient Cube:  [ Takano21 ] . Some others  [ TakanBrunetto17 , Johnson21 , Amrutha22 , Noever21 , Chasmai21 , Bedaywi23 , Pan21 ] proposed several approaches, but did not achieve a solution. One noteworthy idea  [ Pan21 ] is combining neural networks with the representation theory of the symmetric group — a neural net predicts the coefficients of the non-abelian Fourier transform for the distance function. The rationale is to observed sparsity (bandlimitedness) of the Fourier transform of the common distance functions on $S_{n}$   [ Swan17 ] . 
+
+ Recently [ Douglas25 ] (partially motivated by CayleyPy) proposed a novel diffussion-like approach to that problem, considered several classes of permutation and matrix groups and also demonstrated that the deep learning approach works successfully not only on Rubik’s cube, but on general Cayley graphs up to certain sizes.
+Another recent work [ Ziarko25 ] provided solution of 333 Rubik’s cube based on
+approach of latent representations. 
+
+ The recent seminal achievement from S. Gukov’s team  [ Gukov24 ] develops an effective AI-based path-finding approach for an infinite group of Andrews–Curtis moves and resolves the Akbulut–Kirby conjecture that remained open for 39 years. 
+
+ AI methods are also used for path-finding on other types of graphs, such as planning movements in obstacle-rich environments and road networks [ Leskovec22 , Yakovlev23 ] . 
+
+ 3. Results Summary 
+
+ 3.1. Brief features of CayleyPy 
+
+ 3.1.1. Main features 
+
+ CayleyPy is an AI-based open-source Python library which can work with googol size graphs,
+with the current main focus on mathematical tasks for Cayley graphs of finite groups.
+The key current goals are: using the AI approach ( [ CayleyPyCube , CayleyPyRL ] )
+to solve path-finding tasks on Cayley graphs, or in other words to decompose a given group element
+into a product of generators (solution of Rubik’s cube is an illustrative example). 
+
+ More generally one is interested in understanding various properties of Cayley graphs:
+their diameters, growth, spectrum, random walks mixing time, etc.
+CayleyPy provides a framework to handle all these tasks in a simple manner accessible to non-experts in programming,
+but utilizing the power of efficient code, algorithms and GPU accelerators.
+For graphs of not too large size (up to trillions) one can compute
+the diameter and growth effectively, for smaller sizes one can also compute the spectrum and
+generate visualizations, and so on. 
+
+ CayleyPy can work with arbitrary permutation and matrix groups, which the user defines as an input.
+Moreover, it also supports a large collection (more than a hundred) of predefined generators
+of permutation groups (including various puzzles) and matrix groups. 
+
+ The main focus of the current release is not the AI-component which will be polished in the next releases,
+but rather presenting the main features for working with the Cayley/Schreier graphs:
+defining them by arbitrary permutations or matrices (or using predefined graphs), computations of growth, diameters,
+spectrum, visualizations, random walks, etc. 
+
+ The main outcome of that stage of the project is that we were able to generate hundreds of new
+mathematical conjectures on Cayley/Schreier graphs via extensive computational experiments
+with CayleyPy. Thus, we demonstrate that effective computational tools can advance discoveries in pure mathematics. 
+
+ 3.1.2. Examples and Tutorials 
+
+ The tutorial notebook 
+provides a user-friendly introduction on how to work with CayleyPy.
+For the sake of completeness, let us present some examples on using CayleyPy based on it. An example of a simplified version of AI-based path-finding can be found in
+ notebook 
+(it will be reworked in future releases of CayleyPy). 
+
+ Let us first list the main resources of CayleyPy: 
+
+ • 
+
+ Project :
+ https://github.com/cayleypy/cayleypy 
+
+ • 
+
+ Documentation page : https://cayleypy.github.io/cayleypy-docs/api.html 
+
+ • 
+
+ Basic tutorial notebook :
+ https://www.kaggle.com/code/fedimser/cayleypy-demo 
+
+ • 
+
+ More than 250 notebooks with computational experiments using CayleyPy:
+ https://www.kaggle.com/datasets/alexandervc/ 
+ cayleypy-development-3-growth-computations/code 
+
+ Figure 1 presents an example on how to define a Cayley graph and how to compute its growth. 
+
+ Figure 1. Defining a Cayley graph with given permutations
+(one-line notation) and computations of the growth. 
+
+ Figure 2 presents an example on how to define a Cayley graph from the predefined collection,
+compute its adjacency matrix and visualize it. 
+
+ Figure 2. Defining a Cayley graph from the predefined collection (”LRX” generators), computing its adjacency matrix,
+visualization. 
+
+ Figure 3 presents an example on how to define a Schreier coset graph.
+It is not defined by the subgroup explicitly, but instead by specifying the vector whose stabilizer is the desired subgroup. We call that vector the ”central state”. The graph is constructed by applying generators first to it,
+then to the previously obtained vectors, and so on, i.e. the standard BFS ( breadth first search ) algorithm with an efficient (not so straightforward) implementation. 
+
+ Figure 3. Defining a Schreier coset graph by specifying the initial vector (”central state” – the vector whose stabilizer defines a subgroup $H$ for the factor set $G/H$ ), computing the adjacency matrix,
+visualization. 
+
+ Further features of CayleyPy: 
+
+ (1) 
+
+ A collection of predefined permutation group Cayley graphs: link . 
+
+ (2) 
+
+ Groups originating from puzzles:
+ link ,
+ link . 
+
+ (3) 
+
+ Predefined matrix groups: link . 
+
+ (4) 
+
+ Random walks: link . 
+
+ (5) 
+
+ Components for AI-based path-finding (to be improved in future releases):
+ Beamsearch , ML-models . 
+
+ 3.1.3. Benchmarks for growth computations 
+
+ CayleyPy utilizes GPU out of the box, for example,
+even on old GPU P100 it can compute growth for $S_{11}$ with Coxeter generators in 0.6 seconds,
+while GAP takes 2352 seconds, so CayleyPy is more than 1000 times faster in that example.
+Performance depends on group size and number of generators. The tables below demonstrate that for large groups starting from $S_{8}$ 
+CayleyPy is typically 10-100 times faster than GAP, even when using CPU. Moreover, it can support larger groups. Below are the results
+obtained and easily reproducible on the Kaggle cloud where we can perform computations up to $S_{13}$ .
+For $S_{14}$ , $S_{15}$ we use more powerful machines. The group $S_{14}$ requires around $40-100$ GB RAM and $4-20$ hours of computations.
+The group $S_{15}$ requires $500-1000$ GB RAM, and computations take several days. (For $S_{15}$ we mainly worked with a small number of generators like 3, while a larger number of generators (e.g. 15) may take months.) 
+
+ Tomas Rokicki and Lucas Garron’s program ”Twsearch” ( example on Kaggle )
+apparently is faster than our growth computations for CPU. However our code supports GPU out of the box, and apparently
+can achieve better timing using modern GPU.
+Also our framework seems to be more user-friendly, supports directed Cayley graphs and achieves computations for large groups like $S_{15}$ , which, apparently, is not yet achieved by Twsearch. 
+
+ CayleyPy supports several algorithms for growth computation all based on BFS ( breadth first search ), but different in internal
+data representation.
+The bfs bitmask uses bit-wise encoding with 3 bits per any state,
+and it is more memory efficient. It allows one to work with $S_{13}$ requiring only $3-8$ GB RAM. We use it for computations for $S_{13},S_{14},S_{15}$ .
+See also the notebooks: algorithm ,
+ benchmarks . 
+
+ In the tables below, the label ”(bm)” identifies uses of the ”bfs-bitmask” algorithm. 
+
+ Table 1. Growth computations. Time in seconds for CayleyPy and GAP using CPU on Kaggle cloud, 32 GB RAM.
+Different types of generators. 
+
+ LRX 
+ Coxeter 
+ Transpositions 
+ Pancake 
+ Reversals 
+
+ n 
+ GAP 
+ CayleyPy 
+ GAP 
+ CayleyPy 
+ GAP 
+ CayleyPy 
+ GAP 
+ CayleyPy 
+ GAP 
+ CayleyPy 
+
+ 6 
+ 1.97 
+ 0.02 
+ 0.01 
+ 0.038 
+ 0.03 
+ 0.02 
+ 0.01 
+ 0.02 
+ 0.04 
+ 0.02 
+
+ 7 
+ 2.04 
+ 0.03 
+ 0.12 
+ 0.052 
+ 0.34 
+ 0.03 
+ 0.08 
+ 0.02 
+ 0.41 
+ 0.05 
+
+ 8 
+ 2.66 
+ 0.05 
+ 1.32 
+ 0.079 
+ 3.92 
+ 0.09 
+ 0.80 
+ 0.04 
+ 4.24 
+ 0.1 
+
+ 9 
+ 8.75 
+ 0.16 
+ 13.99 
+ 0.293 
+ 52.98 
+ 1.03 
+ 8.90 
+ 0.26 
+ 54.45 
+ 1.089 
+
+ 10 
+ 75.72 
+ 1.24 
+ 172.38 
+ 3.54 
+ 737.42 
+ 14.14 
+ 112.37 
+ 3.77 
+ 762.54 
+ 14.8 
+
+ 11 
+ 884 
+ 22.5 
+ 2352 
+ 41 
+ 10891 
+ 296 
+ 1559 
+ 72 
+ 11138 
+ 354 
+
+ 12 
+ 12024 
+ 658 
+ 34470 
+ 706 
+ - 
+ 3331(bm) 
+ 35387 
+ 4923 
+ - 
+ 26657 
+
+ 13 
+ - 
+ 2670(bm) 
+ - 
+ 7308(bm) 
+ - 
+ ¿12h 
+ - 
+ 17694(bm) 
+ - 
+ ¿12h 
+
+ Table 2. CayleyPy growth computations on different hardware. Time in seconds: CPU (32G), GPU (16G), and advanced CPU (330G), on Kaggle cloud. Coxeter generators. 
+
+ Coxeter CayleyPy 
+
+ n 
+ CPU 
+ GPU T4 
+ GPU P100 
+ CPU (at TPU v3-8) 
+
+ 4 
+ 0.013 
+ 0.013 
+ 0.014 
+ 0.010 
+
+ 5 
+ 0.029 
+ 0.026 
+ 0.026 
+ 0.022 
+
+ 6 
+ 0.038 
+ 0.043 
+ 0.043 
+ 0.037 
+
+ 7 
+ 0.052 
+ 0.068 
+ 0.067 
+ 0.067 
+
+ 8 
+ 0.079 
+ 0.151 
+ 0.138 
+ 0.087 
+
+ 9 
+ 0.293 
+ 0.110 
+ 0.110 
+ 0.140 
+
+ 10 
+ 3.539 
+ 0.199 
+ 0.154 
+ 0.641 
+
+ 11 
+ 41/41(bm) 
+ 1.085 
+ 0.601 
+ 10.8/12(bm) 
+
+ 12 
+ 705/512(bm) 
+ 214(bm) 
+ 207(bm) 
+ 187/151(bm) 
+
+ 13 
+ 7308(bm) 
+ 3004(bm) 
+ 2867(bm) 
+ 2613/2180(bm) 
+
+ Notebooks:
+GAP testing has been performed in this notebook . CayleyPy: Coxeter ,
+ other generators ,
+ bfs bitmask algorithm . 
+
+ 3.1.4. Benchmarks for AI path-finding 
+
+ The main focus of the present release is not the AI-component,
+but for the sake of completeness let us reproduce the comparison with GAP
+from our previous paper [ CayleyPyRL ] . AI methods easily outperform GAP, and in particular produce the optimal solution
+even for graph sizes where GAP fails to find any solutions at all. We were also able to find non-optimal solutions beyond $S_{100}$ 
+for these particular generators, which corresponds to graphs of more than googol size that are far beyond GAP’s capabilities. 
+
+ $n$ 
+ GAP length 
+ $\frac{n(n-1)}{2}$ 
+ DD length 
+
+ 9 
+ 41 
+ 36 
+ 36 
+
+ 10 
+ 51 
+ 45 
+ 45 
+
+ 11 
+ 65 
+ 55 
+ 55 
+
+ 12 
+ 78 
+ 66 
+ 66 
+
+ 13 
+ 99 
+ 78 
+ 78 
+
+ 14 
+ 111 
+ 91 
+ 91 
+
+ 15 
+ 268 
+ 105 
+ 105 
+
+ 16 
+ 2454 
+ 120 
+ 120 
+
+ 17 
+ 380 
+ 136 
+ 136 
+
+ 18 
+ 20441 
+ 153 
+ 153 
+
+ 19 
+ 3187 
+ 171 
+ 171 
+
+ 20 
+ 217944 
+ 190 
+ 190 
+
+ 21 
+ - 
+ 210 
+ 210 
+
+ Table 3. Comparison of GAP and diffusion distance (DD) method for the conjecturally longest element of LRX Cayley graph for $S_{n}$ with expected length $n(n-1)/2$ . 
+
+ For $S_{20}$ , the GAP timing is 41min 18s, while our methods can find results much faster.
+For example, the diffusion distance method with a simple neural network requires only 3m 48s of calculations on GPU P100 ( notebook version 423 ). The GAP benchmarks have been performed here . 
+
+ 3.2. Diameter quasi-polynomiality conjecture 
+
+ Having discussed the main features of our library CayleyPy, let us now turn to our main mathematical results. We start with the following definition. A function
+ $f\colon\mathbb{N}\to\mathbb{N}$ 
+is a quasi-polynomial if there exist polynomials
+ $p_{0},\dots,p_{s-1}$ 
+such that 
+
+ $f(n)=p_{i}(n)\quad\text{when }i\equiv n\pmod{s}.$ 
+
+ The polynomials $p_{i}$ are called the constituents of $f$ . 
+
+ The following conjecture generalizes results of extensive computations we performed (see the next section): 
+
+ Conjecture 1 . 
+
+ (Extremely optimistic). For any generators of $S_{n}$ (or $A_{n}$ ) which can be constructed by an algorithm
+with say polynomial complexity in $n$ 
+(e.g. a Python function which takes as input $n$ and outputs generators in time polynomial in $n$ ) the diameter of the Cayley graph
+will be given by some quadratic or linear quasi-polynomial in $n$ (at least for $n$ large enough). Even more optimistically, the leading terms of all constituents coincide. 
+
+ Experimentally we see an even more general phenomenon: not only the distance to the longest element (i.e. the diameter) is quasi-polynomial, but also the distance to many other elements. Thus, it is tempting to propose the following: 
+
+ Conjecture 2 . 
+
+ (Extremely optimistic). For any generators of $S_{n}$ (or $A_{n}$ ) and additionally elements $g_{n}\in S_{n}$ (or $A_{n}$ ) which can be constructed by an algorithm with say polynomial complexity in $n$ 
+(e.g. a Python function which takes as input $n$ and outputs generators jointly with elements $g_{n}$ in time polynomial in $n$ )
+the distance from identity to $g_{n}$ (i.e. ” word metric ” of $g_{n}$ )
+will be given by some quadratic or linear quasi-polynomial in $n$ , at least for $n$ large enough. Even more optimistically, the leading terms
+of all constituents coincide. 
+
+ The two conjectures do not seem to imply each other in general, however in practice we often see that the longest elements
+(”antipodes”, ”superflips”) can be often described quite effectively. In such cases the second conjecture implies the first one. 
+
+ Generalizations to other groups are also plausible, e.g. to Coxeter’s groups and the generalized symmetric group (examples will be given below). Even for matrix groups one may hope to have a similar quadratic/linear quasi-polynomial dependence on $n$ (i.e. on the ”rank”).
+And similarly for Schreier coset graphs, for example $S_{n}/(S_{\lfloor n/\ell\rfloor}\times S_{n-\lfloor n/\ell\rfloor})$ (i.e. ”Grassmanians over the field with one element”),
+and other similar cosets like flags over $F_{1}$ . However, in that case we typically choose some node and compute the most distant node to it (not exactly the diameter), and in contrast to a Cayley graph that distance (”God’s number” in puzzle’s terminology) can depend on the choice of the node. We expect quasi-polynomiality for all choices of the starting node.
+Another direction of generalization is weighted Cayley graphs, in particular
+circular Cayley graphs, i.e. permutations factorized by cyclic shifts
+(see e.g. [ Alon25circular ] ), which represent weighted Cayley graphs with weights of cyclic shifts set to zero. 
+
+ If the conjecture (or any of its weaker versions) is indeed true, it would be quite surprising,
+because computing the diameter is known to be NP-hard [ EvenGoldreich81 ] in general,
+and extremely hard in many particular cases, like for example the Rubik’s cube where it took 40 years to achieve it
+ [ Rokicki14 ] . Nevertheless, there seems to be no immediate contradiction since
+determining the actual quasi-polynomials and the modulo $s$ might be NP-hard. But from a practical side it opens a rather effective way to compute diameters –
+one needs to compute diameters for some values of $n$ and then just try to fit a quasi-polynomial.
+Computations up to $n\leq 15$ are often achievable by e.g. effective implementations of brute force BFS (breadth first search)
+algorithms such as those provided in CayleyPy (for cosets above we can even compute up to $n\leq 42$ ).
+Further sizes are hard to access by direct methods, however there are ways around this discussed below. 
+
+ Taking into account the amount of examples confirming the conjecture, it is natural to believe that
+it is true in one or another way. It might be that one needs to restrict the class of generators.
+An example quite interesting to us is to consider three (or more) generators which are involutions
+and which come from some natural construction for all $n$ (like many examples in the present text) – will the
+conjecture be true in this case? 
+
+ All known to us examples of the explicitly computed diameters are indeed quasi-polynomial,
+although they may be written in a slightly different way in the literature, e.g. in terms of rounding functions floor or ceil which are just particular simple cases of quasi-polynomials. In our analysis we observe more complicated examples with the modulo $s$ equal to e.g. 4, 6, or 8. 
+
+ Examples (known) . For Coxeter generators ( $(i,i+1),1\leq i [ vanZuylen16 ] , which is $n^{2}/4$ for even $n$ , and $(n^{2}-1)/4$ for odd $n$ , i.e. quasi-polynomial with modulo
+2. (A similar (but very recent [ Alon25circular ] ) circular version gives $\left\lfloor\tfrac{(n-1)^{2}}{4}\right\rfloor$ ).
+For all transpositions $(i,j)$ the diameter is $n-1$ , while for transpositions of the form $(1,i)$ (star graph) it is
+ $\left\lfloor\tfrac{3(n-1)}{2}\right\rfloor$ , which is $3(n-1)/2$ for odd $n$ , and $(3n-2)/2$ for even – a linear quasi-polynomial. 
+
+ Examples (conjectural) . Consider the LRX generators: $L$ – left cyclic shift, $R$ – right cyclic shift, $X=(1,2)$ . The diameter is conjectured to be $n(n-1)/2$ ( OEIS-A186783 ), strong support for this is presented in our previous work [ CayleyPyRL ] .
+The LX case with only two of these generators ( $L$ and $X$ ) has been first considered by V.M.Glushkov [ Glushkov68 ] 
+and studied by his school (survey: [ GlukhovZubov99 ] pages 18-21).
+Our conjecture is that the diameter is $(3n^{2}-8n+9)/4$ for $n$ odd, and $(3n^{2}-8n+12)/4$ for $n$ even, discussed below in detail. 
+
+ Consider consecutive 4-cycles: $(i,i+1,i+2,i+3),i\leq 1\leq n-3$ , and their action on the coset $S_{n}/(S_{\lfloor n/2\rfloor}\times S_{n-\lfloor n/2\rfloor})$ which is just the action on binary vectors with 0 and 1 having $\lfloor n/2\rfloor$ zeros. Choose the vector with first $\lfloor n/2\rfloor$ zeros
+as the starting vector and compute the most distant element with respect to that initial vector (it is not exactly the diameter
+in general, but its analog depending on choice of initial node, and can be called ”God’s number” like in puzzles).
+We expect that for $n\geq 12$ the God’s number is given by quasi-polynomials modulo 6: $n^{2}/12+1,n\equiv 0\mod 6$ , $(n^{2}+4n-5)/12,n\equiv 1\mod 6$ , etc. 
+
+ 3.3. Table of results: hundreds of new conjectures on Cayley graphs 
+
+ We conducted extensive computations of growth for a large number of Cayley and Schreier coset graphs, up to $n\leq 15$ and $n\leq 42$ respectively.
+The obtained results and conjectures are summarized in the tables discussed below, which also include results known in the literature. 
+
+ We analyzed not only diameters but other growth characteristics as a probability distribution – mean, mode, variance,
+skewness, kurtosis, and also tried to fit the distribution by some known shape like Gaussian or Gumbel. We also looked for antipodes (longest elements, or super-flips) and explored the spectra of the Cayley graphs. In some cases we observe that growth by itself might
+have a closed analytical formula – given by Stirling or Fibonacci numbers, or e.g. coinciding with
+some known sequence such as OEIS-A367270 (”Growth/F-la” column of the table).
+For diameters in most (but not all) cases we were able to fit the data by quasi-polynomials, while for some cases, apparently, the
+available data is not enough. But for mean diameters and other characteristics of growth
+the formulas are not quasi-polynomials in general, for example in the literature there are results of the form $n-\log(n)$ for mean diameters. Nevertheless we expect that our numerical fits for the data provide approximations
+to the leading terms of these characteristics. They are obtained as a fit for small values of $n$ and can be
+considered as conjectures for large values. 
+
+ Notation used in the table: 
+
+ (1) 
+
+ ◆– conjecture obtained by CayleyPy project, ◆ – proved by CayleyPy 
+
+ (2) 
+
+ $+$ – information is known and can be found in the main text (too big to fit into table) 
+
+ (3) 
+
+ $*$ – conjecture from the literature 
+
+ (4) 
+
+ ? – no information, neither the literature nor our experiments suggest a clear pattern 
+
+ (5) 
+
+ notation like $1|2$ indicates 1 for even $n$ and $2$ for odd 
+
+ (6) 
+
+ $+I$ – some quasi-polynomial typically of zero degree 
+
+ (7) 
+
+ ”Group” – information on the generated group; just ’ $+$ ’ means information is known but does not fit into the table 
+
+ (8) 
+
+ ”Growth/PDF” – what continuous distribution fits growth for large $n$ (Gaussian, or Gumbel, etc) 
+
+ (9) 
+
+ ”Growth/F-la” – explicit formulas for the growth 
+
+ (10) 
+
+ ”Antipode” – information on longest elements, i.e. if there is an explicit description or
+if the number is known (and simple to fit into table) we indicate it, or simply write ’ $+$ ’ 
+
+ (11) 
+
+ ”Algorithm” –
+is there a known algorithm to decompose an element into a product of these generators.
+The superscript $O$ indicates that an optimal algorithm is known, notation like $NP/2$ means
+that the optimal decomposition was proven to be NP-hard, but there are polynomial approximations up to a factor of 2. 
+
+ (12) 
+
+ ”Metric” – is there an explicit expression for the word metric for given generators, for example for Coxeter generators
+it is the number of inversions. 
+
+ (13) 
+
+ ”Spectrum” – information on the spectrum. We use labels ”Int” for integer spectrum, ”Wig” for spectrum approaching a Wigner semi-circle law for large $n$ ,
+”Uni” for an almost uniform spectrum. 
+
+ Generators naming. The names of the generators either correspond to their naming in CayleyPy library ( link ),
+or can be hopefully be easily guessed e.g. $(i,i+1,i+2)$ denotes generators consisting of consecutive 3-cycles sending $i\to i+1\to i+2\to i$ , for $i 
+
+ (1) 
+
+ ” Coxeter ” - standard Coxeter generators of $S_{n}$ , i.e. neighbor transpositions $(i,i+1)$ 
+
+ (2) 
+
+ ” Cyclic Coxeter ” - add cyclicity: add $(1,n)$ generator to Coxeter’s ones (studied in [ Jerrum85 ] , and see references in [ Alon25circular ] ) 
+
+ (3) 
+
+ ” LX / LRX ” - here ”L” is left cyclic shift, ”R” - right cyclic shift, ”X” transposition of the first two elements,
+studied a lot: starting at least from V.M.Glushkov paper 1968 (see section 4 ). 
+
+ (4) 
+
+ ” LARX ” - X is again transposition of the first two elements, but cyclic shifts here are NOT maximal, shifting positions from the second to the last (first position is stable). Acronym from ”left Almost right and X”.
+Respectively LARX+I - adding inverse to the cycle, i.e. right shift. 
+
+ (5) 
+
+ ”LSL” - Long and Sub-Long cycles, i.e. full cyclic shift and cyclic shift rotating only positions from the second to the last keeping first one stable. Respectively LSL+I - adding inverses 
+
+ (6) 
+
+ ” 3-cyc ” - all 3-cycles 
+
+ (7) 
+
+ ” (0ij) ” - 3-cycles having form (0ij) 
+
+ (8) 
+
+ ” (i,i+1,i+2) ” -
+consecutive 3-cycles sending $i\to i+1\to i+2\to i$ , for $i consecutive_k_cycles 
+
+ (9) 
+
+ ”(i,i+1,i+2)C” - consecutive 3-cycles with cyclically wrapped across ”n”, that means include
+cycles (n-1,n,1), (n,1,2), similar ”(i,i+1,i+2,i+3)C” ,”(i,i+1,i+2,i+3,i+4)C” - 4-cycles, 5-cycles, etc.
+all supported in CayleyPy by the same function:
+ wrapped_k_cycles , ”I” at the end means inverses are added 
+
+ (10) 
+
+ ” Pref.cyc ” - prefix cycles i.e. $(1,2,...,i),1 
+
+ (11) 
+
+ ” Down.cyc ” - downcycles: $(i,i+1,...,j),i 
+
+ (12) 
+
+ ”Inc.3cyc”, ”Inc.4cyc”…
+supported in CayleyPy: increasing cycles $(i_{1},i_{2},...,i_{k}),i_{1} increasing_k_cycles 
+
+ (13) 
+
+ Pancake - prefix (pancake) sorting generators [ BillGatesPapadimitriou79 ] 
+
+ (14) 
+
+ ” Transposons ”,
+” Reversals ”,” signed Reversals ”
+biologically motivated generators described in: 5 
+
+ (15) 
+
+ ” RapaportM1 ”,
+” RapaportM2 ” - generators from [ RapaportStrasser59 ] , see also [ GlukhovZubov99 ] 
+
+ (16) 
+
+ ” 3Pancake S1,S2,…S7 ” -
+cubic Pancake graphs considered by Bass and Sudborough  [ BassSudborough03 ] , and ”S7” in [ Son22 ] . 
+
+ (17) 
+
+ ” Globes ”
+- introduced in Kaggle Santa 2023 challenge see e.g. ” notebook ”,
+similar to ”Masterball” puzzle, but not exactly it. 
+
+ Table 4. Summary of properties of Cayley graphs 
+
+ Gene- 
+
+ Gro- 
+
+ Dia- 
+
+ Growth 
+
+ Anti- 
+
+ Algo- 
+
+ Met- 
+
+ Spec- 
+
+ Mixing 
+
+ rators 
+
+ up 
+
+ meter 
+
+ PDF 
+
+ F-la 
+
+ Mean 
+
+ Mode 
+
+ Var 
+
+ Skew 
+
+ Kurt 
+
+ podes 
+
+ rithm 
+
+ ric 
+
+ trum 
+
+ Time 
+
+ Coxeter 
+
+ $S_{n}$ 
+
+ $\frac{n(n-1)}{2}$ 
+
+ Gauss 
+
+ + 
+
+ $\frac{n(n-1)}{4}$ 
+
+ $\frac{n(n-1)}{4}$ 
+
+ $+$ 
+
+ $\to 0$ 
+
+ $\to 0$ 
+
+ 1 
+
+ Bubble 
+
+ $+$ 
+
+ ? 
+
+ ? 
+
+ Cyclic Coxeter 
+
+ $S_{n}$ 
+
+ $\left\lfloor\tfrac{n^{2}}{4}\right\rfloor$ 
+
+ Gauss◆ 
+
+ ? 
+
+ $0.17(n^{2}-n+1)$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ $\to 0$ ◆ 
+
+ $\to 0$ ◆ 
+
+ 1 $|$ 2◆ 
+
+ ? 
+
+ + 
+
+ Wig◆ 
+
+ ? 
+
+ LRX 
+
+ $S_{n}$ 
+
+ $\frac{n(n-1)}{2}*$ 
+
+ Gumbel◆ 
+
+ ? 
+
+ $\approx 0.38n^{2}-n$ ◆ 
+
+ $\approx 0.39n^{2}-n$ ◆ 
+
+ ? 
+
+ $\to-0.7$ ◆ 
+
+ $\to 3.3$ ◆ 
+
+ ◆ 
+
+ ◆ 
+
+ ? 
+
+ Uni◆ 
+
+ $>n^{3}$ ◆ 
+
+ LX-Glushkov 
+
+ $S_{n}$ 
+
+ $\frac{3n^{2}-8n+9|12}{4}$ ◆ 
+
+ Gumbel◆ 
+
+ Fib /? 
+
+ $\approx 0.57n^{2}-2n$ ◆ 
+
+ $\approx 0.57n^{2}-1.6n$ ◆ 
+
+ ? 
+
+ $\to-0.7$ ◆ 
+
+ $\to 0.5$ ◆ 
+
+ * 
+
+ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ LARX 
+
+ $S_{n}$ 
+
+ $\frac{n^{2}-2|5}{2}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $0.4n^{2}-0.7n$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ +◆ $|$ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ LARX+I 
+
+ $S_{n}$ 
+
+ $\frac{n(n+6)-12|19}{4}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx\frac{n(n+1)}{4}$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ LSL 
+
+ $S_{n}$ 
+
+ $\tfrac{n(n-3)}{2}+3$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.4n^{2}-1.5n$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ LSL+I 
+
+ $S_{n}$ 
+
+ $\tfrac{n(n+4)}{4}-3|\frac{17}{4}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.2n^{2}$ 
+
+ $\approx 0.2n^{2}$ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3-cyc 
+
+ $A_{n}$ 
+
+ $\left\lfloor\tfrac{n}{2}\right\rfloor$ 
+
+ ? 
+
+ $+-$ 
+
+ $\approx D-0.5|1$ ◆ 
+
+ $D-0|1$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+$ 
+
+ $+$ 
+
+ $+$ 
+
+ Int 
+
+ ? 
+
+ (0ij) 
+
+ $A_{n}$ 
+
+ $\left\lfloor\tfrac{3(n-1)}{4}\right\rfloor$ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.55n$ ◆ 
+
+ $\approx Mean$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (01i) 
+
+ $A_{n}$ 
+
+ $\tfrac{3n-5}{2}+\tfrac{i^{n}+(-i)^{n}}{4}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx n-2$ ◆ 
+
+ $n-1$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (01i)I 
+
+ $A_{n}$ 
+
+ $\left\lfloor\tfrac{3n-6}{2}\right\rfloor$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx n+1.25\ln n+...$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ◆ 
+
+ ◆ 
+
+ ◆ 
+
+ ◆ 
+
+ ◆ O 
+
+ ◆ 
+
+ Int ◆ 
+
+ nlog(n)◆ 
+
+ (i,i+1,i+2) 
+
+ $A_{n}$ 
+
+ $\left\lfloor\tfrac{n^{2}+1}{4}\right\rfloor$ ◆ 
+
+ Gauss◆ 
+
+ ? 
+
+ $\approx D/2$ ◆ 
+
+ $\approx D/2$ ◆ 
+
+ $\approx\tfrac{n^{3}}{100}$ 
+
+ $\to 0$ ◆ 
+
+ $\to 0$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i,i+1,i+2)I 
+
+ $A_{n}$ 
+
+ $\left\lfloor\tfrac{n(n-1)}{4}\right\rfloor$ ◆ 
+
+ Gauss◆ 
+
+ ? 
+
+ $\approx D/2$ ◆ 
+
+ $\approx D/2$ ◆ 
+
+ $\approx\tfrac{n^{3}}{100}$ ◆ 
+
+ $\to 0$ ◆ 
+
+ $\to 0$ ◆ 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i…i+3) 
+
+ $S_{n}$ 
+
+ $\approx 0.3n^{2}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.16n^{2}$ ◆ 
+
+ $\approx 0.15n^{2}$ ◆ 
+
+ ? 
+
+ $\approx 0$ ◆ 
+
+ $\approx 0$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i…i+3)I 
+
+ $S_{n}$ 
+
+ $(n(n-1)+1|1|4)/6$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.036n^{2}$ ◆ 
+
+ $\approx 0.045n^{2}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i,i+1,i+2)C 
+
+ $A_{n}$ 
+
+ $\approx\tfrac{n(n+2)}{8}+I$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.085n^{2}$ ◆ 
+
+ $\approx 0.065n^{2}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i,i+1,i+2)CI 
+
+ $A_{n}$ 
+
+ $\left\lfloor\tfrac{n^{2}}{8}\right\rfloor$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.08n^{2}$ ◆ 
+
+ $\approx 0.086n^{2}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i…i+3)C 
+
+ $S_{n}$ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i…i+3)CI 
+
+ $S_{n}$ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Pref.cyc 
+
+ $S_{n}$ 
+
+ $n-1$ 
+
+ ? 
+
+ ? 
+
+ $n-1.7$ ◆ 
+
+ $n-1$ ◆ 
+
+ $\to-1.25$ ◆ 
+
+ $\to 1.55$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Pref.cyc+I 
+
+ $S_{n}$ 
+
+ $n-1$ ◆ 
+
+ ? 
+
+ ? 
+
+ $n-2$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Down.cyc 
+
+ $S_{n}$ 
+
+ $n-1$ ◆ 
+
+ ? 
+
+ Stir ling 
+
+ $\approx 0.86n$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Down.cyc+I 
+
+ $S_{n}$ 
+
+ $n-1$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.75n$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Inc.3cyc 
+
+ $A_{n}$ 
+
+ $n-1|2$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.5n$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+-$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Inc.4cyc 
+
+ $S_{n}$ 
+
+ $n-1$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.5n$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ RapaportM1 
+
+ $S_{n}$ 
+
+ $\left\lceil\tfrac{3n}{2}\right\rceil$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 1.4n$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ RapaportM2 
+
+ $S_{n}$ 
+
+ $\approx\tfrac{n^{2}+n}{2}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx\tfrac{n^{2}-3n}{2}$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ $\to-0.6$ ◆ 
+
+ $\to 0.5$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Globes n/1 
+
+ + 
+
+ $\left\lceil\tfrac{5n+12}{4}\right\rceil$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx n+1$ ◆ 
+
+ $\approx n+1$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{1}$ 
+
+ $S_{n}$ 
+
+ $\tfrac{3n(n+2)-48+I}{8}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{2}$ 
+
+ $S_{n}$ 
+
+ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{3}$ 
+
+ $S_{n}$ 
+
+ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{4}$ 
+
+ $S_{n}$ 
+
+ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{5}$ 
+
+ $S_{n}$ 
+
+ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{6}$ 
+
+ $S_{n}$ 
+
+ $\tfrac{3n(n+2)-48}{8}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{7}$ 
+
+ $S_{n}$ 
+
+ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Pancake 
+
+ $S_{n}$ 
+
+ $\approx 1.2n$ ? 
+
+ ? 
+
+ ? 
+
+ $ 
+
+ $\approx n/2$ * 
+
+ $\approx 0.2n$ ? 
+
+ ? 
+
+ ? 
+
+ $+-$ 
+
+ $NP/2?$ 
+
+ $-$ 
+
+ ? 
+
+ ? 
+
+ Reversals 
+
+ $S_{n}$ 
+
+ $n-1$ 
+
+ ? 
+
+ ? 
+
+ $\approx n/2$ 
+
+ $\approx Mean$ ? 
+
+ $\approx 0.05n$ ? 
+
+ ? 
+
+ ? 
+
+ $+$ 
+
+ $NP/1.5$ 
+
+ $-$ 
+
+ ? 
+
+ ? 
+
+ sReversals 
+
+ $B_{n}$ 
+
+ $n-1$ 
+
+ ? 
+
+ ? 
+
+ $\approx n-\tfrac{n\log n}{2}$ 
+
+ $\approx Mean$ ? 
+
+ $\approx 0.05n$ 
+
+ ? 
+
+ ? 
+
+ $+-$ 
+
+ $+$ 
+
+ $+-$ 
+
+ ? 
+
+ ? 
+
+ Transposons 
+
+ $S_{n}$ 
+
+ $\left\lceil\tfrac{n+1}{2}\right\rceil$ * 
+
+ ? 
+
+ ? 
+
+ $\Theta(n)$ 
+
+ $\Theta(n)$ 
+
+ ? 
+
+ ? 
+
+ $-$ 
+
+ $NP/1.375$ 
+
+ $-$ 
+
+ ? 
+
+ ? 
+
+ $(i,j)$ 
+
+ $S_{n}$ 
+
+ $n-1$ 
+
+ ? 
+
+ Stir ling 
+
+ $\approx n-\ln n$ 
+
+ $\approx n-\ln n$ 
+
+ $\approx\ln n$ 
+
+ $\approx\tfrac{1}{\sqrt{\ln n}}$ 
+
+ $\approx\tfrac{1}{{\ln n}}$ 
+
+ $+$ 
+
+ $+$ 
+
+ $+$ 
+
+ Int 
+
+ $n\ln n$ 
+
+ $(1,i)$ (Star) 
+
+ $S_{n}$ 
+
+ $\left\lfloor\tfrac{3(n-1)}{2}\right\rfloor$ 
+
+ ? 
+
+ ? 
+
+ $\approx n-\ln n$ 
+
+ $\approx n-\ln n$ 
+
+ $\approx\ln n$ 
+
+ $+$ 
+
+ $+$ 
+
+ $+$ 
+
+ Int 
+
+ ? 
+
+ G-star transp. 
+
+ $S_{n}$ 
+
+ $+$ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ End of table 
+
+ For the table for the Schreier coset graphs we use the same notation modulo two exceptions: 
+
+ (1) 
+
+ ”Coset” – type of the coset, currently we mainly work with ”Bin”, which is $S_{n}/(S_{\lfloor n/2\rfloor}\times S_{n-\lfloor n/2\rfloor})$ 
+(”Grassmannian over $F_{1}$ ”),
+or, in simple language, nodes are vectors with only 0,1 coordinates and with $\lfloor n/2\rfloor$ zeros 
+
+ (2) 
+
+ ”God’s number” – instead of diameter we consider the largest distance to some selected node in the graph.
+We take vectors with zeros first, then units (i.e. sorted vectors)
+as our default choice for ”Bin” for this initial state. 
+
+ Table 5. Summary of properties of Schreier graphs 
+
+ Gene- 
+
+ Co- 
+
+ God’s 
+
+ Growth 
+
+ Anti- 
+
+ Algo- 
+
+ Met- 
+
+ Spec- 
+
+ Mixing 
+
+ rators 
+
+ set 
+
+ number 
+
+ PDF 
+
+ F-la 
+
+ Mean 
+
+ Mode 
+
+ Var 
+
+ Skew 
+
+ Kurt 
+
+ podes 
+
+ rithm 
+
+ ric 
+
+ trum 
+
+ Time 
+
+ LRX 
+
+ Bin 
+
+ $\tfrac{n(3n-4)+32-2(n\%4)}{16}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.16n^{2}$ 
+
+ $\approx 0.16n^{2}$ 
+
+ ? 
+
+ $\approx-.5$ ◆ 
+
+ $\to 3$ ◆ 
+
+ $+-$ ◆ 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Pancake 
+
+ Bin 
+
+ $n-1|2$ ◆ 
+
+ ? 
+
+ $+$ ◆ 
+
+ $\approx n/2$ ◆ 
+
+ $\lfloor n/2\rfloor-I(n\%4)$ ◆ 
+
+ ? 
+
+ $\to 0$ ◆ 
+
+ $\to 0$ ◆ 
+
+ $+$ ◆ 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Transposons 
+
+ Bin 
+
+ $\left\lfloor\tfrac{n}{2}\right\rfloor$ ◆ 
+
+ Gauss◆ 
+
+ $+$ ◆ 
+
+ $n/4$ ◆ 
+
+ $(n+1)//4$ ◆ 
+
+ ? 
+
+ $\to 0$ ◆ 
+
+ $\to 0$ ◆ 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ Reversals 
+
+ Bin 
+
+ Growth coincides with transposons 
+
+ RapaportM1 
+
+ Bin 
+
+ $n-1$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx\tfrac{3n-4}{4}$ ◆ 
+
+ $\approx Mean$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ $+-$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ RapaportM2 
+
+ Bin 
+
+ $\tfrac{n(n+1)}{4}-3|4.75$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.21n$ ◆ 
+
+ $\approx$ Mean◆ 
+
+ ? 
+
+ $\approx 0.6$ ◆ 
+
+ $\approx 0$ ◆ 
+
+ $+$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i,i+1,i+2) 
+
+ Bin 
+
+ $1/8n^{2}+I(\%4)$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.06n^{2}$ ◆ 
+
+ $\approx 0.06n^{2}$ ◆ 
+
+ ? 
+
+ $\to 0$ ◆ 
+
+ $\to 0$ ◆ 
+
+ $+-$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i…i+3) 
+
+ Bin 
+
+ $n^{2}/2+I(\%6)$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.04n^{2}$ ◆ 
+
+ $\approx 0.04n^{2}$ ◆ 
+
+ ? 
+
+ $\to 0$ ◆ 
+
+ $\to 0$ ◆ 
+
+ $+-$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ (i…i+4) 
+
+ Bin 
+
+ $9/16n^{2}+I(\%8)$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\approx 0.03n^{2}$ ◆ 
+
+ $\approx 0.03n^{2}$ ◆ 
+
+ ? 
+
+ $\to 0$ ◆ 
+
+ $\to 0$ ◆ 
+
+ $+-$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{1}$ 
+
+ Bin 
+
+ $\tfrac{3n^{2}+36}{16}+I$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{2}$ 
+
+ Bin 
+
+ $\approx\tfrac{n(n-2)}{4}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{3}$ 
+
+ Bin 
+
+ $\tfrac{n(n+14)-I}{8}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{4}$ 
+
+ Bin 
+
+ $\approx\tfrac{5n^{2}}{32}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{5}$ 
+
+ Bin 
+
+ $\approx\tfrac{47n^{2}}{128}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{6}$ 
+
+ Bin 
+
+ $\tfrac{3n^{2}}{16}+I$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ 3Pancake $S_{7}$ 
+
+ Bin 
+
+ $\tfrac{5n^{2}+58n-64+I}{72}$ ◆ 
+
+ ? 
+
+ ? 
+
+ $\tfrac{}{}$ ◆ 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ ? 
+
+ End of table 
+
+ 3.4. Largest diameters found (and known) for $n\leq 15$ 
+
+ We conducted extensive search for generators producing large diameters for small $n$ , and
+remarkable patterns showed up. These will be discussed in the next section,
+here we just present the diameters and the corresponding generators,
+and organization of the experiments. But already here it is worth to highlight that all generators we found
+are related to involutions. 
+
+ To the best of our knowledge these are the largest diameters
+known so far. We consider both standard undirected and directed cases (meaning that the set of
+generators is not necessarily closed under inverses). For the latter case the same diameters up to $n\leq 7$ 
+were found in [ Egri‐NagyGebhardt16 ] (table 4), but our results extend to larger $n$ . 
+
+ Conjecture 3 . 
+
+ The diameters provided below are the largest possible or at least within say 5% from them. 
+
+ It is impossible to make an exhaustive search even for these values of $n$ ,
+so we cannot exclude the chance that large diameters exist,
+though it seems unlikely to us that they will be significantly larger
+than presented here. In any case we hope our results may stimulate further research. 
+
+ The last column of the tables represent a pattern of generators – see section 3.7 . It is surprising that most of the generators we found do not look random, but follow beautiful patterns described below. 
+
+ Maximal diameter for Cayley graph of the group $S_{n}$ (undirected graph) 
+
+ n 
+
+ Maximal diameter 
+
+ Example of a set of generators 
+
+ Pattern 
+
+ $3$ 
+
+ $3$ 
+
+ $(12)$ , $(02)$ 
+
+ Custom 
+
+ $4$ 
+
+ $6$ 
+
+ $(02)$ , $(031)$ , $(013)$ 
+
+ Koltsov3 type=1, d=1, k=0 
+
+ $5$ 
+
+ $10$ 
+
+ $(23)$ , $(04321)$ , $(01234)$ 
+
+ Koltsov3 type=1, d=1, k=1 
+
+ $6$ 
+
+ $16$ 
+
+ $(01)(23)(45)$ , $(45)$ , $(12)(34)$ 
+
+ Koltsov3 type=1, d=1, k=0 
+
+ $7$ 
+
+ $30$ 
+
+ $(23)(56)$ , $(14)(26)(35)$ , $(06)(23)(45)$ 
+
+ Koltsov3 type=2, k=1 
+
+ $8$ 
+
+ $39$ 
+
+ $(45)(67)$ , $(23)(46)(57)$ , $(07)(13)(26)$ 
+
+ Custom 
+
+ $9$ 
+
+ $52$ 
+
+ $(08)(15)(37)$ , $(012)(354)(687)$ , $(021)(345)(678)$ 
+
+ Lytkin’s triangles 
+
+ $10$ 
+
+ $77$ 
+
+ $(01)(23)(45)(68)(79)$ , $(45)(67)(89)$ , $(16)(24)(38)$ 
+
+ Koltsov3 (experimental), k=2 
+
+ $11$ 
+
+ $85$ 
+
+ $(01)(23)(45)(67)(89)$ , $(13)(24)(56)(78)(9,10)$ , $(14)(23)$ 
+
+ Koltsov3 type=2, k=1 
+
+ $12$ 
+
+ $95$ 
+
+ $(01)(23)(45)(67)(89)(10,11)$ , $(12)(35)(46)(78)(9,10)$ , $(36)(45)$ 
+
+ Koltsov3 type=2, k=3 
+
+ $13$ 
+
+ $111$ 
+
+ $(01)(35)(67)(89)(10,11)$ , $(1234)(56)(78)(9,10)(11,12)$ , $(1432)(56)(78)(9,10)(11,12)$ 
+
+ Sheveleva2, k=2 (inverse closure) 
+
+ $14$ 
+
+ $132$ 
+
+ $(01)(23)(45)(67)(89)(10,11)(12,13)$ , $(12)(34)(56)(78)(9,10)(11,12)$ , $(45)$ 
+
+ Koltsov3 type=1, d=1, k=4 
+
+ $15$ 
+
+ $148$ 
+
+ $(01)(23)(45)(67)(89)(10,11)(12,13)$ , $(12)(34)(56)(78)(9,10)(11,12)(13,14)$ , $(58)(67)$ 
+
+ Koltsov3 type=2, k=5 
+
+ Maximal diameter for Cayley graph of the group $S_{n}$ (oriented graph) 
+
+ n 
+ Maximal diameter 
+ Example of a set of generators 
+ Sheveleva2 params (n,k) 
+
+ $3$ 
+ $3$ 
+ $(01)$ , $(02)$ 
+
+ $4$ 
+ $7$ 
+ $(01)$ , $(123)$ 
+
+ $5$ 
+ $14$ 
+ $(01)(23)$ , $(0314)$ 
+
+ $6$ 
+ $18$ 
+ $(01)(23)(45)$ , $(012)(34)$ 
+
+ $7$ 
+ $34$ 
+ $(01)(23)(45)$ , $(052)(146)$ 
+
+ $8$ 
+ $44$ 
+ $(01)(23)(45)$ , $(1736)(25)$ 
+ $(8,2)$ 
+
+ $9$ 
+ $61$ 
+ $(01)(23)(45)$ , $(3647)(12)(58)$ 
+ $(9,3)$ 
+
+ $10$ 
+ $83$ 
+ $(01)(23)(45)(67)(89)$ , $(185)(237)(469)$ 
+
+ $11$ 
+ $93$ 
+ $(01)(23)(45)(67)(89)$ , $(1528)(47)(6,10)$ 
+ type 2 
+
+ $12$ 
+ $106$ 
+ $(01)(23)(45)(67)(89)$ , $(1,11,9,10)(04)(28)(36)$ 
+ $(12,4)$ 
+
+ $13$ 
+ $147$ 
+ $(01)(23)(45)(67)(89)$ , $(1,11,2,12)(34)(56)(78)(9,10)$ 
+ $(13,2)$ 
+
+ For the directed case (i.e. not inverse closed generators)
+the search has been organized as follows. For small $n=3,4$ 
+we considered several possible numbers of generators – from $2$ to $5$ , and it was observed that
+the largest diameter is observed for $2$ generators, which is not surprising
+since having fewer generators means fewer words of a given length, and hence potentially larger diameters.
+We continue the search with 2 generators for $n$ up to $13$ .
+We perform an exhaustive search up to $n\leq 9$ , and use randomized search afterwards.
+We did not search all possible pairs, but relied on the simple fact that conjugating all generators
+produces an isomorphic graph, so say the first generator can be taken as a unique representative of a conjugacy class,
+with a loop over conjugacy classes. This of course significantly reduces the search space. For the randomized search we sampled the second generator from each conjugacy class uniformly.
+To reduce the search further for $n\geq 12$ , we mostly considered conjugacy classes for the first generator
+to be involutions, and used guesses from previously observed patterns. 
+
+ Notebooks: 1 ,
+ 2 . 
+
+ 3.5. Distribution of diameter over conjugacy classes pairs – involutions strikes 
+
+ Figure 4 represents the dependence of diameters on conjugacy classes of generators,
+obtained by exhaustive search over all combinations of two generators, with the generators taken from one of the listed classes. The presented figure is for $S_{7}$ . The values in each cell represent all values of the diameters found for the corresponding pair of classes and the heatmap coloring shows the maximal diameter found. We leave the cells blank if $S_{n}$ is not generated by any pair of elements from the above classes.
+Due to symmetry we are showing only
+the relevant part of data, i.e. we do not show duplicate entries for generator choices $(g_{1},g_{2})$ and $(g_{2},g_{1})$ . 
+
+ One can see that large diameters appear when one of the classes is an involution and the other one has rather short cycles in its decomposition.
+This is natural to expect, because if longer cycles are present it means that individual generators would have higher order and allow one to create
+more words like $XX...XX$ . The more words of fixed length $k$ one has, the less the diameter can be, since possible
+words will exhaust the finite space of group elements earlier.
+So naively it is easy to expect that generators related to as small degree as possible are good candidates.
+Exhaustive search confirms it for many cases. So we propose: 
+
+ Conjecture 4 . 
+
+ The generating set with largest diameter for $S_{n}$ contains an involution (at least for infinite number of $n$ ),
+both for directed and undirected cases. 
+
+ We performed a similar exhaustive search up to $n\leq 9$ and a randomized search up to $n=12$ –
+for the pairs of generators and for both undirected and directed cases. The results are consistent with the conjecture.
+Similar heatmap plots for other $n$ can be found in the full version of the manuscript, or up to $n\leq 9$ in the notebook . 
+
+ Figure 4. Diameters of all possible Cayley graphs for $S_{7}$ generated by two permutations with/without their inverses. 
+
+ 3.6. Graphical representation for any generators – pattern ”square with whiskers” 
+
+ Here we describe a very simple visual representation of elements (e.g. generators) of permutation groups,
+and present a pattern ”square with whiskers” which corresponds to most of the largest diameters found for $n\leq 15$ . 
+
+ Step 1. Single permutation. Each permutation defines a directed graph on $n$ nodes in a natural and obvious way –
+if $p(i)=j$ let us connect $i\to j$ . (In other words, we take a permutation matrix
+and consider it as adjacency matrix of a directed graph).
+Clearly, if the permutation is an involution, then orientation of edges is unnecessary – if $i\to j$ , then $j\to i$ 
+(in matrix language – the permutation matrix is symmetric). 
+
+ Step 2. Many permutations – use colors. Consider several permutations and just use the same
+construction but with different colors to represent edges coming from different permutations. 
+
+ Thus for any sequence of permutations (generators) we constructed a directed multi-colored graph on $n$ nodes. 
+
+ The code for the visualization can be found e.g. in this
+ notebook . 
+
+ Figure 5. Three generators of $S_{12}$ represented graphically, showing the pattern ”square with whiskers”.
+Three involutions, so the edges are undirected. 
+
+ The figure 5 presents an example of this visualization
+and also presents an example of the pattern which we call ”square with whiskers” – there is one 4-cycle (square)
+and two branches going out of its corners. 
+
+ Definition 3 . 
+
+ We will say that the generators follow a ”square with whiskers” pattern if the underlying undirected graph (forgetting colors and multi-edges) is of that type – one 4-cycle (square) and two branches. 
+
+ Conjecture 5 . 
+
+ The generators with maximal (or nearly) diameter for $S_{n}$ and $A_{n}$ follow the ”square with whiskers” pattern (at least for infinite number of $n$ ). We expect that to be true for both undirected and directed Cayley graphs. 
+
+ The computations up to $n\leq 15$ described above support this conjecture. 
+
+ 3.7. New generators with large diameter: ‘Sheveleva2‘ and ‘Koltsov3involutions‘ (directed and undirected cases) 
+
+ Here we present new families of generators ”Sheveleva2” (directed case) and ”Koltsov3involutions” (standard undirected case),
+which were found by generalizing the patterns seen on the large diameters obtained for $n\leq 15$ ,
+by the participants of the CayleyPy project Anastasia Sheveleva and Ivan Koltsov. We expect these
+generators to produce the largest (or near) diameters for infinite number of $n$ . 
+
+ Figure 6. Sheveleva2 $n=8,k=3$ 
+
+ Figure 7. Sheveleva2 $n=9,k=2$ 
+
+ Figure 8. Koltsov3involutions type 1 $n=6,k=0,d=1$ 
+
+ Figure 9. Koltsov3involutions type 2 $n=7,k=2$ 
+
+ ”Sheveleva2” generators are a particular case of the ”square with whiskers” pattern described in the previous section.
+Figures 7 , 7 show examples of these patterns. There are only two generators, corresponding to two colors in the figures. One is an involution, the other one contains a single 4-cycle (”square”), multiplied by transpositions. We give formal description below, but it might be easier to read off the pattern from the picture. 
+
+ In the definition we work with permutations of $(0,...,n-1)$ , not as usually in mathematics $(1,...,n)$ . 
+
+ Definition 4 . 
+
+ The set of ”Sheveleva2” generators consists only of 2 elements, and they have two parameters $n,k$ , where $n$ is the length of permutations and $k$ corresponds to the ”position of the square”.
+One generator is always an involution (generator ”A”), the other one is a product of transpositions and of one 4-cycle
+(generator ”S” – contains a square in the graphical representation).
+They are defined by the following simple construction. One starts with the transposition (0,1) which
+will be assigned to the first generator, then the transposition (1,2) is assigned to the second one, then transposition (2,3) to the first one,
+then (3,4) to the second one, and so on sending transpositions $(i,i+1)$ to one of the two generators. This is repeated
+until one reaches the index $k$ (position of ”square”), here one creates the 4-cycle $(k-1,k,k+1,k+2)$ and assigns it to
+the current generator, then one continues what was done at the beginning: creating transpositions $(i,i+1)$ and assigning them to the first or second generator
+alternately. When we reach $n$ the process stops and generators are obtained by multiplying all permutations assigned to them. 
+
+ The set of generators ”Koltsov3involutions” consists of 3 involutions.
+We give several variations of the construction differing by the parameter ”type”.
+But the backbone of the construction is similar and simple in all cases:
+one starts with two involutions both of which are products of $(i,i+1)$ , but one is for all even $i$ ,
+whereas the other one is for odd $i$ . We will denote them as ”I”(interleaver) $=\prod_{i=0,2,4,...}(i,i+1)$ and ”K”(conjugate to interleaver) $=\prod_{i=1,3,5,...}(i,i+1)$ .
+Now we need to define the third involution ”S” (swap) which is a short product of transpositions
+that differs depending on the parameter ”type”. For type 1, ”S” is just 1 transposition,
+for type 2 it is a product of 2 transpositions. 
+
+ Definition 5 . 
+
+ The set ”Koltsov3involutions type 1” depends on two additional parameters, $k,d$ (in addition to $n$ , the length of the permutation) and
+is defined simply by involutions ”I”,”K”, and ”S”, with the latter being just the transposition $(k,k+d)$ . 
+
+ The set ”Koltsov3involutions type 2” follows the ”square with whiskers” pattern described above. 
+
+ Definition 6 . 
+
+ The set ”Koltsov3involutions type 2” depends on a single additional parameter $k$ (in addition to $n$ , the length of the permutation) and is
+defined simply by involutions ”I”,”K” described above and by taking ”S”= $(k,k+3)(k+1,k+2)$ . 
+
+ The addition of the ”S” generator to ”I”,”K” creates a ”square” in the graphical representation above. 
+
+ Figures 9 , 9 present visualisations of these generators. 
+
+ Conjecture 6 . 
+
+ Generators ”Koltsov3involutions” and ”Sheveleva2” provide maximal (or near) diameters
+for standard undirected and directed cases respectively (at least for infinite number of $n$ ). 
+
+ The computations up to $n\leq 15$ described above support this conjecture. 
+
+ 3.8. Refinement of the Babai-like conjecture for $S_{n}$ 
+
+ The Babai conjecture is a fundamental conjecture on Cayley graphs of finite simple groups.
+It states that for any simple group and any choices of the generators, the diameters
+are bounded by $log^{c}(|G|)$ , for some universal constant $c$ .
+It is still open, but there was a substantial progress e.g. by T. Tao and his collaborators:
+ [ Tao11 , Tao12 , Breuillard15 ] , and more recent works such as [ Eberhard20 , Eberhard23 , Eberhard21 ] . (S. Eberhand’s informal blog-posts
+ 2023 ,
+ 2020Talk ,
+ 3random provide a non-technical introduction). 
+
+ For $S_{n}$ and $A_{n}$ , the variant of the conjecture simply predicts that the diameter is less than $O(n^{2})$ or, in stronger variants, than $n^{2}$ . 
+
+ We propose the following refinement of that conjecture: 
+
+ Conjecture 7 . 
+
+ For any choice of the generators
+for $S_{n}$ and $A_{n}$ the diameter of
+the Cayley graph is bounded by
+ $n^{2}/2+4n$ (in the standard case when the generating set includes inverses). 
+
+ We expect variations of the conjecture to be true, but currently we are less sure about the constants in these cases: 
+
+ (1) 
+
+ $Cn^{2}/4+O(n)$ for not necessarily inverse closed generators, with some $C:3/4\leq C\leq 1$ 
+
+ (2) 
+
+ $Cn^{2}+O(n)$ for Schreier coset graph for $S_{n}/(S_{\lfloor n/2\rfloor}\times S_{n-\lfloor n/2\rfloor})$ with inverse closed generators, with some $C:1/4\leq C\leq 1/2$ , most likely surprisingly $C=1/2$ 
+
+ (3) 
+
+ $Cn^{2}+O(n)$ for ”circular permutations” ( [ Alon25circular ] , with some $C:1/4\leq C\leq 1/2$ 
+
+ The previously stated versions of the conjecture contained bounds $O(n^{2})$ or just $n^{2}$ .
+Our refinement consists in 1) reducing the quadratic coefficient and suggesting
+that it depends on whether the generators are inverse-closed or not, and on the coset structure (determining how exactly it
+it depends on the coset is an interesting question); 2) we optimistically propose that the subleading term is linear
+and in particular not more than $4n$ in the standard case. 
+
+ The conjecture that diameters of $S_{n}$ and $A_{n}$ are $O(n^{2})$ remains widely open; in fact, even a polynomial bound is not yet proven.
+Currently the best rigorous results are due to H.A.Helfgott and S. Seress [ Helfgott14 ] 
+(see also Helfgott’s surveys:   [ Helfgott14 ] , [ Helfgott19 ] , [ Helfgott15 ] ) and read: 
+
+ $\operatorname{diam}(\mathrm{Sym}(n))\;=\;\exp\!\bigl(O((\log n)^{4}\log\log n)\bigr).$ 
+
+ Heuristics. (Naive, but instructive (and fun).)
+The general Babai conjecture
+states that, for any simple group and any choice of the generators, the diameters
+are bounded by $\log^{c}(|G|)$ , for some universal constant $c$ (which is somewhat technical to our story and it may be simpler
+to think of it as $c=1$ for the moment). Typical examples of finite simple groups come from matrices over finite fields ${\mathbb{Z}}/p{\mathbb{Z}}$ . The
+number of all matrices over ${\mathbb{Z}}/p{\mathbb{Z}}$ is obviously $p^{n^{2}}$ , and taking the logarithm we get $n^{2}\log(p)$ . Thinking of $S_{n}$ as a kind of ”field with one element” version of matrices (so canceling $\log(p)$ by taking $p=1+\epsilon$ and leading term in $\epsilon$ ) we get exactly $n^{2}$ – as in the standard form of
+the conjecture. Now let us take a small detail into account: we are dealing not with all matrices but only the invertible ones,
+so the counting is: $\prod_{i}(p^{n}-p^{i})=\prod_{i}((1+\epsilon)^{n}-(1+\epsilon)^{i})$ , and by the same argument we get $n(n+1)/2$ .
+This, surprisingly, corresponds to some examples with a quite large diameter, it might be even the largest.
+So if one believes in both Babai conjecture and $O(n^{2})$ -conjecture (both widely regarded to be true),
+and in addition that they should be naturally compatible, it would be difficult to believe that the coefficient in front of
+ $n^{2}$ is $1$ . Instead, $1/2$ is a natural choice. 
+
+ Known results. To the best of our knowledge there are no examples which contradict the $n^{2}/2+4n$ limit bound on the diameter that we conjecture.
+Moreover, we performed extensive computational experiments summarized in tables 4 , 5 , with more than half a hundred generators, and again they confirm our proposals.
+We are also not aware of any proven examples with diameters larger than $n(n+1)/2$ for infinite number of $n$ .
+At the same time, our computational experiments suggest that larger diameters may be possible, and our current fit is $n^{2}/2+4n$ for reasons discussed below. 
+
+ Numerical argument. As discussed in previous sections, we have found maximal known
+diameters up to $n\leq 14$ and the generators providing them followed nice patterns, which is hardly accidental. Now making a quadratic fit and some small corrections we get a polynomial $n^{2}/2+4n-22.5$ (see figure 10 ).
+So we see a perfect match – the fit obtained from data $n\leq 14$ , and our knowledge on various examples of generators
+with known/conjectured diameters for all $n$ , both point to $n^{2}/2+Cn$ , with $C$ from $1/2$ to $4$ , so we safely take
+maximum $C=4$ (apparently it is some overestimation).
+It is worth noting that obtaining data till $n=14$ is important, as making a fit on less data (e.g. below $n=9$ ) would give different results, overestimating the leading coefficient. 
+
+ Figure 10. Maximal diameters found up to $n\leq 14$ and quadratic fit: $n^{2}/2+4n-22.5$ . 
+
+ Sanity check – our conjecture predicts a bound of 150 for $n=15$ 
+(it was obtained without $n=15$ , so this case can be used for validation),
+but we already demonstrated that
+our generators can produce a diameter of 148 , which is very close to the prediction,
+thus confirming the expectations. 
+
+ Unfortunately, for examples of directed Cayley graphs the situation is less clear – we know an example with $3n^{2}/4$ ,
+but analysis for $n\leq 14$ suggests large values around $n^{2}$ , so there is no perfect match as above. But analysis up to $n\leq 14$ 
+can overestimate the result – that is seen if we take values like $n\leq 10$ . We hope to resolve these issues in the future. 
+
+ Schreier coset graphs. Figure 11 provides similar example of God’s number for the Schreier coset graphs $S_{n}/(S_{\lfloor n/2\rfloor}\times S_{n-\lfloor n/2\rfloor})$ with generators introduced
+in the previous section (maximal result over parameter $k$ ). In simple words, these cosets can be described as constructed by applications of $S_{n}$ to a vector with $\lfloor n/2\rfloor$ zeros and $n-\lfloor n/2\rfloor$ ones (taking a sorted vector as the initial state).
+Since these graphs are smaller, we can compute up to $n\leq 32$ .
+Numerical fit suggests the bound $n^{2}/2-3.2n$ , which is surprising because these graphs are noticeably smaller
+than full Cayley graphs and it would be natural to see a decrease in the leading coefficient, moreover such a decrease is indeed
+observed in many examples typically from $n^{2}/2+O(n)$ to $n^{2}/4+O(n)$ .
+But here numerics suggest that leading coefficient is the same as for the full Cayley graph: $n^{2}/2+O(n)$ , only the linear term changes. Currently we lack a theoretical proof that such a result is indeed achievable for all $n$ . We hope to get more insights on this soon and clarify the issue. 
+
+ Figure 11. God’s numbers of Schreier coset graphs $S_{n}/(S_{\lfloor n/2\rfloor}\times S_{n-\lfloor n/2\rfloor})$ (binary strings). 
+
+ If this were true, it would suggest an interesting perspective to attack Babai-like conjectures
+via cosets like $S_{n}/(S_{\lfloor n/2\rfloor}\times S_{n-\lfloor n/2\rfloor})$ which are much smaller and typically more tractable
+than full Cayley graphs. And it might be that diameters in the full case are not much larger (only linear difference,
+not quadratic). 
+
+ 3.9. Bounds on the diameters of unitriangular groups 
+
+ J. Ellenberg in [ Ellenberg93 ] , and later jointly with J. Tymoczko [ EllenbergTymoczko2005 ] , established that the diameters of $U(n,\mathbb{Z}/p\mathbb{Z})$ , the unitriangular groups over prime fields, are within a constant factor of $np+n^{2}\log(p)$ (see also enjoyable introductions in J. Ellenberg’s blog: 1 ,
+ 2 ).
+Here the group is considered with respect to the generators $E\pm E_{i,i+1}$ (fundamental roots). Experimentally, we see that starting from large enough $m$ , the diameters of $U(n,\mathbb{Z}/m\mathbb{Z})$ are in fact linear in $m$ , see Fig.  12 . In particular, for $n=3$ and $m=8,\ldots,50$ the diameter equals $2\lfloor\frac{m}{2}\rfloor$ , while for $n=4$ and $m=12,\ldots,31$ it is $3\lfloor\frac{m}{2}\rfloor$ . 
+
+ Another natural choice of generators is elementary transvections corresponding to all positive roots, i.e. $E\pm E_{ij}$ for $i 
+
+ Conjecture 8 . 
+
+ For large enough $m$ (depending on $n$ ) the diameter of $U(n,\mathbb{Z}/m\mathbb{Z})$ is a follows: 
+
+ • 
+
+ Fundamental, undirected: $(n-1)\lfloor\frac{m}{2}\rfloor$ ; 
+
+ • 
+
+ Fundamental, oriented: $(n-1)m+O(1)$ ; 
+
+ • 
+
+ Positive, undirected: $(n-1)\lfloor\frac{m}{2}\rfloor$ ; 
+
+ • 
+
+ Positive, oriented: $(n-1)m-2$ . 
+
+ Note that the conjectural diameters in both undirected cases are equal to each other and to the diameter of $(\mathbb{Z}/m\mathbb{Z})^{n-1}$ under natural generators. Since the latter is the abelianization of $U(n,\mathbb{Z}/m\mathbb{Z})$ , one immediately gets that these values serve as a lower bound (for all $m$ ). 
+
+ Figure 12. Diameters for unitriangular groups, depending on the modulus. 
+
+ We observe experimentally that a similar phenomenon occurs for other unipotent groups, in particular, the maximal unipotent subgroups of symplectic groups. However, in the oriented case for fundamental roots the sequence, while very close to a linear, does not display a periodic deviation. 
+
+ Computational evidence also suggests the following 
+
+ Conjecture 9 . 
+
+ The diameter of $U(n,\mathbb{Z}/2\mathbb{Z})$ with respect to the fundamental root transvections is equal to the number of metacyclic groups of order $2^{n}$ ( OEIS A136184 ). 
+
+ Notebooks: UT4 ,
+ UT5etc ,
+ various groups . 
+
+ 3.10. Distribution of distances in finite nilpotent groups 
+
+ When sampling uniformly from a finite group, the distance to the identity (with respect to some fixed set of generators) can be considered as a random variable. It is easy to see that for $(\mathbb{Z}/m\mathbb{Z})^{n}$ this distribution is asymptotically normal (as $n$ grows), being the sum of independent discrete uniform random variables ( notebook ). Experimental evidence (Fig.  13 ) suggests the following generalization. 
+
+ Conjecture 10 . 
+
+ The distribution of distances in the higher-dimensional modular Heisenberg group $H_{2d+1}(\mathbb{Z}/m\mathbb{Z})$ is approximately normal. 
+
+ Figure 13. Distances distribution in higher-dimensional Heisenberg groups. 
+
+ It is unclear whether this is also the case for $U(n,\mathbb{Z}/m\mathbb{Z})$ , which poses the following research direction: under what conditions do the (suitably normalized) growth distributions of a sequence of nilpotent groups converge to a normal distribution? 
+
+ Notebooks: Abelian ,
+ various groups . 
+
+ 3.11. Benchmark Kaggle Challenges 
+
+ We create about a dozen benchmark datasets for Cayley graph path-finding methods and we frame them as Kaggle challenges.
+It provides a public and easy way to benchmark various methods, adds a gamification to benchmarks,
+and hopefully can attract more participants.
+Each challenge is devoted to a separate set of Cayley graph generators.
+The organization of challenges is rather simple. For each challenge we provide a list
+of permutations (just vectors of integers numbers, typically thousand of them) – the states which are to be solved
+(file ”test.csv”),
+and provide a set of generators (”allowed moves”) of the permutation group.
+The solution (”submission.csv” file) should consist of sequences of the names of generators
+(for each permutation in ”test.csv”),
+such that application of these generators brings the input vector to the sorted form ( $[0,1,2,3,4,5...]$ , i.e. the identity of the group).
+In other words, the task is to decompose an input permutation into a product of given generators.
+The score of the solution is the sum of the lengths of the provided solutions sequences.
+The lower the score the better.
+The Kaggle platform provides automatic support for organization of such challenges,
+and scores of all of the submitted solutions become visible on the ”leaderboard” page. All of them are evaluated by the same procedure, on the same data – which makes a fair comparison
+of different approaches possible .
+Our challenges are almost identical to the official Kaggle challenge Santa 2023 ,
+with the only difference that each challenge is devoted to a separate Cayley graph.
+All challenges are focused on real open mathematical problems,
+for some of them we hope that the final (optimal) solution is within reach,
+for the others it might be beyond the level of current technology, but still it is worth
+fixing what best results are achievable currently. 
+
+ Figure 14 presents a leaderboard of
+ one the challenges 
+devoted to solution of the Rappaport-M2 Cayley graphs. Solvers for these generators are not yet known. 
+
+ In total we created more than a dozen of Kaggle benchmark challenges with various complexity:
+ Pancake sorting ,
+ Transposons ,
+ Reversals ,
+ Glushkov problem ,
+ RapapportM2 ,
+ Rubik’s cube 444 ,
+ Professor Tetraminx ,
+ Megaminx ,
+ Christophers jewel ,
+ SuperCube from IHES ,
+ LRX-binary ,
+ LRX ,
+ LRX longest . 
+
+ Figure 14. Kaggle challenge to benchmark Cayley graph path-finding and to determine mean diameter of the Rapaport M2 generators.
+The leaderboard score is the path length, a measure of optimality (the lower the better). 
+
+ 3.12. LLM ResearchArena – CayleyBench 
+
+ Path-finding for permutation groups is exactly the sorting problem in computer science.
+Indeed the input is a vector of integers (permutation) and the goal is to bring it to the
+sorted form (i.e. vector $(0,1,2,3,4,...)$ – identity of the permutation group).
+The only restriction is that the allowed transformations are restricted to the generators of the group.
+Classical examples include: bubble sort 
+(provides an optimal algorithm for decomposition for Coxeter’s generators $(i,i+1)$ ),
+ prefix (or pancake) sorting (with a known suboptimal algorithm by [ BillGatesPapadimitriou79 ] ), etc. 
+
+ Existence of the algorithm and its complexity estimation is often the main tool to prove upper bound on the diameter - to show constructively that any element can be decomposed in certain number of generators (allowed operations). 
+
+ Clearly modern LLM would easily produce a code for bubble sorting, prefix (pancake) sorting
+and other standard algorithms, which are existing the literature. 
+
+ But the question is – can LLM invent algorithms for the cases not described in the literature ?
+I.e. we take some generators of $S_{n}$ and the task is to produce a code which would perform sorting
+using only these allowed transformations.
+The output is a code and it is easy to verify it and estimate number of operations required.
+If LLM would be able to invent new algorithms not known in the literature – that would be
+a solution for open mathematical problems some of them open for dozens of years -
+for example like V.M. Glushkov’s problem on LX generators goes back to 1968. 
+
+ Unfortunately our current experiments show unsatisfactory results.
+Out of the box results for all standard LLM which we tried
+are unsatisfactory - LLM fail to produce just correct code for any cases we tried, outside well-known.
+Even small modification for known generators are not solved by LLM. 
+
+ To summarize. The task to produce a sorting algorithm with restriction to given permutations generators is
+a natural framework to test LLM’s abilities to solve research problems: 
+
+ (1) 
+
+ Tasks are easy to formulate 
+
+ (2) 
+
+ Answer (code) is easy to verify 
+
+ (3) 
+
+ There are plenty tasks of that kind and generation of more tasks is not a problem 
+
+ (4) 
+
+ Tasks solutions would advance mathematical research and resolve problems some open for dozens years 
+
+ (5) 
+
+ Vice versa mathematical results on estimation of diameters, mean diameters provides quality control
+for the algorithmic outputs of LLM 
+
+ We expect that many of such sorting problems are within reach for modern AI-based technologies.
+CayleyPy supports more than half hundred different generators and provides their analysis for them,
+we plan to combine it with LLM in future releases. 
+
+ 4. Case study: LX/LRX (Sigma/Tau) – transposition and the longest cycle/s, V. M. Glushkov 1968 problem, Sigma-Tau (Nijenhuis, Wilf 1975) problem 
+
+ 4.1. Definition, diameter conjecture and related works 
+
+ Definition and background. 
+One of the simplest families of generators of $S_{n}$ consists of just two elements – a transposition (e.g. $(1,2)$ )
+and the longest cycle (cyclic shift, e.g. the left cyclic shift $L=(1,2,3,...)$ ). One can also add the right cyclic shift
+and get a set of inverse closed generators. We will denote these by ”LX” (respectively ”LRX” when the right shift is included), following
+ OEIS-A186783 which presents a conjecture that the diameter for LRX generators
+is $n(n-1)/2$ . This conjecture is still open, currently best upper/lower bounds and further results were proposed in [ CayleyPyRL ] .
+The ”LX” case has an even longer history. It appeared in influential work by
+” one of the founding fathers of Soviet cybernetics ” V. M. Glushkov in 1968 [ Glushkov68 ] , who obtained the first non-trivial bound $2n^{2}$ on the diameter.
+(He considered such problems from the viewpoint of his theory of ”efficiency of micro-programs”, basically aiming to find such generators
+which produce all possible states in the least number of operations, so in a sense he was interested in generators with minimal diameter, with the constraint of fixing the number of generators and producing all the states). The question has been studied a lot
+(survey: [ GlukhovZubov99 ] pages 18-21), however it seems the precise diameter has not yet been determined. Here we present a conjectural answer: 
+
+ Conjecture 11 . 
+
+ The ”LX” diameter is $(3n^{2}-8n+9)/4$ for $n$ odd, and $(3n^{2}-8n+12)/4$ for $n$ even ( OEIS-A039745 ). 
+
+ The conjecture is a demonstration of our ”diameter is quasi-polynomial” conjectural principle.
+By efficient algorithms of CayleyPy we computed full growth and diameters up to $n\leq 15$ , then fitted them as polynomials.
+A beautiful fact is that leading terms in growth (not diameters) precisely coincide with Fibonacci numbers (the reason is simple: …).
+The leading term for diameter $3n^{2}/4$ has been known before (survey: [ GlukhovZubov99 ] , add: Pogorelov, Zubov)
+and is consistent with OEIS-A048200 ( [ KuppiliChitturi20 ] ) which conjectures length of NOT the longest
+element, but expected close to longest i.e. just the full flip: first exchanges with last, second with next-to-last, etc….
+The examples of the longest elements for small $n$ : OEIS-A378881 ,
+the conjectural formula for them: OEIS-A186144 , (one for even, two for odd, $n>4$ ). 
+
+ LX (Sigma-Tau 1975) hamiltonian path problem (resolved) .
+Not exactly in the present scope, but worth mentioning: there was a long-standing problem resolved positively recently [ SawadaWilliams19 ] of whether the directed graph generated by L and X (also denoted Sigma and Tau)
+has a hamiltonian path. D.Knuth assigned to that problem complexity 48 out of 50, it was first articulated in
+ [ NijenhuisWilf75 ] . 
+
+ Circular permutations (LRX and [ Alon25circular ] ) .
+Let us remark that it is important in bioinformatics to consider circular genomes (bacterial or mitochondrial), that is, to consider permutations up to cyclic circular shifts. It is also interesting in mathematics, and
+from the general perspective it can be rephrased as follows:
+add generators $L,R$ to any original set of generators, construct a new Cayley graph and set the weights for $L,R$ equal to zero.
+Distances on that new graph exactly represent the circular variant of the original graph.
+For example, in the case of the LRX graph, one can observe that we have $L^{i}XR^{i}=(i,i+1)$ , and thus the LRX graph with L,R weights
+set to zero corresponds to circular permutations generated by $(i,i+1)$ . This was the subject of recent study [ Alon25circular ] ,
+where the diameter has been established. By the argument above it gives the lower bound for the diameter of the LRX graph,
+which is the same as obtained in [ CayleyPyRL ] (and vice versa – [ CayleyPyRL ] gives a lower bound for the case studied in [ Alon25circular ] ). 
+
+ 4.2. Further results and conjectures on growth 
+
+ Diameters are not the only interesting features of Cayley graphs, more generally understanding of growth itself is also important.
+Here we present the analysis for the LX case (see [ CayleyPyRL ] for LRX).
+It is well-known from works of P.Diaconis that growth for Coxeter generators is well-approximated by the Gaussian, and the
+LRX generators are close to Coxeter, e.g. it is easy to express transpositions as $L^{i}XR^{i}=(i,i+1)$ (via circular permutations like above),
+so the natural question is whether the growth tends to be Gaussian for $n\to\infty$ .
+Our analysis suggests a negative answer, and moreover we see that the Gumbel distribution is not a badfit. 
+
+ The key feature which we observe is a significant asymmetry (skewness) of the distribution, at least for those $n$ which are available.
+And we believe this is true in general, thus a symmetric Gaussian distribution is not an option here.
+It is somewhat natural to expect asymmetry (skewness) for the following reason. We can think of two extremes – the first is a highly asymmetric distribution with exponential growth and abrupt fall-off
+typical for random generators (see e.g. the Rubik’s cube example ),
+and the other extreme is the Gaussian distribution which appears for generators that are close to commutative in some sense
+(like Coxeter’s ones).
+The LRX case is in a sense not so far from Coxeter, but not really that close to it or commutative,
+so it shifts to the other extreme – and therefore asymmetry appears. 
+
+ Let us formulate our observations in the form of a conjecture: 
+
+ Conjecture 12 . 
+
+ For LX growth distribution for all $n\gg 1$ we have: asymmetry is less than -0.5, kurtoisis is greater than $0.5$ .
+Mean and mode can be approximated quadratically as:
+ $0.58n^{2}-2n+2.4$ , odd modes:
+ $0.6n^{2}-2n+2.7$ , even modes: $0.5n^{2}-0.5-2.9$ . 
+
+ It might be also that the distribution tends to the Gumbel one when $n\to\infty$ , however that is not completely clear
+since empiric skew and kurt are not well fitted (however it might be an effect of small $n$ ). 
+
+ Figure 15. LX and LRX growth log10 scale 
+
+ Figure 16. LX growth growth Gumbel distribution fit 
+
+ Figure 17. LX growth distribution statistics 
+
+ Notebooks:
+ LX ,
+ LRX ,
+ LRX-coset . 
+
+ 5. Case study – Biologically Relevant Generators 
+
+ 5.1. Definitions and review 
+
+ Cayley graph methods have direct applications in computational biology. In comparative genomics, a key task is estimating the evolutionary distance between two genomes. This distance is typically defined as the minimum number of large-scale rearrangement events required to transform one genome into the other. 
+
+ When genomes are represented as permutations and rearrangements are represented as group generators, this task becomes a distance problem in a Cayley graph. 
+
+ 5.1.1. Group‐theoretic Preliminaries 
+
+ To model genome rearrangements formally, we represent a genome as a permutation on $\{1,2,\dots,n\}$ . When gene orientation is relevant, signed permutations are used instead. These form the symmetric group $S_{n}$ and the hyperoctahedral group $B_{n}$ , respectively. 
+
+ Each type of rearrangement defines a specific transformation of the genome and can be treated as a generator of the corresponding group [ BhatiaFeijaoFrancis18 ] . Let $S$ be a set of allowed rearrangement operations (generators). Then the rearrangement distance $d_{S}(\pi,\sigma)$ between two genomes $\pi$ and $\sigma$ is the smallest number $k$ of rearrangement operations $s_{i}$ needed to transform $\sigma$ to $\pi$ . Formally: 
+
+ $d_{S}(\pi,\sigma)\;=\;\min\bigl\{\,k:\pi=s_{1}\,s_{2}\cdots s_{k}\,\sigma,\;s_{i}\in S\bigr\},$ 
+
+ This is equivalent to computing the word length of $\pi\sigma^{-1}$ in the Cayley graph of $G$ with respect to $S$ . In the biological applications, $S$ typically includes large-scale rearrangement events such as 
+
+ $S\;=\;\{\text{inversion},\,\text{translocation},\,\text{fusion},\,\text{fission},\dots\}.$ 
+
+ To effectively analyze genome rearrangements using Cayley graphs, it’s essential to understand how biological events correspond to mathematical operations. 
+
+ 5.1.2. Core Generators 
+
+ The most studied genomic rearrangements correspond to the following types of generators: 
+
+ • 
+
+ Reversals (Inversions) : flipping a contiguous segment of a chromosome, 
+
+ $\dots\,a\,\underbrace{b\;c\;\dots\;d}_{\text{reversed}}\;e\,\dots\;\longmapsto\;\dots\,a\,d\;\dots\;c\;b\;e\,\dots.$ 
+
+ In the signed case, each reversal also toggles the orientation of every gene in the segment [ Pevzner99 ] .
+Biological motivation comes from double sided DNA breaks: when two breaks of DNA happens
+a fragment of DNA leaves its position, but cell’s reparation system brings it back,
+however sometimes mistakes happens and reparation system brings it back in the reversed order,
+thus reversals appears. (Cell’s repair machinery doesn’t distinguish orientation — it just ligates available DNA ends. If the piece has been flipped during the breakage–rejoining process,
+the outcome is a reverse (inversion)). 
+
+ • 
+
+ Transposons (”transpositions” in biological literature - different from mathematical ”transpositions”): cutting out a segment and reinserting it elsewhere on the same chromosome (that segment is abstraction of biological transposon - transposable element of genome): 
+
+ $\dots\,u\;\underbrace{v\;\dots\;w}_{\Delta}\;x\;\dots\;y\;\dots\;\longmapsto\;\dots\,u\;x\;\dots\;y\;\underbrace{v\;\dots\;w}_{\Delta}\;\dots.$ 
+
+ • 
+
+ Translocations : moving a segment from one chromosome to another, 
+
+ $\underbrace{\dots\,A\,\Delta\,B\,\dots}_{\text{chr.\,1}}\quad\longleftrightarrow\quad\underbrace{\dots\,C\,\Delta^{\prime}\,D\,\dots}_{\text{chr.\,2}}.$ 
+
+ • 
+
+ Fissions : splitting a single chromosome into two at one breakpoint, 
+
+ $\dots\,p\;\underbrace{q\;\dots\;r}_{\Delta}\;s\,\dots\;\longmapsto\;(\dots\,p\,)\;(\underbrace{q\;\dots\;r}_{\Delta}\;s\,\dots).$ 
+
+ • 
+
+ Fusions : the inverse of a fission, joining two chromosomes end‐to‐end. 
+
+ Different choices of $S$ and $G$ yield distinct distances and computational complexities [ Caprara99 , BulteauFertinRusu12 , OliveiraBritoDias19 ] . In some cases, particularly when the allowed operations do not form a group or when the rearrangement space lacks closure under composition (e.g., unsigned reversals or multi-chromosomal translocations), the problem cannot be modeled via Cayley graphs. Instead, alternative frameworks such as breakpoint graphs, adjacency graphs, or double-cut-and-join graphs are employed [ BafnaPevzner98 , YancopoulosAttieFriedberg05 ] . 
+
+ 5.1.3. Key Rearrangement Models and Algorithms 
+
+ In this work, we specifically focus on genome rearrangement problems that can be formulated and solved on Cayley graphs — that is, problems where the allowed operations form a closed generating set of a group. While other operations such as transpositions can also generate $S_{n}$ and thus allow a Cayley graph formulation in theory, such representations tend to overlook biologically realistic constraints (e.g., locality or chromosome structure). Depending on the chosen rearrangement model and whether the permutations are signed or unsigned, the computational complexity of finding minimal rearrangement distances varies significantly, as summarized in Table 6 . 
+
+ Table 6. Overview of complexity and approximation in genome rearrangement problems with Cayley-compatible models 
+
+ Problem 
+
+ S Complexity 
+
+ S Approx. 
+
+ UNS Complexity 
+
+ UNS Approx. 
+
+ REV 
+
+ P ( $O(n\sqrt{n\log n})$ )  [ TannierSagot04 ] 
+
+ 1.375  [ Berman02 ] 
+
+ NP-hard  [ Caprara99 ] 
+
+ 1.5   [ Christie98 ] 
+
+ TR 
+
+ NP-hard  [ BulteauFertinRusu12 ] 
+
+ – 
+
+ NP-hard  [ EliasHartman06 ] 
+
+ 1.375  [ EliasHartman06 ] 
+
+ REV+TR 
+
+ NP-hard  [ OliveiraBritoDias19 ] 
+
+ 2  [ Walter98 ] 
+
+ NP-hard  [ OliveiraBritoDias19 ] 
+
+ 2.83+ $\epsilon$   [ Rahman08 ] 
+
+ SSOs 
+
+ P *   [ OliveiraFertinDias18 ] 
+
+ – 
+
+ P *   [ OliveiraFertinDias18 ] 
+
+ – 
+
+ Approx.: approximation factor (indicates the worst-case ratio between the computed solution and the true minimal rearrangement distance);
+P: polynomial time; REV: reversals; TR: transpositions; S: signed; SSO: super short operations; UNS: unsigned.
+ * All known variants of sorting by super short operations are solvable in polynomial time, with time complexity ranging from $O(n)$ to $O(n^{4})$ , depending on the model (see   [ OliveiraFertinDias18 ] for references). 
+
+ 5.1.4. Reversals 
+
+ The Reversal graph $R_{n},n\geqslant 3,$ is the Cayley graph over the symmetric group generated by the reversals from the set
+ $R=\{r_{i,j}\in Sym_{n},1\leqslant i 
+
+ $[\pi_{1}\ldots\underline{\pi_{i}\pi_{i+1}\ldots\pi_{j-1}\pi_{j}}\ldots\pi_{n}]r_{i,j}=[\pi_{1}\ldots\underline{\pi_{j}\pi_{j-}\ldots\pi_{i+1}\pi_{i}}\ldots\pi_{n}].$ 
+
+ The distance in this case is defined as the minimal number of reversals transforming one permutation into another. It is known  [ BafnaPevzner96 , KececiogluSankoff95 ] that the diameter of this graph is $(n-1)$ , and the only permutations needing this many reversals are the Gollan permutation $\gamma_{n}$ and its inverse, where the Gollan permutation, in a cycle notation, is defined as follows: 
+
+ $\gamma_{n}=\left\{\begin{array}[]{lr}(3\,1\,5\,2\,7\,4\,\ldots\,n-3\,n-5\,n-1\,n-4\,n\,n-2),&\mbox{if }n\mbox{ is even}\\
+(3\,1\,5\,2\,7\,4\,\ldots\,n-6\,n-2\,n-5\,n\,n-3\,n-1),&\mbox{if }n\mbox{ is
+odd.}\end{array}\right.$ 
+
+ The analysis of genomes evolving by inversions leads to the combinatorial problem of sorting by reversals. Reversal distance measures the amount of evolution that must have taken place at the chromosome level, assuming evolution proceeded by inversions. There are two algorithmic subproblems. The first one is to find the reversal distance between two permutations. The second one is to reconstruct a sequence of reversals realizing the distance. The last problem is NP–hard  [ KececiogluSankoff94 ] . There are 1.5–approximation  [ Christie98 ] 
+and 1.375–approximation  [ BermanHannenhalliKarpinski02 ] algorithms for sorting by reversals. 
+
+ Thus, the reversal graph $R_{n},n\geqslant 3,$ is a connected $\binom{n}{2}$ -regular graph of order $n!$ and diameter $n-1$ . It was shown in  [ Konstantinova07 ] that it does not contain neither triangles nor subgraphs isomorphic to $K_{2,4}$ . This gives explicit formulas for the cardinality of the metric spheres $S_{1}$ and $S_{2}$ in this graph as
+ $|S_{1}|=\binom{n}{2}$ -regular and $|S_{2}|=\frac{1}{6}(n^{4}-2n^{3}-n^{2}-16n+42).$ For any $n\leqslant 14$ , the cardinalities $|S_{i}|,0\leqslant i\leqslant n-1,$ i.e. growth
+can be found at OEIS-A300003 . 
+
+ Figure 18. Growth for reversals 
+
+ Figure 19. The reversal graph, $n=4$ 
+
+ 5.1.5. Transposons (block transpositions) 
+
+ The generators called somewhat misleadingly in biological literature ”transpositions” not to be confused with standard
+mathematical transpositions, better called ”block transpositions”, or we will call them just ”transposons” - since their biological motivation
+is to describe ” transposons ” (movig fragments of genome).
+They can be described as follows: cutting out a segment and reinserting it elsewhere on the same chromosome
+(that segment is abstraction of biological transposon ): 
+
+ $\dots\,u\;\underbrace{v\;\dots\;w}_{\Delta}\;x\;\dots\;y\;\dots\;\longmapsto\;\dots\,u\;x\;\dots\;y\;\underbrace{v\;\dots\;w}_{\Delta}\;\dots.$ 
+
+ They are supported by CayleyPy under the name ” transposons ”. 
+
+ Conjecture. ( OEIS-A065603 )
+Diameter of transposons is $\left\lceil\tfrac{n+1}{2}\right\rceil$ for $n\neq 13,15$ . 
+
+ The conjecture formulated in [ ErikssonErikssonKarlanderSvenssonWästlund01 ] (section 3 end), based on earlier
+results in [ BafnaPevzner98 ] . 
+
+ Figure 20. Growth for transposons 
+
+ Figure 21. The Transposone graph, $n=4$ 
+
+ 5.2. Growth of Reversals and Transposons on binary cosets 
+
+ Here we describe new findings on Schreier coset graphs for both reversal and transposons generators.
+The graph can be described in rather simple way - consider the action of permutation generators
+on sequences of length $n$ such that these sequence contain only 2 distinct elements which can be denoted by 0 and 1.
+Moreover assume that there precisely $\lfloor n/2\rfloor$ zeros, and $n-\lfloor n/2\rfloor$ ones.
+Biologically that would mean that organisms have only two genes, which have $\lfloor n/2\rfloor$ and $n-\lfloor n/2\rfloor$ duplicates each.
+Not so meaningful biologically, but of interest from mathematical point of view:
+it is clear simplification of the original Cayley graphs and their diameters are not larger than original diameters,
+thus provide a way to get lower bounds on full Cayley graphs.
+Growth for Schreier graphs may depend on the choice of initial vector, here we take the most simple variant:
+the sorted vector i.e. first 0, then 1. 
+
+ Surprisingly we can guess almost all desired characteristics of these graphs: 
+
+ Conjecture 13 . 
+
+ For binary cosets above: 
+
+ (1) 
+
+ The growth of reversals and transposons - coincide 
+
+ (2) 
+
+ God’s number is equal to $\left\lfloor\tfrac{n}{2}\right\rfloor$ 
+
+ (3) 
+
+ The growth can be described by explicit formulas: 
+ Even $n=2m$ : $a(n,k)=\binom{m}{k}^{2},\;0\leq k\leq m$ . 
+ Odd $n=2m+1$ : $a(n,k)=\binom{m}{k}\binom{m+1}{k},\;0\leq k\leq m$ . 
+
+ (4) 
+
+ Mode is equal to $\left\lfloor\tfrac{n+1}{4}\right\rfloor$ 
+
+ (5) 
+
+ Mean approximately equals to $\approx n/4$ 
+
+ (6) 
+
+ Antipodes: There is single longest state for even $n$ , and $\tfrac{n+1}{2}$ for odd 
+ For even $n$ the longest element is [1,0,1,0,1,0,….] - multiple repeat of 1,0 
+ For odd $n$ longest state have similar structure but single 1 is doubled - and since there are
+ $\lfloor n/2\rfloor+1$ such ones
+we get as much longest states (see examples: notebook ) 
+
+ (7) 
+
+ Skewness is equal to zero for even $n$ , and tends to zero for $n$ odd 
+
+ (8) 
+
+ Kurtosis tends to zero 
+
+ (9) 
+
+ Distribution tends to Gaussian 
+
+ Figures below illustrate numerical evidences for the conjecture above.
+It is surprising that diameter of full and coset transposons differs so little. So good lower bound for the coset diameter
+gives good lower bound for the full diameter, though in that case sharp estimate is known, but might be interesting in general. 
+
+ To be more precise we are dealing not with the diameter of the graph - but with the maximal distance to the initial state
+(”God’s number”). For Cayley graphs there is no dependence on initial state,
+but it exists for Schreier coset graphs. We always take sorted vector as initial state - first all zeros, than all ones. 
+
+ Figure 22. Growth transposone/reversals binary coset 
+
+ Figure 23. Log10 growth transposone/reversals binary coset 
+
+ Figure 24. Diameters for transposone/reversals binary coset 
+
+ Figure 25. Mode transposone/reversals binary coset 
+
+ Figure 26. Mean diameter for transposone/reversals binary coset 
+
+ Figure 27. Std transposone/reversals binary coset 
+
+ Figure 28. Skew transposone binary coset 
+
+ Figure 29. Kurtosis transposone binary coset 
+
+ Figure 30. Gaussian fit for growth transposone/reversals binary coset 
+
+ Figure 31. Log10 scale Gaussian fit for growth transposone/reversals binary coset 
+
+ Notebooks Transposons with longest states ,
+ Transposons main stat ,
+ Reversals ,
+ Gaussian . 
+
+ 6. Case study – consecutive 4-cycles $(i,i+1,i+2,i+3)$ , use of AI 
+
+ Consider generators of $S_{n}$ given by consecutive 4-cycles $(i,i+1,i+2,i+4),1\leq i\leq n-4$ and their inverses.
+Although these are rather obvious generators, to the best of our knowledge their diameter has not been discussed in the literature. We propose the following conjecture for this set of generators. 
+
+ Conjecture 14 . 
+
+ (1) 
+
+ The diameter is given by $n(n-1)/6-1$ , for $n=3k,3k+1,n\geq 6$ , and $n(n-1)/6+2/3$ , for $n=3k+2$ , and $n\geq 8$ 
+
+ (2) 
+
+ The longest elements (antipodes) include:
+ $[n,n-1,...,3,1,0,2]$ , for $n=3k,3k+1,n\geq 6$ and
+ $[n,n-1,...,3,2,0,1]$ , for $n=3k+2$ . 
+
+ (3) 
+
+ The mean diameter is approximately equal to $0.036n^{2}$ , mode $\approx 0.045n^{2}$ 
+
+ A direct BFS (breadth first search) computation of growth in that case is feasible for $n [ CayleyPyRL ] . 
+
+ We will present more examples like this in the full version of the manuscript and in further publications. 
+
+ Acknowledgments 
+
+ A.C. is deeply grateful to M. Douglas for his interest in this work, engaging discussions, and invitation to present preliminary results at the Harvard CMSA program on ”Mathematics and Machine Learning” in Fall 2024; to A.Hayt, F.Charton invitation to
+to Oberwolfach workshop ”Machine Learning and AI for mathematics” September 2025, multiple stimulating discussions
+and encouragements; to M. Gromov, S. Nechaev, and V. Rubtsov for their invitation to give a talk ( video ) at ”Representations, Probability, and Beyond: A Journey into Anatoly Vershik World” at IHES, as well as for stimulating discussions. 
+
+ The authors express heartfelt thanks to Tomas Rokicki for multiple discussions, interest in this work and lots of explanations on his
+remarkable site Alpha Twizzle and Twsearch program, and to Darij Grinberg for interest in the present work, stimulating discussions and suggesting various Cayley graphs considered here.
+Z.K. thanks Google Cloud for resources: research partly supported with Cloud TPUs from Google’s TPU Research Cloud
+ (TRC) . 
+
+ A.C. is grateful to J. Mitchel for involving into the Kaggle Santa 2023 challenge, from which this project originated and to M.Kontsevich, Y.Soibelman, S.Gukov, T. Smirnova-Nagnibeda, D.Osin, V. Kleptsyn, G.Olshanskii, A.Ershler, J. Ellenberg, G. Williamson, A. Sutherland, Y. Fregier, P.A. Melies, I. Vlassopoulos, F.Khafizov, A.Zinovyev, M. Alekseyevfor the discussions, interest and comments, to his wife A.Chervova and daugther K.Chervova for support, understanding and help with computational experiments. 
+
+ We are deeply grateful to the many colleagues who have contributed to the CayleyPy project at various stages of its development, including: N.Bukhal, J.Naghiev, A.Lenin, E.Uryvanov, A. Abramov, M.Urakov, A.Kuchin, B.Bulatov, F.Faizullin, U.Kniaziuk, D.Naumov, S.Botman, A.Kostin,
+R.Vinogradov, I.Gaiur, N.Narynbaev, K.Khoruzhii, A.Romanov, A.Korolkova, N. Rokotyan, S.Kovalev, A.Eliseev, F.Petrov, S.Fironov, A.Lukyanenko, A.Ogurtsov, G.Antiufeev, G.Verbii, D.Gorodkov, A.Rozanov, V.Nelin, S.Ermilov,
+K.Yakovlev, V.Shitov, E.Durymanov, R.Magdiev, M.Krinitskiy, P.Snopov. 
+
+ We are deeply indebted to many administrators of telegram channels who helped to widespread a project announcement
+and to gather us together, in particular to Professor, Kaggle Grandmaster, ex-Kaggle Top1 Alexander Dyakonov,
+who taught and inspired generations of data scientists (channel) ,
+Dr. Grigory Sapunov (channel) , Dr. Boris Tseytlin
+ (channel) , Alexander Abramov (channel) ,
+Dr. Tatiana Shavrina (channel) , Dr. Aleksandr Nikolich
+ (channel) , to Vadim Gernar (channel) 
+and many others. 
+
+ References 
+
+ [CayleyPyCube] 
+
+Chervov, A., Khoruzhii, K., Bukhal, N., Naghiyev, J., Zamkovoy, V., Koltsov, I., … Romanov, A. (2025). A Machine Learning Approach That Beats Large Rubik’s Cubes. arXiv preprint arXiv:2502.13266.
+
+ [CayleyPyRL] 
+
+Chervov, A., Soibelman, A., Lytkin, S., Kiselev, I., Fironov, S., Lukyanenko, A., Dolgorukova, A., Ogurtsov, A., Petrov, F., Krymskii, S., Evseev, M., Grunvald, L., Gorodkov, D., Antiufeev, G., Verbii, G., Zamkovoy, V., Cheldieva, L., Koltsov, I., Sychev, A., Obozov, M., Eliseev, A., Nikolenko, S., Narynbaev, N., Turtayev, R., Rokotyan, N., Kovalev, S., Rozanov,
+V.Nelin, S.Ermilov, L.Shishina, D.Mamayeva, A.Korolkova, K.Khoruzhii, A.Romanov
+CayleyPy RL: Pathfinding and Reinforcement Learning on Cayley Graphs
+https://arxiv.org/abs/2502.18663
+
+ [Douglas22] 
+
+Douglas, Michael R. ”Machine learning as a tool in theoretical science.” Nature Reviews Physics 4.3 (2022): 145-146.
+
+ [Douglas25] 
+
+Douglas, M. R., Fraser-Taliente, K. (2025). Diffusion Models for Cayley Graphs. *arXiv preprint* arXiv:2503.05558.
+
+ [Charton19] 
+
+Lample, Guillaume, and François Charton. ”Deep learning for symbolic mathematics.” arXiv preprint arXiv:1912.01412 (2019).
+
+ [Davies21] 
+
+Davies, A., Veličković, P., Buesing, L., Blackwell, S., Zheng, D., Tomašev, N., … Kohli, P. (2021). Advancing mathematics by guiding human intuition with AI. Nature, 600(7887), 70-74.
+
+ [Bao23] 
+
+Bao, J., He, Y. H., Hirst, E., Hofscheier, J., Kasprzyk, A., Majumder, S. (2023). Polytopes and machine learning. International Journal of Data Science in the Mathematical Sciences, 1(02), 181-211.
+
+ [Romera24] 
+
+Romera-Paredes, B., Barekatain, M., Novikov, A., Balog, M., Kumar, M. P., Dupont, E., … Fawzi, A. (2024). Mathematical discoveries from program search with large language models. Nature, 625(7995), 468-475.
+
+ [Coates23] 
+
+Coates, T., Kasprzyk, A., Veneziale, S. (2023). Machine learning detects terminal singularities. Advances in Neural Information Processing Systems, 36, 67183-67194.
+
+ [Hayat25] 
+
+Alfarano, A., Charton, F., Hayat, A. (2025). Global Lyapunov functions: a long-standing open problem in mathematics, with symbolic transformers. Advances in Neural Information Processing Systems, 37, 93643-93670.
+
+ [Williamson24] 
+
+Charton, F., Ellenberg, J. S., Wagner, A. Z., Williamson, G. (2024). PatternBoost: Constructions in mathematics with a little help from AI. arXiv preprint arXiv:2411.00566.
+
+ [Gukov24] 
+
+Shehper, A., Medina-Mardones, A. M., Lewandowski, B., Gruen, A., Kucharski, P., Gukov, S. (2024). What makes math problems hard for reinforcement learning: a case study. arXiv preprint arXiv:2408.15332.
+
+ [Kohli25] 
+
+Swirszcz, G., Wagner, A. Z., Williamson, G., Blackwell, S., Georgiev, B., Davies, A., … Kohli, P. (2025). Advancing Geometry with AI: Multi-agent Generation of Polytopes. arXiv preprint arXiv:2502.05199.
+
+ [AlphaGo16] 
+
+Silver, D., Huang, A., Maddison, C. J., Guez, A., Sifre, L., Van Den Driessche, G., … Hassabis, D. (2016). Mastering the game of Go with deep neural networks and tree search. nature, 529(7587), 484-489.
+
+ [AlphaZero17] 
+
+Silver, D., Schrittwieser, J., Simonyan, K., Antonoglou, I., Huang, A., Guez, A., … Hassabis, D. (2017). Mastering the game of go without human knowledge. nature, 550(7676), 354-359.
+
+ [Babai89] 
+
+Babai, L., Kantor, W. M., Lubotsky, A. (1989). Small-diameter Cayley graphs for finite simple groups. European Journal of Combinatorics, 10(6), 507-522.
+
+ [Kuppili20] 
+
+Kuppili, S. S., Chitturi, B., Ravella, V. V., Datta, C. P. (2020, December). An Upper Bound for Sorting R n with LRE. In International Advanced Computing Conference (pp. 283-295). Singapore: Springer Singapore.
+
+ [Diaconis77] 
+
+Diaconis, P., Graham, R. L. (1977). Spearman’s footrule as a measure of disarray. Journal of the Royal Statistical Society Series B: Statistical Methodology, 39(2), 262-268.
+
+ [Diaconis88] 
+
+Diaconis, P. (1988). Metrics on Groups, and Their Statistical Uses. In Group representations in probability and statistics (Vol. 11, pp. 102-131). Institute of Mathematical Statistics
+
+ [Diaconis17] 
+
+Chatterjee, S., Diaconis, P. (2017). A central limit theorem for a new statistic on permutations. Indian Journal of Pure and Applied Mathematics, 48(4), 561-573.
+
+ [Virág] 
+
+Angel, O., Holroyd, A. E., Romik, D., Virág, B. (2007). Random sorting networks. Advances in Mathematics, 215(2), 839-868.
+
+ [Diaconis93] 
+
+Diaconis, P., Saloff-Coste, L. (1993). Comparison techniques for random walk on finite groups. The Annals of Probability, 2131-2156.
+
+ [EvenGoldreich81] 
+
+Even, S., Goldreich, O. (1981). The minimum-length generator sequence problem is NP-hard. Journal of Algorithms, 2(3), 311-313.
+
+ [Jerrum85] 
+
+Jerrum, M. R. (1985). The complexity of finding minimum-length generator sequences. Theoretical Computer Science, 36, 265-289.
+
+ [Demaine17] 
+
+Demaine, E. D., Eisenstat, S., Rudoy, M. (2017). Solving the Rubik’s Cube Optimally is NP-complete. arXiv preprint arXiv:1706.06708.
+
+ [Bulteau15] 
+
+Bulteau, L., Fertin, G., Rusu, I. (2015). Pancake flipping is hard. Journal of Computer and System Sciences, 81(8), 1556-1574.
+
+ [Veličković24] 
+
+Wilson, J. J., Bechler-Speicher, M., Veličković, P. (2024). Cayley graph propagation. arXiv preprint arXiv:2410.03424.
+
+ [Korf97] 
+
+Korf, R. E. (1997, July). Finding optimal solutions to Rubik’s Cube using pattern databases. In AAAI/IAAI (pp. 700-705).
+
+ [Rokicki14] 
+
+Rokicki, T., Kociemba, H., Davidson, M., Dethridge, J. (2014). The diameter of the rubik’s cube group is twenty. siam REVIEW, 56(4), 645-670.
+
+ [Sims70] 
+
+Sims, C. C. (1970, January). Computational methods in the study of permutation groups. In Computational problems in abstract algebra (pp. 169-183). Pergamon.
+
+ [Knuth91] 
+
+Knuth, D. E. (1991). Efficient representation of perm groups. Combinatorica, 11(1), 33-43.
+
+ [Shamir89] 
+
+Fiat, A., Moses, S., Shamir, A., Shimshoni, I., Tardos, G. (1989, October). Planning and learning in permutation groups. In 30th Annual Symposium on Foundations of Computer Science (pp. 274-279). IEEE Computer Society.
+
+ [Mulholland16] 
+
+Mulholland, J. (2016). Permutation puzzles: a mathematical perspective. Departement Of mathematics Simon fraser University.
+
+ [Babai88] 
+
+Babai, L., Seress, Á. (1988). On the diameter of Cayley graphs of the symmetric group. Journal of combinatorial theory, Series A, 49(1), 175-179
+
+ [Babai04] 
+
+Babai, L., Beals, R., Seress, Á. (2004, January). On the diameter of the symmetric group: polynomial bounds. In SODA (pp. 1108-1112).
+
+ [Seress14] 
+
+Bamberg, J., Gill, N., Hayes, T. P., Helfgott, H. A., Seress, Á., Spiga, P. (2014). Bounds on the diameter of Cayley graphs of the symmetric group. Journal of Algebraic Combinatorics, 40(1), 1-22.
+
+ [Helfgott14] 
+
+Helfgott, H. A., Seress, Á. (2014). On the diameter of permutation groups. Annals of mathematics, 611-658.
+
+ [Helfgott19] 
+
+Helfgott, H. A. (2019). Growth in linear algebraic groups and permutation groups: towards a unified perspective. Groups St Andrews 2017 in Birmingham, 455, 300.
+
+ [Gates79] 
+
+Gates, W. H., Papadimitriou, C. H. (1979). Bounds for sorting by prefix reversal. Discrete mathematics, 27(1), 47-57.
+
+ [Pevzner95] 
+
+Hannenhalli, S., Pevzner, P. A. (1995, October). Transforming men into mice (polynomial algorithm for genomic distance problem). In Proceedings of IEEE 36th annual foundations of computer science (pp. 581-592). IEEE.
+
+ [Pevzner99] 
+
+Hannenhalli, S., Pevzner, P. A. (1999). Transforming cabbage into turnip: polynomial algorithm for sorting signed permutations by reversals. Journal of the ACM (JACM), 46(1), 1-27.
+
+ [BafnaPevzner98] 
+
+Bafna, V., Pevzner, P. A. (1998).
+Sorting by reversals.
+SIAM Journal on Discrete Mathematics, 11(2), 224–240.
+doi:10.1137/S0895480193252200
+
+ [Bulteau19] 
+
+Bulteau, L., Weller, M. (2019). Parameterized algorithms in bioinformatics: an overview. Algorithms, 12(12), 256.
+
+ [Świta23] 
+
+Świta, R., Suszyński, Z. (2023). Solving Full N× N× N Rubik’s Supercube Using Genetic Algorithm. International Journal of Computer Games Technology, 2023(1), 2445335.
+
+ [McAleer19] 
+
+McAleer, S., Agostinelli, F., Shmakov, A. K., Baldi, P. (2019, January). Solving the rubik’s cube with approximate policy iteration. In International Conference on Learning Representations.
+
+ [Agostinelli19] 
+
+Agostinelli, F., McAleer, S., Shmakov, A., Baldi, P. (2019). Solving the Rubik’s cube with deep reinforcement learning and search. Nature Machine Intelligence, 1(8), 356-363.
+
+ [Agostinelli24] 
+
+Khandelwal, V., Sheth, A., Agostinelli, F. (2024). Towards Learning Foundation Models for Heuristic Functions to Solve Pathfinding Problems. arXiv preprint arXiv:2406.02598.
+
+ [Agostinelli24q] 
+
+Agostinelli, F., Shperberg, S. S., Shmakov, A., McAleer, S., Fox, R., Baldi, P. (2024). Q* search: Heuristic search with deep q-networks. In ICAPS Workshop on Bridging the Gap between AI Planning and Reinforcement Learning.
+
+ [Takano21] 
+
+Takano, K. (2021). Self-Supervision is All You Need for Solving Rubik’s Cube. arXiv preprint arXiv:2106.03157.
+
+ [TakanBrunetto17] 
+
+Brunetto, R., Trunda, O. (2017, September). Deep Heuristic-learning in the Rubik’s Cube Domain: An Experimental Evaluation. In ITAT (pp. 57-64).
+
+ [Johnson21] 
+
+Johnson, C. G. (2021). Solving the Rubik’s cube with stepwise deep learning. Expert Systems, 38(3), e12665.
+
+ [Amrutha22] 
+
+Amrutha, B. V., Srinath, R. (2022). Deep Learning Models for Rubik’s Cube with Entropy Modelling. In ICDSMLA 2020: Proceedings of the 2nd International Conference on Data Science, Machine Learning and Applications (pp. 35-43). Springer Singapore.
+
+ [Noever21] 
+
+Noever, D., Burdick, R. (2021). Puzzle solving without search or human knowledge: An unnatural language approach. arXiv preprint arXiv:2109.02797.
+
+ [Chasmai21] 
+
+Chasmai, M. E. (2021). CubeTR: Learning to Solve the Rubik’s Cube using Transformers.
+
+ [Bedaywi23] 
+
+Bedaywi, Mark and Longtai, (Ted) Deng and Shaul, Francus (2023). Solving the Rubik’s Cube via Sequence Modeling using
+Transformer-based Models, https://github.com/tedtedtedtedtedted/Solve-Rubiks-Cube-Via-Transformer/blob/main/Report.pdf
+
+ [Pan21] 
+
+Pan, H., Kondor, R. (2021, March). Fourier Bases for Solving Permutation Puzzles. In International Conference on Artificial Intelligence and Statistics (pp. 172-180). PMLR.
+
+ [Swan17] 
+
+Swan, J. (2017, June). Harmonic analysis and resynthesis of Sliding-Tile Puzzle heuristics. In 2017 IEEE Congress on Evolutionary Computation (CEC) (pp. 516-524). IEEE.
+
+ [Leskovec22] 
+
+Pándy, M., Qiu, W., Corso, G., Veličković, P., Ying, Z., Leskovec, J., Liò, P. (2022, December). Learning graph search heuristics. In Learning on Graphs Conference (pp. 10-1). PMLR.
+
+ [Yakovlev23] 
+
+Kirilenko, D., Andreychuk, A., Panov, A., Yakovlev, K. (2023, June). Transpath: Learning heuristics for grid-based pathfinding via transformers. In Proceedings of the AAAI Conference on Artificial Intelligence (Vol. 37, No. 10, pp. 12436-12443).
+
+ [Gromov93] 
+
+Gromov, M. (1993). Geometric Group Theory: Asymptotic invariants of infinite groups (Vol. 2). Cambridge University Press.
+
+ [Tao15] 
+
+Tao, T. (2015). Expansion in finite simple groups of Lie type (Vol. 164). American Mathematical Soc..
+
+ [Babai92] 
+
+Babai, L., Seress, Á. (1992). On the diameter of permutation groups. European journal of combinatorics, 13(4), 231-243.
+
+ [Akers89] 
+
+Akers, S. B., Krishnamurthy, B. (1989). A group-theoretic model for symmetric interconnection networks. IEEE transactions on Computers, 38(4), 555-566.
+
+ [Cooperman91] 
+
+Cooperman, G., Finkelstein, L., Sarawagi, N. (1991). Applications of cayley graphs. In Applied Algebra, Algebraic Algorithms and Error-Correcting Codes: 8th International Conference, AAECC-8 Tokyo, Japan, August 20–24, 1990 Proceedings 8 (pp. 367-378). Springer Berlin Heidelberg.
+
+ [Heydemann97] 
+
+Heydemann, M. C. (1997). Cayley graphs and interconnection networks. In Graph symmetry: algebraic methods and applications (pp. 167-224). Dordrecht: Springer Netherlands
+
+ [Wigderson06] 
+
+Hoory, S., Linial, N., Wigderson, A. (2006). Expander graphs and their applications. Bulletin of the American Mathematical Society, 43(4), 439-561.
+
+ [Zémor94] 
+
+Zémor, G. (1994). Hash functions and Cayley graphs. Designs, Codes and Cryptography, 4(3), 381-394.
+
+ [Petit11] 
+
+Petit, C., Quisquater, J. J. (2011). Rubik’s for cryptographers. Cryptology ePrint Archive.
+
+ [Kohli24] 
+
+Ruiz, F. J., Laakkonen, T., Bausch, J., Balog, M., Barekatain, M., Heras, F. J., … Kohli, P. (2024). Quantum Circuit Optimization with AlphaTensor.(2024). URL https://arxiv. org/abs/2402.14396.
+
+ [Sarkar24] 
+
+Sarkar, R. S., Adhikari, B. (2024). Quantum circuit model for discrete-time three-state quantum walks on Cayley graphs. Physical Review A, 110(1), 012617.
+
+ [Vidick23] 
+
+Dinur, I., Hsieh, M. H., Lin, T. C., Vidick, T. (2023, June). Good quantum LDPC codes with linear time decoders. In Proceedings of the 55th annual ACM symposium on theory of computing (pp. 905-918).
+
+ [Acevedo06] 
+
+Acevedo, O. L., Roland, J., Cerf, N. J. (2006). Exploring scalar quantum walks on Cayley graphs. arXiv preprint quant-ph/0609234.
+
+ [Gromada22] 
+
+Gromada, D. (2022). Some examples of quantum graphs. Letters in Mathematical Physics, 112(6), 122.
+
+ [Helfgott15] 
+
+Helfgott, H. A., Seress, Á., Zuk, A. (2015). Random generators of the symmetric group: diameter, mixing time and spectral gap. Journal of Algebra, 421, 349-368.
+
+ [Diaconis13] 
+
+Diaconis, P. (2013). Some things we’ve learned (about Markov chain Monte Carlo).
+
+ [Hirata24] 
+
+Hirata, S. (2024). Probabilistic estimates of the diameters of the Rubik’s Cube groups. arXiv preprint arXiv:2404.07337.
+
+ [Cormen09] 
+ Cormen, T., Leiserson, Ch., Rivest, R., Stein, Cl. (2009). Introduction to Algorithms. MIT Press.
+
+ [Sutton18] 
+ Sutton, R., Barto, A. (2018). Reinforcement Learning: An Introduction. MIT Press.
+
+ [Mnih13] 
+ Mnih, V., Kavukcuoglu, K., Silver, D., Graves, A., Antonoglou, I., Wierstra, D., Riedmiller, M. (2013). Playing Atari with Deep Reinforcement Learning. ArXiv preprint .
+
+ [Alon07] 
+
+Alon, N., Benjamini, I., Lubetzky, E., Sodin, S. (2007). Non-backtracking random walks mix faster. Communications in Contemporary Mathematics, 9(04), 585-603.
+
+ [MacSturm] 
+ Diane Maclagan and Bernd Sturmfels. Introduction to Tropical Geometry. AMS, 2015. ISBN: 978-1-4704-6856-9. URL: https://bookstore.ams.org/view?ProductCode=GSM/161
+
+ [Tao11] 
+
+Breuillard, E., Green, B., Tao, T. (2011). Approximate subgroups of linear groups.
+Geometric and Functional Analysis, 21(4), 774–819.
+
+ [Tao12] 
+
+Breuillard, E., Green, B., Tao, T. (2012). The structure of approximate groups.
+Publications Mathématiques de l’IHÉS, 116(1), 115–221.
+
+ [Breuillard15] 
+
+Breuillard, E. (2015). Lectures on approximate groups and Hilbert’s 5th problem.
+arXiv preprint arXiv:1512.01369.
+
+ [Eberhard20] 
+
+Eberhard, S., Jezernik, U. (2020). Babai’s conjecture for high-rank classical groups with random generators. arXiv preprint arXiv:2005.09990.
+
+ [Eberhard23] 
+
+Eberhard, S. (2023). Diameter of classical groups generated by transvections. arXiv preprint arXiv:2308.07086.
+
+ [Eberhard21] 
+
+Eberhard, S., Murphy, B., Pyber, L., Szabó, E. (2021). Growth in linear groups. arXiv preprint arXiv:2107.06674.
+
+ [Alon25circular] 
+
+Adin, R. M., Alon, N., Roichman, Y. (2025). Circular sorting. *arXiv preprint* arXiv:2502.14398.
+
+ [vanZuylen16] 
+
+van Zuylen, A., Bieron, J., Schalekamp, F., Yu, G. (2016). A tight upper bound on the number of cyclically adjacent transpositions to sort a permutation. *Information Processing Letters*, 116, 718–722.
+
+ [Glushkov68] 
+
+Glushkov, V. M. (1968). Completeness of a system of operations in digital computers. Cybernetics and Systems Analysis, 4(2), 1–5.
+ Springer 
+
+ [GlukhovZubov99] 
+
+Glukhov, M. M., Zubov, A.Yu. (1999). “On the lengths of symmetric and alternating permutation groups in various generating systems (Review)”. *Mathametical questions on cybernetics*, 8, 5–32. (In Russian).
+ Link Keldysh ,
+ Link Kaggle 
+
+ [EllenbergTymoczko2005] 
+
+Ellenberg, J. & Tymoczko, J. A sharp diameter bound for unipotent groups of classical type over Z/pZ. (2005), https://arxiv.org/abs/math/0510506
+
+ [Egri‐NagyGebhardt16] 
+
+Egri-Nagy, A., Gebhardt, V. (2016). Computational Enumeration of Independent Generating Sets of Finite Symmetric Groups. *arXiv preprint* arXiv:1602.03957.
+
+ [HashemiCorominasGiacchetto25] 
+
+Hashemi, B., Corominas, R. G., Giacchetto, A. (2025). *Can Transformers Do Enumerative Geometry?* arXiv preprint arXiv:2408.14915.
+
+ [He24] 
+
+He, Y. H. (2024). AI-driven research in pure mathematics and theoretical physics. Nature Reviews Physics, 6(9), 546-553.
+
+ [Ellenberg93] 
+
+Ellenberg, J. (1993). A sharp diameter bound for an upper triangular matrix group. Senior honors thesis, Harvard University.
+
+ [Konstantinova08] 
+
+Konstantinova, E. (2008). Some Problems on Cayley Graphs. *Discrete Mathematics*, 308(2–3), 171–179.
+
+ [Larsen03] 
+
+Larsen, M., Navigating the Cayley graph of $\mathrm{SL}_{2}(\mathbb{Z}/p\mathbb{Z})$ , Int. Math. Res. Not., 2003(27): 1465–1471.
+
+ [KuppiliChitturi20] 
+
+Kuppili, S. S., Chitturi, B. (2020).
+Exact upper bound for sorting $R_{n}$ with LE.
+Discrete Mathematics, Algorithms and Applications, 12(3), Article 2050033 (12 pages).
+doi:10.1142/S1793830920500330
+
+ [SawadaWilliams19] 
+
+Sawada, J., Williams, A. (2019).
+Solving the Sigma-Tau Problem.
+ACM Transactions on Algorithms, 16(1), Article 1-17.
+doi:10.1145/3359589
+
+ [NijenhuisWilf75] 
+
+Nijenhuis, A., Wilf, H. S. (1975).
+Combinatorial Algorithms.
+Academic Press, New York.
+
+ [BhatiaFeijaoFrancis18] 
+
+Bhatia, S., Feijão, P., Francis, A. R. (2018).
+Position and content paradigms in genome rearrangements: the wild and crazy world of permutations in genomics.
+Bulletin of Mathematical Biology, 80(12), 3227–3246.
+doi:10.1007/s11538-018-0514-3
+
+ [Caprara99] 
+
+Caprara, A. (1999).
+Sorting permutations by reversals and Eulerian cycle decompositions.
+SIAM Journal on Discrete Mathematics, 12(1), 91–110.
+doi:10.1137/S0895480195295097
+
+ [BulteauFertinRusu12] 
+
+Bulteau, L., Fertin, G., Rusu, I. (2012).
+Sorting by transpositions is difficult.
+SIAM Journal on Discrete Mathematics, 26(3), 1148–1180.
+doi:10.1137/110845264
+
+ [OliveiraBritoDias19] 
+
+Oliveira, A. R., Brito, K. L., Dias, U., Dias, Z. (2019).
+On the complexity of sorting by reversals and transpositions problems.
+Journal of Computational Biology, 26(11), 1223–1229.
+doi:10.1089/cmb.2019.0078
+
+ [YancopoulosAttieFriedberg05] 
+
+Yancopoulos, S., Attie, O., Friedberg, R. (2005).
+Efficient sorting of genomic permutations by translocation, inversion and block interchange.
+Bioinformatics, 21(16), 3340–3346.
+doi:10.1093/bioinformatics/bti535
+
+ [Berman02] 
+
+Berman, P., Hannenhalli, S., Karpinski, M. (2002).
+1.375-Approximation Algorithm for Sorting by Reversals.
+In R. Möhring R. Raman (Eds.), *Algorithms — ESA 2002* (pp. 200–210). Springer, Berlin, Heidelberg.
+
+ [Rahman08] 
+
+Rahman, A., Shatabda, S., Hasan, M. (2008).
+An approximation algorithm for sorting by reversals and transpositions.
+Journal of Discrete Algorithms, 6(3), 449–457.
+
+ [TannierSagot04] 
+
+Tannier, E., Sagot, M.-F. (2004).
+Sorting by reversals in subquadratic time.
+In *Proceedings of the Annual Symposium on Combinatorial Pattern Matching* (pp. 1–13). Springer.
+
+ [OliveiraFertinDias18] 
+
+Oliveira, A. R., Fertin, G., Dias, U., et al. (2018).
+Sorting signed circular permutations by super short operations.
+Algorithms for Molecular Biology, 13(13), Article 13.
+
+ [Christie98] 
+
+Christie, D. A., et al. (1998).
+A 3/2-Approximation Algorithm for Sorting by Reversals.
+In *Proceedings of SODA* (pp. 244–252).
+
+ [EliasHartman06] 
+
+Elias, I., Hartman, T. (2006).
+A 1.375-approximation algorithm for sorting by transpositions.
+IEEE/ACM Transactions on Computational Biology and Bioinformatics, 3(4), 369–379.
+
+ [Walter98] 
+
+Walter, M. E. M. T., Dias, Z., and Meidanis, J.,
+ Reversal and transposition distance of linear chromosomes ,
+in Proceedings of the South American Symposium on String Processing and Information Retrieval , IEEE, 1998, pp. 96–102.
+
+ [BafnaPevzner96] 
+
+Bafna, V., Pevzner, P. A. (1996).
+Genome rearrangements and sorting by reversals.
+SIAM Journal on Computing, 25(2), 272–289.
+doi:10.1137/S0097539793250627
+
+ [KececiogluSankoff95] 
+
+Kececioglu, J., Sankoff, D. (1995).
+Exact and approximation algorithms for sorting by reversals, with application to genome rearrangement.
+Algorithmica, 13, 180–210.
+doi:10.1007/BF01188586
+
+ [KececiogluSankoff94] 
+
+Kececioglu, J., Sankoff, D. (1994).
+Efficient bounds for oriented chromosome inversion distance.
+In Proceedings of LNCS, Vol. 807, pp. 307–325.
+ doi:10.1007/3-540-58094-8_26 
+
+ [Christie98] 
+
+Christie, D. A. (1998).
+A 3/2–approximation algorithm for sorting by reversals.
+In Proceedings of the Ninth Annual ACM–SIAM Symposium on Discrete Algorithms (SODA 98) (pp. 244–252).
+
+ [BermanHannenhalliKarpinski02] 
+
+Berman, P., Hannenhalli, S., Karpinski, M. (2002).
+1.375-Approximation Algorithm for Sorting by Reversals.
+In *Proceedings of the 10th Annual European Symposium on Algorithms (ESA ’02)* (pp. 200–210). Springer, Berlin, Heidelberg.
+
+ [Konstantinova07] 
+
+Konstantinova, E. (2007).
+Reconstruction of permutations distorted by reversal errors.
+Discrete Applied Mathematics, 155(18), 2426–2434.
+doi:10.1016/j.dam.2007.05.043
+
+ [ErikssonErikssonKarlanderSvenssonWästlund01] 
+
+Eriksson, H., Eriksson, K., Karlander, J., Svensson, L., Wästlund, J. (2001).
+Sorting a bridge hand.
+Discrete Mathematics, 241(1–3), 289–300.
+doi:10.1016/S0012-365X(01)00150-9
+
+ [BafnaPevzner98] 
+
+Bafna, V., Pevzner, P. A. (1998).
+Sorting by transpositions.
+SIAM Journal on Discrete Mathematics, 11(2), 224–240.
+doi:10.1137/S089548019528280X
+
+ [BillGatesPapadimitriou79] 
+
+Gates, W. H., Papadimitriou, C. H. (1979).
+Bounds for sorting by prefix reversal.
+Discrete Mathematics, 27(1), 47–57.
+doi:10.1016/0012-365X(79)90068-2 :contentReference[oaicite:0]index=0
+
+ [Ziarko25] 
+
+Ziarko, A., Bortkiewicz, M., Zawalski, M., Eysenbach, B., Milos, P. (2025).
+Contrastive Representations for Temporal Reasoning.
+arXiv:2508.13113.
+
+ [RapaportStrasser59] 
+
+Rapaport-Strasser, E. (1959).
+Cayley color groups and Hamilton lines.
+Scripta Mathematica, 24, 51–58.
+
+ [BassSudborough03] 
+
+Bass, D. W., Sudborough, I. H. (2003).
+Pancake problems with restricted prefix reversals and some corresponding Cayley networks.
+Journal of Parallel and Distributed Computing, 63(3), 327–336.
+doi:10.1016/S0743-7315(03)00033-9
+
+ [Son22] 
+
+Son, E. G. (2022).
+Cycle structure of the cubic pancake graphs.
+Master’s thesis (in Russian), pp. 1–48.
+
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+
+ L
+ A 
+ T
+ E 
+
+ xml 
+
+ .
+
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+
+ Click the "Report Issue" ( 
+
+ ) button, located in the page header. 
+
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+

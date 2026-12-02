@@ -1,0 +1,1570 @@
+ 
+
+ All-even sets in ℝ^2 and ℝ^3 
+
+ Skip to main content 
+
+ Report GitHub Issue 
+ × 
+
+ Title: 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+
+ Submit without GitHub 
+ Submit in GitHub 
+
+ Why HTML? 
+
+ Report Issue 
+
+ Back to Abstract 
+
+ Download PDF 
+
+ Contents 
+
+ Reading mode 
+
+ Colour theme 
+
+ Abstract. 
+ 1 Introduction 
+ 2 line-all-even sets and a stronger conjecture 
+ 3 Height-rigidity and the strong conjecture 
+
+ 3.1 Admissible height functions 
+ 3.2 The rigidity reduction 
+
+ 4 The rigidity matrix: an algebraic formulation 
+ 5 Contagion strategies 
+
+ 5.1 Contagious triangles 
+ 5.2 Contagion of directions 
+ 5.3 The hierarchy of contagion strategies 
+ 5.4 Separation between contagion properties 
+
+ 6 Constructions of all-even sets in $\mathbb{R}^{2}$ 
+
+ 6.1 Cyclotomic all-even sets 
+ 6.2 Sets with integer coordinates 
+ 6.3 Contagion properties of these sets 
+
+ 7 Singly-determined directions and their significance 
+ 8 A six-line theorem 
+
+ 8.1 The regular heptagon without a vertex 
+ 8.2 The regular hexagon 
+
+ 9 Concluding remarks and open problems 
+ References 
+ A Classification of six-point sets with no singly-determined direction 
+
+ License: CC BY 4.0
+
+arXiv:2610.38864v1 [cs.CG] 28 Oct 2026 
+
+ All-even sets in $\mathbb{R}^{2}$ and $\mathbb{R}^{3}$ 
+
+ Daniel Kalmanovich
+
+ Address:  Department of Computer Science, Ariel University, Israel
+
+ Email address: danielk@ariel.ac.il 
+
+ URL: https://danielkalmanovich.wixsite.com/website 
+
+ and 
+ Gabriel Nivasch
+
+ Address:  Department of Computer Science, Ariel University, Israel
+
+ Email address: gabrieln@ariel.ac.il 
+
+ URL: https://www.gabrielnivasch.org/home 
+
+ Abstract. 
+
+ Call a finite nonempty point set $S\subset\mathbb{R}^{d}$ all-even if for every direction $\ell\in\mathbb{P}(\mathbb{R}^{d})$ , the number of hyperplanes perpendicular to $\ell$ that intersect $S$ is even. In 2026, Francisco Santos presented a question of Juan Benigno Seoane-Sepúlveda on the existence of all-even sets in dimensions $3$ and higher, together with examples of such sets in dimension $2$ . 
+
+ Call a set $S\in\mathbb{R}^{d}$ line-all-even if for every direction $\ell\in\mathbb{P}(\mathbb{R}^{d})$ the number of lines parallel to $\ell$ that intersect $S$ is even. As Santos pointed out, every all-even set in $\mathbb{R}^{3}$ is line-all-even. We conjecture that there exist no line-all-even sets in $\mathbb{R}^{3}$ that affinely span $\mathbb{R}^{3}$ 
+
+ We show that our conjecture is equivalent to the statement that every planar all-even set satisfies a certain property, which we call height-rigidity . This property has a natural interpretation in linear algebra terms. Furthermore, we present a hierarchy of properties of planar point sets that imply height-rigidity. 
+
+ We construct several all-even sets in the plane, including some infinite families, and show that all the sets we constructed are height-rigid. 
+
+ In addition, we prove that every all-even set in the plane that can be covered by six or fewer parallel lines is height-rigid. 
+
+ 1. Introduction 
+
+ The cardinality of the image of a finite point set under projection reflects the coincidences created by the projection direction. In the plane, this quantity is also the number of occupied lines in a parallel family. Questions about small projection images and about the range of possible image sizes have been studied from several perspectives. Skiena  [ 9 ] investigated the number of directions admitting a projection with at most a prescribed number of distinct images, while Charlton et al.  [ 1 ] studied consecutive ranges of projection cardinalities attainable by a single planar set. In this paper we consider a simultaneous parity condition: can every one-dimensional projection of a nonempty finite point set have even cardinality? 
+
+ The question motivating this work, due to Juan Benigno Seoane-Sepúlveda and presented by Francisco Santos at an open problems session at the conference Combinatorics and Geometry in Mytilene 2026, is whether every nonempty finite point set in $\mathbb{R}^{3}$ has a one-dimensional projection of odd cardinality. We investigate this question through the geometric restrictions imposed by requiring every such projection to have even cardinality. 
+
+ By a direction in $\mathbb{R}^{d}$ we mean an element $\ell$ of the real projective space $\mathbb{P}(\mathbb{R}^{d})$ , the set of all one-dimensional linear subspaces
+of $\mathbb{R}^{d}$ . Meaning, for every $u\in\mathbb{R}^{d}\setminus\{0\}$ , we have 
+
+ $\ell=\operatorname{span}(u)=\left\{\lambda u\ \middle|\ \lambda\in\mathbb{R}\right\}\in\mathbb{P}(\mathbb{R}^{d}).$ 
+
+ We say that $\ell$ is the direction determined by $u$ . Given two distinct points $p,q\in\mathbb{R}^{d}$ , we denote $pq=q-p$ . Each direction $\ell\in\mathbb{P}(\mathbb{R}^{d})$ corresponds to two opposite sub-directions $u_{1},u_{2}\in\mathbb{S}^{d-1}$ that are parallel to $\ell$ and opposite to each other, meaning $\|u_{1}\|=\|u_{2}\|=1$ , $\operatorname{span}(u_{1})=\operatorname{span}(u_{2})=\ell$ , and $u_{2}=-u_{1}$ . 
+
+ Let $S\subset\mathbb{R}^{d}$ be a non-empty finite set of points. Given a direction $\ell\in\mathbb{P}(\mathbb{R}^{d})$ , choose an arbitrary $u\in\mathbb{R}^{d}\setminus\{0\}$ such that $\ell=\operatorname{span}(u)$ , and define 
+
+ $m_{S}(\ell)=\left|\left\{\langle{p},{u}\rangle\ \middle|\ p\in S\right\}\right|.$ 
+
+ This is a well-defined positive integer, since replacing $u$ by a non-zero scalar multiple of it does not change the number of distinct values. We may occasionally abuse notation and write $m_{S}(u)$ . Geometrically, $m_{S}(\ell)$ is the number of affine hyperplanes perpendicular to $\ell$ that meet $S$ . We call $S$ all-even if $m_{S}(\ell)$ is even for all $\ell\in\mathbb{P}(\mathbb{R}^{d})$ . 
+
+ For the case $d=3$ , a direction $\ell\in\mathbb{P}(\mathbb{R}^{3})$ such that $m_{S}(\ell)$ is odd is called an odd plane direction for $S$ . We formulate Seoane-Sepúlveda’s question as follows: 
+
+ Question 1.1 (Seoane-Sepúlveda) . 
+
+ Is it true that every finite nonempty set $S\subset\mathbb{R}^{3}$ has an odd plane direction? 
+
+ We conjecture that the answer is positive. In other words: 
+
+ Conjecture 1.2 (weak conjecture) . 
+
+ There exists no all-even set in $\mathbb{R}^{3}$ : For every finite nonempty set $S\subset\mathbb{R}^{3}$ there exists a direction $\ell\in\mathbb{P}(\mathbb{R}^{3})$ with $m_{S}(\ell)$ odd. 
+
+ Clearly, if $|S|$ is odd, then a generic direction is an odd plane direction for $S$ . Also, if $S$ is coplanar, then a normal direction to the plane containing $S$ is an odd plane direction for $S$ . Furthermore, for $S$ to be all-even, it cannot be centrally symmetric: Suppose $S$ is centrally symmetric around the origin, and let $\pi$ be a plane containing the origin and at least one point of $S$ . Then $S\setminus\pi$ consists of two symmetric parts, so an even number of additional planes parallel to $\pi$ are required to cover $S$ . Hence, $m_{S}(\ell)$ is odd for the direction $\ell$ orthogonal to $\pi$ . 
+
+ Thus, any all-even set in $\mathbb{R}^{3}$ , if it exists, must have even size, it must affinely span $\mathbb{R}^{3}$ , and it cannot be centrally symmetric. 
+
+ The same question can be asked in any dimension. Moreover, if the answer is yes in $\mathbb{R}^{d}$ , then the answer is yes in $\mathbb{R}^{k}$ for every $k\geq d$ . Indeed, let $S\subset\mathbb{R}^{k}$ be finite, and let $\pi:\mathbb{R}^{k}\to\mathbb{R}^{d}$ be a surjective linear map. By the assumed result in $\mathbb{R}^{d}$ , applied to $\pi(S)$ , there exists $u\neq 0$ such that $m_{\pi(S)}(u)$ is odd. Since $\pi$ is surjective, $\pi^{*}(u)\neq 0$ , and $m_{S}(\pi^{*}(u))=m_{\pi(S)}(u)$ , which is odd. 
+
+ Seoane-Sepúlveda showed that the answer is no in $\mathbb{R}^{2}$ , by constructing the all-even planar set shown in Figure  1 , which Santos presented at the same session. 
+
+ $0$ $1$ $2$ $3$ $4$ $5$ $6$ $7$ $8$ $9$ $10$ $11$ $12$ $13$ $14$ 
+ Figure 1. Juan Benigno Seoane-Sepúlveda’s example of a planar all-even set: the vertices of a regular $15$ -gon with the vertices $0,5,10$ of a regular triangle removed. For every direction, the set is covered by an even number of parallel lines. 
+
+ One central contribution of our paper is a formulation that connects the three-dimensional problem with a rigidity property of planar configurations. We consider the stronger assertion that every finite set affinely spanning $\mathbb{R}^{3}$ has a direction with an odd number of occupied parallel lines, and prove that it is equivalent to height-rigidity of every planar all-even set. Here height-rigidity means that any assignment of heights preserving parallelism of secants is the restriction of an affine function. We develop three approaches to determine the validity of this assertion: propagation from small rigid subsets, a matrix formulation that relates all-evenness to the parity of directional ranks, and an analysis of configurations supported on few parallel lines. We construct several finite and infinite families admitting monotonically contagious triangles, and prove that every planar all-even set supported on at most six parallel lines is height-rigid, without any bound on the number of points on those lines. 
+
+ Organization of the paper 
+
+ Sections  2 and  3 introduce our stronger conjecture and establish its equivalence to height-rigidity of planar all-even sets. Section  4 develops the algebraic formulation of height-rigidity, and Section  5 introduces the hierarchy of contagion properties. Section  6 presents constructions of planar all-even sets. Section  7 studies singly-determined directions, providing tools for the proof of the six-line theorem in Section  8 . Section  9 concludes with a discussion of some open problems. Appendix  A contains the classification of non-collinear six-point sets with no singly-determined direction used in Section  8 . 
+
+ 2. line-all-even sets and a stronger conjecture 
+
+ Let $S\subset\mathbb{R}^{d}$ be a nonempty finite point set. For a direction $\ell\in\mathbb{P}(\mathbb{R}^{d})$ , let 
+
+ $\pi_{\ell}:\mathbb{R}^{d}\to\mathbb{R}^{d}/\ell$ 
+
+ be the quotient map, and define 
+
+ $n_{S}(\ell)=|\pi_{\ell}(S)|.$ 
+
+ Equivalently, $n_{S}(\ell)$ is the number of affine lines parallel to $\ell$ that meet $S$ . We say that $\ell$ is a secant direction of $S$ if it is determined by a pair of points of $S$ . A direction $\ell$ such that $n_{S}(\ell)$ is odd is called an odd line direction for $S$ . We call $S$ line-all-even if it has no odd line direction. Clearly, if $|S|$ is odd, then every non-secant direction of $S$ is an odd line direction. Hence, every line-all-even set in $\mathbb{R}^{d}$ must have even size. Furthermore, every all-even set in $\mathbb{R}^{2}$ , when considered as a subset of $\mathbb{R}^{d}$ , is clearly a line-all-even set. 
+
+ We conjecture the following in dimension $3$ : 
+
+ Conjecture 2.1 (strong conjecture) . 
+
+ Let $S\subset\mathbb{R}^{3}$ be a finite set that affinely spans $\mathbb{R}^{3}$ . Then there exists a direction $\ell\in\mathbb{P}(\mathbb{R}^{3})$ such
+that $n_{S}(\ell)$ is odd. 
+
+ The strong conjecture implies the weak conjecture by the following observation, which Santos also presented at the same open problems session: 
+
+ Proposition 2.2 . 
+
+ Let $S\subset\mathbb{R}^{3}$ be finite. If $S$ has an odd line direction, then it has an odd plane direction. In other words, if $S$ is all-even then it is line-all-even. 
+
+ Proof. 
+
+ Let $\ell\in\mathbb{P}(\mathbb{R}^{3})$ be a direction such that $n_{S}(\ell)$ is odd. Choose a non-zero vector $u\in\ell^{\perp}$ generically, so that distinct affine lines parallel to $\ell$ and meeting $S$ lie in distinct affine planes perpendicular to $u$ . Then these planes are exactly the occupied $u$ -levels of $S$ , hence $m_{S}(u)=n_{S}(\ell)$ , and $u$ determines an odd plane direction for $S$ .
+∎ 
+
+ Since any all-even set in $\mathbb{R}^{3}$ must affinely span $\mathbb{R}^{3}$ , the strong conjecture indeed implies the weak conjecture. Hence, a proof of the strong conjecture would give a positive answer to Seoane-Sepúlveda’s original question in $\mathbb{R}^{3}$ . 
+
+ As in the case of the weak conjecture, the validity of the strong conjecture can be asked in any dimension, and, if the answer is yes in $\mathbb{R}^{d}$ , then the answer is yes in $\mathbb{R}^{k}$ for every $k\geq d\geq 2$ . Indeed, let $S\subset\mathbb{R}^{k}$ be finite, of even size, that affinely spans $\mathbb{R}^{k}$ . Choose a generic surjection $\pi:\mathbb{R}^{k}\to\mathbb{R}^{d}$ , that is injective on $S$ , and which creates no new parallelisms among the secants of $S$ . Such a map exists by choosing $\ker(\pi)$ to avoid the finitely many secant lines and the finitely many $2$ -planes spanned by pairs of nonparallel secants. By the assumed result in $\mathbb{R}^{d}$ , applied to $\pi(S)$ , there exists a direction $\ell$ such that $n_{\pi(S)}(\ell)$ is odd. Since $\left|S\right|$ is even, $\ell$ must be a secant direction determined by some $\pi(p),\pi(q)\in\pi(S)$ . By the fact that no new parallelisms were created by $\pi$ we deduce that 
+
+ $n_{S}(L)=n_{\pi(S)}(\ell)$ 
+
+ for $L=\operatorname{span}(q-p)\subset\mathbb{R}^{k}$ . 
+
+ 3. Height-rigidity and the strong conjecture 
+
+ The purpose of this section is to relate the strong conjecture to a rigidity property of planar all-even sets. Let us first note how the terminology from Sections  2 and  1 specializes to the plane. Let $A\subset\mathbb{R}^{2}$ be finite. Then $n_{A}(\ell)$ is the number of affine lines parallel to $\ell$ that meet $A$ . In dimension two it is also equivalent to the hyperplane counting function. Indeed, if $L\in\mathbb{P}(\mathbb{R}^{2})$ is a direction and $\ell=L^{\perp}$ , then the affine hyperplanes perpendicular to $L$ are exactly the affine lines parallel to $\ell$ . Hence 
+
+ $m_{A}(L)=n_{A}(\ell).$ 
+
+ Thus, for finite subsets of $\mathbb{R}^{2}$ , the all-even and line-all-even conditions coincide. We shall therefore simply say that $A$ is all-even if $n_{A}(\ell)$ is even for every direction $\ell\in\mathbb{P}(\mathbb{R}^{2})$ . Notice that every all-even set has even cardinality, since for a generic direction $\ell$ no two points of $A$ lie on the same affine line parallel to $\ell$ , and therefore $n_{A}(\ell)=|A|$ . 
+
+ 3.1. Admissible height functions 
+
+ Let $A\subset\mathbb{R}^{2}$ be finite. A height function on $A$ is a
+function 
+
+ $z:A\to\mathbb{R}.$ 
+
+ It defines a lift of $A$ to $\mathbb{R}^{3}$ : 
+
+ $\widetilde{A}_{z}=\left\{(a,z(a))\ \middle|\ a\in A\right\}.$ 
+
+ (1) 
+
+ We say that $z$ is admissible if planar parallel secants lift to parallel secants with the correct scaling. Explicitly, whenever $p,q,r,s\in A$ , $p\neq q$ , $r\neq s$ , and 
+
+ $q-p=\lambda(s-r)$ 
+
+ for some $\lambda\in\mathbb{R}\setminus\{0\}$ , we require 
+
+ $z(q)-z(p)=\lambda(z(s)-z(r)).$ 
+
+ Equivalently, if two planar secants of $A$ are parallel, then the corresponding lifted secants in $\widetilde{A}_{z}$ are parallel in $\mathbb{R}^{3}$ . Note that we could have $q=s$ , in which case, the condition requires that three different collinear points $p,q,r$ be lifted to collinear points. 
+
+ The main property of admissible height functions is the following: 
+
+ Lemma 3.1 . 
+
+ Let $A\subset\mathbb{R}^{2}$ be a finite planar subset, let $z:A\to\mathbb{R}$ be an admissible height function, and let $\widetilde{A}_{z}$ be the lift of $A$ as in ( 1 ). Then $A$ is all-even if and only if $\widetilde{A}_{z}$ is line-all-even. 
+
+ Proof. 
+
+ If $|A|$ is odd, then $A$ is not all-even and $\widetilde{A}_{z}$ is not line-all-even. Hence, suppose $|A|$ is even. 
+
+ Suppose first that $A$ has an odd line direction $\ell\in\mathbb{P}(\mathbb{R}^{2})$ . Then $\ell$ must be a secant direction of $A$ , determined by two points $p,q\in A$ . Let $\hat{\ell}$ be the direction determined by the lifted points $(p,z(p))$ , $(q,z(q))$ . Since the height function $z$ preserves collinearities, we have $n_{A}(\ell)=n_{\widetilde{A}_{z}}(\hat{\ell})$ . Hence, $\widetilde{A}_{z}$ has an odd line direction as well. 
+
+ Conversely, suppose $\widetilde{A}_{z}$ has an odd line direction $\hat{\ell}\in\mathbb{P}(\mathbb{R}^{3})$ . Again, $\hat{\ell}$ must be a secant direction of $\widetilde{A}_{z}$ , determined by two points $(p,z(p))$ , $(q,z(q))$ . Let $\hat{L}_{1},\ldots,\hat{L}_{k}$ be the lines with direction $\hat{\ell}$ covering $\widetilde{A}_{z}$ , where $k$ is odd. The orthogonal projection of $\mathbb{R}^{3}$ into $\mathbb{R}^{2}$ cannot make any two of lines $\hat{L}_{i}$ , $\hat{L}_{j}$ coincide: Points $(r,z(r))\in\hat{L}_{i}$ , $(s,z(s))\in\hat{L}_{j}$ on these lines would satisfy $pq\parallel rs$ , which would imply that $z$ is not admissible. Hence, letting $\ell$ be the direction determined by $pq$ , we have $n_{A}(\ell)=k$ , so $A$ has an odd direction.
+∎ 
+
+ We call $A$ height-rigid if every admissible height function on $A$ is affine on $A$ , that is, if every admissible $z:A\to\mathbb{R}$ has the form 
+
+ $z(x,y)=\alpha x+\beta y+\gamma$ 
+
+ on the points of $A$ . 
+
+ 3.2. The rigidity reduction 
+
+ We first record the generic projection fact that will be used in the reduction. 
+
+ Lemma 3.2 . 
+
+ Let $S\subset\mathbb{R}^{3}$ be finite. There exists a surjective linear map
+ $\pi:\mathbb{R}^{3}\to\mathbb{R}^{2}$ such that $\pi$ is injective on $S$ and creates no new
+parallelisms among secants of $S$ . Namely, whenever $p,q,r,s\in S$ , $p\neq q$ ,
+ $r\neq s$ , and 
+
+ $\pi(q)-\pi(p)\parallel\pi(s)-\pi(r),$ 
+
+ we already have 
+
+ $q-p\parallel s-r.$ 
+
+ Proof. 
+
+ Choose the kernel of $\pi$ to be a line $K\subset\mathbb{R}^{3}$ . We need to avoid
+finitely many bad choices of $K$ . 
+
+ First, $K$ should contain no non-zero secant vector $q-p$ with $p,q\in S$ .
+This guarantees that $\pi$ is injective on $S$ . 
+
+ Second, if $q-p$ and $s-r$ are non-parallel secant vectors of $S$ , then $K$ 
+should not lie in the plane $\operatorname{span}(q-p,s-r)$ . There are only
+finitely many such planes, so a generic line $K$ avoids all of them. 
+
+ Now suppose that 
+
+ $\pi(q)-\pi(p)\parallel\pi(s)-\pi(r).$ 
+
+ Then some non-trivial linear combination of $q-p$ and $s-r$ lies in $K$ .
+If $q-p$ and $s-r$ were not parallel, then $K$ would lie in
+ $\operatorname{span}(q-p,s-r)$ , contrary to the choice of $K$ . Hence
+ $q-p\parallel s-r$ .
+∎ 
+
+ Theorem 3.3 (Rigidity reduction) . 
+
+ The strong conjecture in $\mathbb{R}^{3}$ (Conjecture 2.1 ) is equivalent to the statement: every all-even set $A\subset\mathbb{R}^{2}$ is height-rigid. 
+
+ Proof. 
+
+ Suppose first that there exists an all-even set $A\subset\mathbb{R}^{2}$ that is not height-rigid. Then $A$ has an admissible height function $z$ such that $\widetilde{A}_{z}$ affinely spans $\mathbb{R}^{3}$ . But Lemma 3.1 implies that $\widetilde{A}_{z}$ is line-all-even, contradicting Conjecture 2.1 . 
+
+ For the other direction, suppose that every all-even set in $\mathbb{R}^{2}$ is height-rigid. Suppose, contrary to Conjecture 2.1 , that there exists a line-all-even set $\hat{A}\subset\mathbb{R}^{3}$ that affinely spans $\mathbb{R}^{3}$ . Let $\pi$ be the map guaranteed by Lemma 3.2 . By applying a shear parallel to the $xy$ -plane, we can assume without loss of generality that that $\pi$ is in fact an orthogonal projection (since affinities preserve parallelisms as well as the line-all-even property). In other words, $\pi$ maps every point $(a_{x},a_{y},a_{z})\in\hat{A}$ into $(a_{x},a_{y})\in A\subset\mathbb{R}^{2}$ . But then, the height function $z:A\to\mathbb{R}$ that provides back the $z$ -coordinate $a_{z}$ of every point $(a_{x},a_{y})\in A$ , is an admissible height function, contradicting the assumption that $A$ is height-rigid.
+∎ 
+
+ 4. The rigidity matrix: an algebraic formulation 
+
+ The definition of height-rigidity can be expressed in algebraic terms. Let 
+
+ $A=\{a_{1},\ldots,a_{n}\}\subset\mathbb{R}^{2}$ 
+
+ be finite and non-collinear, and let $\mathbf{e}_{1},\ldots,\mathbf{e}_{n}$ denote the standard basis of $\mathbb{R}^{n}$ . The height-rigidity matrix $R(A)$ has a column for each point of $A$ , and has a row for each parallel pair of secants. That is, whenever we have two parallel secants $\{i,j\}$ and $\{k,l\}$ satisfying 
+
+ $a_{j}-a_{i}=\lambda(a_{l}-a_{k}),$ 
+
+ we include the row 
+
+ $\mathbf{e}_{j}-\mathbf{e}_{i}-\lambda\mathbf{e}_{l}+\lambda\mathbf{e}_{k}.$ 
+
+ The secants may share a point. Their orientations and order affect the row only by a non-zero scalar. Repeated rows are retained. 
+
+ Considering a height function on $A$ as a vector $\mathbf{z}=(z_{1},\dots,z_{n})\in\mathbb{R}^{n}$ , the equation 
+
+ $R(A)\cdot\mathbf{z}=0$ 
+
+ is precisely the condition that $\mathbf{z}$ be admissible. In other words, the kernel of $R(A)$ is the space of admissible height functions. Writing $x_{A},y_{A}$ for the coordinate vectors of $A$ , the kernel always contains the $3$ -dimensional space of affine heights 
+
+ $\operatorname{span}\left(\mathbf{1},x_{A},y_{A}\right)\subseteq\ker R(A).$ 
+
+ Thus, we have 
+
+ $A\text{ is height-rigid}\quad\Longleftrightarrow\quad\dim\ker R(A)=3$ 
+
+ (2) 
+
+ and, more generally, the dimension of the space of admissible heights modulo affine heights is $n-3-\operatorname{rank}R(A)$ . 
+
+ Height-rigidity is a special case of affine rigidity in the sense of
+Gortler et al.  [ 4 ] . Associate to $A$ the hypergraph whose
+hyperedges are its collinear triples and its non-collinear four-point
+subsets formed by two parallel secants. A height function is admissible
+precisely when its restriction to each hyperedge is the restriction of
+an affine function, which may depend on the hyperedge. The affine
+dependencies on these hyperedges span the row space of $R(A)$ ;
+relations supported on four collinear points are already generated by
+the triple relations. Thus $R(A)$ has the same row space as a strong
+affinity matrix for this realised hypergraph, and the criterion
+ $\dim\ker R(A)=3$ is the corresponding affine-rigidity criterion
+ [ 4 , Theorem 1] . 
+
+ Having characterized height-rigidity by the rank of $R(A)$ , we now express the all-even condition in terms of the ranks of its row blocks, grouped by secant direction. For each secant direction $\ell$ , let 
+
+ $\mathcal{E}_{\ell}(A)=\left\{\{i,j\}\in\tbinom{[n]}{2}\ \middle|\ a_{j}-a_{i}\in\ell\right\}.$ 
+
+ These secant-direction blocks partition $\binom{[n]}{2}$ . Let $R_{\ell}(A)$ consist of the rows of $R(A)$ generated by pairs of secants in $\mathcal{E}_{\ell}(A)$ . Thus, after permuting its rows, $R(A)$ has the block form 
+
+ $R(A)=\begin{pmatrix}R_{\ell_{1}}(A)\\
+\vdots\\
+R_{\ell_{m}}(A)\end{pmatrix},$ 
+
+ where $\ell_{1},\ldots,\ell_{m}$ are the secant directions of $A$ . A singleton secant-direction block contributes no rows. 
+
+ Proposition 4.1 (Directional rank) . 
+
+ For every secant direction $\ell$ , 
+
+ $\dim\ker R_{\ell}(A)=n_{A}(\ell)+1,\qquad\operatorname{rank}R_{\ell}(A)=n-n_{A}(\ell)-1.$ 
+
+ Proof. 
+
+ Let $L_{1},\ldots,L_{c}$ be the occupied lines parallel to $\ell$ , where $c=n_{A}(\ell)$ , and choose a linear functional $\varphi:\mathbb{R}^{2}\to\mathbb{R}$ that does not vanish on $\ell$ . The equations of $R_{\ell}(A)$ hold exactly when 
+
+ $z_{i}=\sigma\varphi(a_{i})+\gamma_{r}\qquad\text{for }a_{i}\in L_{r},$ 
+
+ with one common slope $\sigma$ and one intercept $\gamma_{r}$ per occupied line. Since some $L_{r}$ contains two points, these $c+1$ parameters are uniquely determined by $\mathbf{z}$ . The nullity is therefore $c+1$ , and the rank formula follows.
+∎ 
+
+ Corollary 4.2 . 
+
+ The set $A$ is all-even if and only if $n$ is even and $\operatorname{rank}R_{\ell}(A)$ is odd for every secant direction $\ell$ . 
+
+ Proof. 
+
+ Apply Proposition  4.1 to secant directions. Every other direction has $n$ occupied lines.
+∎ 
+
+ The rigidity matrix records enough information to determine whether $A$ is all-even: 
+
+ Proposition 4.3 (Combinatorial reconstruction) . 
+
+ The row space of $R(A)$ determines, up to relabeling the points, the secant-direction blocks and the occupied-line partition for each block. In particular, it determines the counts $n_{A}(\ell)$ and whether $A$ is all-even. 
+
+ Proof. 
+
+ Put $W=\operatorname{row}R(A)$ . For distinct secants $\{i,j\}$ and $\{k,l\}$ and any $\lambda\neq 0$ , we have 
+
+ $a_{j}-a_{i}=\lambda(a_{l}-a_{k})\quad\Longleftrightarrow\quad\mathbf{e}_{j}-\mathbf{e}_{i}-\lambda(\mathbf{e}_{l}-\mathbf{e}_{k})\in W.$ 
+
+ The forward implication follows from the definition of $R(A)$ . The reverse follows because every vector in $W$ annihilates $x_{A}$ and $y_{A}$ . 
+
+ This criterion recovers the blocks $\mathcal{E}_{\ell}(A)$ . For each block, the connected components of the graph $\left([n],\mathcal{E}_{\ell}(A)\right)$ , including isolated vertices, are precisely the occupied lines parallel to $\ell$ . Their numbers and sizes give the claimed data; non-secant directions have $n$ occupied lines.
+∎ 
+
+ Remark 4.4 . 
+
+ Different direction blocks may contain proportional rows. For example, a parallelogram relation 
+
+ $a_{p}+a_{q}=a_{r}+a_{s}$ 
+
+ gives the same row, up to scaling, for both $a_{p}a_{r}\parallel a_{q}a_{s}$ and $a_{p}a_{s}\parallel a_{q}a_{r}$ . Thus the blocks classify the generating secants, not disjoint sets of numerical row values. 
+
+ Proposition 4.5 (Affine reconstruction) . 
+
+ If $A$ is height-rigid, the row space of $R(A)$ determines $A$ up to affine equivalence and relabelling. 
+
+ Proof. 
+
+ Choose a basis $\{\mathbf{1},x,y\}$ of $\ker R(A)$ . Since $\{\mathbf{1},x_{A},y_{A}\}$ is another basis, the points $(x_{i},y_{i})$ are obtained from the original points $a_{i}$ by an invertible affine transformation.
+∎ 
+
+ Both reconstruction results survive row reduction. The height-rigidity assumption is essential for the second: when $\dim\ker R(A)>3$ , the original subspace of affine heights is not, in general, determined by the row space alone. 
+
+ Remark 4.6 . 
+
+ By the rigidity reduction, the strong conjecture is equivalent to $\operatorname{rank}R(A)=n-3$ for every non-collinear planar all-even set $A$ . Corollary  4.2 translates all-evenness into parity conditions on the directional ranks. These ranks cannot simply be added, since the directional row spaces may intersect. The remaining problem is to establish the required global rank. 
+
+ 5. Contagion strategies 
+
+ We describe several propagation rules that provide sufficient conditions for height-rigidity. Throughout this section, $A\subset\mathbb{R}^{2}$ is finite and non-collinear, and $n=|A|$ . The strategies apply whether or not $A$ is all-even. 
+
+ 5.1. Contagious triangles 
+
+ Let $T=\{a,b,c\}\subseteq A$ be a non-collinear triple. Start with the partition of $A$ in which $T$ is one class and the remaining points are singleton sets. Repeatedly merge the classes containing $x,y$ whenever $xy\parallel pq$ , for some distinct points $p,q$ belonging to the same class. The secants $xy,pq$ may share an endpoint. The process terminates at a partition independent of the order of the merges. We call $T$ a contagious triangle if the terminal partition consists of one class. 
+
+ Lemma 5.1 . 
+
+ If $A$ has a contagious triangle, then $A$ is height-rigid. 
+
+ Proof. 
+
+ Let $z:A\to\mathbb{R}$ be admissible, let $f$ be the affine function agreeing with $z$ on $T$ , and put $h=z-f$ . Then $h$ is admissible and vanishes on $T$ . If $h(p)=h(q)$ and $y-x=\lambda(q-p)$ , admissibility gives 
+
+ $h(y)-h(x)=\lambda\left(h(q)-h(p)\right)=0.$ 
+
+ Thus $h$ is constant on every class throughout the process. If $T$ is contagious, $h$ vanishes on all of $A$ , so $z=f$ .
+∎ 
+
+ A triangle $T=\{a_{1},a_{2},a_{3}\}$ is called monotonically contagious if the remaining points can be ordered as $a_{4},\ldots,a_{n}$ so that, for every $r>3$ , 
+
+ $a_{r}-a_{k}\parallel a_{j}-a_{i}\qquad\text{for some }i,j,k 
+
+ Equivalently, starting with $U=T$ , one can repeatedly add a point $y\in A\setminus U$ for which $xy\parallel pq$ , with $x,p,q\in U$ and $p\neq q$ . This only uses merges that attach a singleton to the class containing $T$ . Consequently, every monotonically contagious triangle is contagious. 
+
+ 5.2. Contagion of directions 
+
+ For a finite set $X\subset\mathbb{R}^{2}$ , let 
+
+ $D(X)=\left\{\operatorname{span}(q-p)\ \middle|\ p,q\in X,\ p\neq q\right\}$ 
+
+ be the set of all directions determined by $X$ . Fix an integer $k\geq 3$ , and let 
+
+ $\mathcal{R}_{k}(A)=\left\{S\subseteq A\ \middle|\ S\text{ is non-collinear and height-rigid},\ |S|\leq k\right\}.$ 
+
+ Given a pair $L_{0}=\{d_{1},d_{2}\}\subseteq D(A)$ of distinct directions, define 
+
+ $U_{0}=L_{0},\qquad U_{t+1}=U_{t}\cup\bigcup_{\begin{subarray}{c}S\in\mathcal{R}_{k}(A)\\
+|D(S)\cap U_{t}|\geq 2\end{subarray}}D(S).$ 
+
+ The $k$ -closure of $L_{0}$ is 
+
+ $\operatorname{cl}_{k}(L_{0})=\bigcup_{t\geq 0}U_{t}.$ 
+
+ (3) 
+
+ We call $L_{0}$ $k$ -contagious if $\operatorname{cl}_{k}(L_{0})=D(A)$ , and write $P_{k}(A)$ for the assertion that $A$ has such a pair. Clearly, we have $P_{k}(A)\Longrightarrow P_{k+1}(A)$ . 
+
+ Proposition 5.2 . 
+
+ If $P_{k}(A)$ holds for some $k$ , then $A$ is height-rigid. 
+
+ Proof. 
+
+ Let $z$ be admissible. Subtract a linear function whose slopes in $d_{1},d_{2}$ agree with those of $z$ , obtaining an admissible function $h$ with zero slope in both directions. Such a linear function exists because $d_{1},d_{2}$ are distinct. Suppose $S\in\mathcal{R}_{k}(A)$ has two directions already known to have zero slope. Since $S$ is height-rigid, $h|_{S}$ is affine. Its linear part vanishes on two distinct directions, so $h|_{S}$ is constant. Hence every direction in $D(S)$ has zero slope. Induction proves this for every direction in the closure. If the pair is $k$ -contagious, $h$ is constant on $A$ , so $z$ is affine.
+∎ 
+
+ For $k=3$ , the set $\mathcal{R}_{3}(A)$ consists of all triples of non-collinear points; hence the rule simply adds the third side direction of a non-collinear triangle whenever its other two directions are infected. For $k=4$ , the additional sets in $\mathcal{R}_{4}(A)$ are characterized as follows. 
+
+ Lemma 5.3 . 
+
+ A non-collinear four-point set is height-rigid if and only if it contains three collinear points or two disjoint parallel secants. 
+
+ Proof. 
+
+ Its rigidity matrix has rank at most one. It has rank one exactly when it contains a non-zero row, which occurs precisely when two distinct secants are parallel. These either share an endpoint, giving three collinear points, or are disjoint.
+∎ 
+
+ 5.3. The hierarchy of contagion strategies 
+
+ Write $M(A)$ for the existence of a monotonically contagious triangle in $A$ , $C(A)$ for the existence of a contagious triangle in $A$ , and recall from Section  5.1 that we have $M(A)\Longrightarrow C(A)$ . 
+
+ Next, we show that $C(A)$ is in fact equivalent to $P_{3}(A)$ . 
+
+ Proposition 5.4 . 
+
+ The set $A$ has a contagious triangle if and only if $P_{3}(A)$ holds. Moreover, any two side directions of a contagious triangle form a $3$ -contagious pair. 
+
+ Proof. 
+
+ For the first direction, let $T$ be a contagious triangle, let $d_{1},d_{2}$ be any two side directions of $T$ , and let 
+
+ $U=\operatorname{cl}_{3}(\{d_{1},d_{2}\})$ 
+
+ be the final set of directions produced by the $3$ -contagion process, according to ( 3 ). We will show that $U=D(A)$ . Define 
+
+ $x\equiv_{U}y\quad\Longleftrightarrow\quad x=y\ \text{or}\ \operatorname{span}(y-x)\in U.$ 
+
+ This is an equivalence relation. Reflexivity and symmetry are immediate. For transitivity, suppose $x,y,z$ are distinct and the directions of $xy,yz$ belong to $U$ . If the points are collinear, $xz$ has the same direction; otherwise, the definition of $3$ -closure ensures that the third side direction also belongs to $U$ .
+We claim that, throughout the triangle-contagion process induced by $T$ , every class of the partition is contained in a single $\equiv_{U}$ -class. This follows by induction. Initially, the vertices of $T$ are $\equiv_{U}$ -equivalent because $d_{1},d_{2}\in U$ , and all other classes are singletons. Suppose the classes containing $x$ and $y$ are merged because $xy\parallel pq$ , where distinct $p,q$ lie in a common class. By the induction hypothesis, $p\equiv_{U}q$ , so the direction of $pq$ , and hence of $xy$ , belongs to $U$ . Thus $x\equiv_{U}y$ , meaning that the two classes being merged lie in the same $\equiv_{U}$ -class. Since $T$ is contagious by assumption, the procedure ends with the single class $A$ , i.e., all points are $\equiv_{U}$ -equivalent, giving $U=D(A)$ , as desired. 
+
+ For the second direction, suppose $\{d_{1},d_{2}\}$ is $3$ -contagious. Since $A$ is non-collinear, $A$ determines at least three directions. Hence there is a first addition, using a triangle $T$ with side directions $d_{1},d_{2}$ . Perform the triangle-contagion process starting with $T$ , and let $\mathcal{P}$ be the resulting partition obtained. We will show that $\mathcal{P}=\{A\}$ . Put 
+
+ $V=\bigcup_{B\in\mathcal{P}}D(B).$ 
+
+ Every secant $xy$ whose direction belongs to $V$ has both endpoints in one class: there are distinct $p,q$ in a common part with $xy\parallel pq$ , so otherwise another merge would be possible. Consequently, if two side directions of a non-collinear triangle belong to $V$ , all three vertices lie in one class, and its third side direction also belongs to $V$ . Since $d_{1},d_{2}\in D(T)\subseteq V$ , every direction added from $\{d_{1},d_{2}\}$ belongs to $V$ . Thus 
+
+ $D(A)=\operatorname{cl}_{3}(\{d_{1},d_{2}\})\subseteq V.$ 
+
+ Every pair of points therefore lies in one part of $\mathcal{P}$ , so $\mathcal{P}=\{A\}$ , as claimed.
+∎ 
+
+ To summarize the hierarchy of the contagion properties, we have: 
+
+ $M(A)\Longrightarrow C(A)\Longleftrightarrow P_{3}(A)\Longrightarrow P_{4}(A)\Longrightarrow\cdots\Longrightarrow P_{n}(A)\Longleftrightarrow A\text{ is height-rigid}.$ 
+
+ As we will show in Section 6 below, all the all-even sets we know of satisfy the strongest property $M$ . In the next subsection we show that the reverse implications do not hold in general. 
+
+ 5.4. Separation between contagion properties 
+
+ The following lemmata exhibit constructions of non-all-even sets that satisfy some of the weaker contagion properties but not the stronger ones. It is an open question whether there exists an all-even set that does not satisfy the strongest property $M$ . 
+
+ Figure 2. Left: The set $Q_{7}$ , which satisfies $C$ but not $M$ . Right: The set $Q_{6}$ , which satisfies $P_{4}$ but not $C$ . 
+
+ Lemma 5.5 . 
+
+ The (non-all-even) set $Q_{7}=\{a,b,c,d,e,f,g\}$ where 
+
+ $a=(0,0),\quad b=(0,1),\quad c=(1,2),\quad d=(2,0),\quad e=(3,2),\quad f=(4,0),\quad g=(4,3)$ 
+
+ satisfies $C$ but not $M$ . 
+
+ Proof. 
+
+ A contagious triangle in $Q_{7}$ is $\{a,b,c\}$ . Since $ac\parallel de$ , we merge the classes $\{d\}$ and $\{e\}$ into $\{d,e\}$ . Since $bc\parallel eg$ , we merge this latter class with $\{g\}$ into $\{d,e,g\}$ . Since $ab\parallel fg$ , we merge this latter class with $\{f\}$ into $\{d,e,f,g\}$ . Finally $df\parallel ce$ allows us to merge this latter class with $\{a,b,c\}$ . 
+
+ Our computer program verifies that $Q_{7}$ has no monotonically contagious triangle.
+∎ 
+
+ Lemma 5.6 . 
+
+ The (non-all-even) set $Q_{6}=\{a,b,c,d,e,f\}$ where 
+
+ $a=(1,5),\quad b=(0,4),\quad c=(2,4),\quad d=(4,3),\quad e=(2,1),\quad f=(4,0)$ 
+
+ satisfies $P_{4}$ but not $P_{3}$ . 
+
+ Proof. 
+
+ On the one hand, the initial pair of slopes $\{-1,1\}$ is $4$ -contagious. Indeed, we can proceed as follows: 
+
+ • 
+
+ The height-rigid subset $\{a,b,c,f\}$ (which contains slopes $-1,1$ ) infects slopes $-2,-5/3,0$ . 
+
+ • 
+
+ The height-rigid subset $\{c,d,e,f\}$ (which is height-rigid and contains slopes $-2,1$ ) infects slopes $-1/2,\infty$ . 
+
+ • 
+
+ Finally, subsets $\{a,c,d\}$ , $\{b,c,e\}$ , $\{a,c,e\}$ , $\{b,c,d\}$ infect the remaining slopes $-2/3$ , $-3/2$ , $-4$ , $-1/4$ . 
+
+ On the other hand, no triangle is contagious. Indeed, the following partitions of $Q_{6}$ are all terminal, in the sense that the triangle-contagion process cannot make any progress on them. 
+
+ $abcf\mid de,\quad abde\mid c\mid f,\quad acd\mid bef,\quad ace\mid bdf,\quad adf\mid b\mid ce,\\
+aef\mid b\mid cd,\quad a\mid bcd\mid ef,\quad a\mid bce\mid df,\quad ab\mid cdef.$ 
+
+ Furthermore, every possible initial triangle is contained in one of the classes of one of these partitions.
+∎ 
+
+ We omit constructions that separate $P_{k}$ from $P_{k+1}$ for every $k\geq 4$ . 
+
+ 6. Constructions of all-even sets in $\mathbb{R}^{2}$ 
+
+ Let $P_{n}=\left\{(\cos(2\pi i/n),\sin(2\pi i/n))\ \middle|\ 0\leq i 
+
+ In this section we present several other all-even sets, including some infinite families. The constructions presented here are of two types: 
+
+ • 
+
+ Subsets of a regular $n$ -gon $P_{n}$ . We call such sets cyclotomic . 
+
+ • 
+
+ Subsets of the integer grid $\mathbb{Z}^{2}$ . 
+
+ Regular polygons also arise in the study of planar point sets determining
+few directions. Ungar  [ 10 ] proved that a non-collinear set of $n$ 
+planar points determines at least $2\lfloor n/2\rfloor$ directions.
+Among $n$ -point sets with no three points collinear, Jamison  [ 5 ] 
+characterised those determining exactly $n$ directions as the affine
+images of the vertices of a regular $n$ -gon. Pilatte  [ 7 ] proved
+that, for $n\geq 7$ , a set of $n$ planar points with no three collinear
+that determines exactly $n+1$ directions is affinely equivalent to the
+vertex set of a regular $(n+1)$ -gon with one vertex removed. These results
+concern the total number of secant directions, whereas all-evenness
+constrains the parity of the occupied-line count in every direction. 
+
+ 6.1. Cyclotomic all-even sets 
+
+ Let $n$ be fixed, denote $[n]=\{0,\ldots,n-1\}$ , and denote $p_{i}=(\cos(2\pi i/n),\sin(2\pi i/n))$ for $i\in[n]$ . It is easy to verify that two pairs of points $p_{i}p_{j}$ , $p_{k}p_{\ell}$ determine the same direction if and only if $i+j\equiv k+\ell\pmod{n}$ . Hence, every direction determined by $P_{n}$ corresponds to an element of $[n]$ . 
+
+ The following generalization of Seoane-Sepúlveda’s example is also due to him and was presented by Santos at the same open problems session: 
+
+ Lemma 6.1 . 
+
+ For every $m\geq 1$ and $k\geq 0$ , the set $A=P_{(4m+1)(4k+3)}\setminus P_{4k+3}$ is all-even. 
+
+ Proof. 
+
+ Let $n=(4m+1)(4k+3)$ , and let 
+
+ $T=\{(4m+1)i:0\leq i 
+
+ so $A$ consists of all the points $p_{i}=(\cos(2\pi i/n),\allowbreak\sin(2\pi i/n))$ for $i\in[n]\setminus T$ . 
+
+ Consider a direction $\ell\in[n]$ . Let $S_{\ell}$ be the set of all sets $\{i,j\}$ such that $i+j\equiv\ell\pmod{n}$ . Since $n$ is odd, $S_{\ell}$ consists of $(n-1)/2$ pairs plus one singleton set $\{j\}$ with $2j\equiv\ell\pmod{n}$ . Since $n\equiv 3\pmod{4}$ , the set $S_{\ell}$ has even size. Now let us look at the set $T$ of omitted indices. We need to show that the number of sets in $S_{\ell}$ that are not subsets of $T$ is even. 
+
+ If $4m+1\mid\ell$ , then one element of $T$ is the index $j$ of the singleton set, and the remaining elements of $T$ appear together in $2k+1$ other pairs in $S_{\ell}$ . Hence, the number of sets in $S_{\ell}$ that are subsets of $T$ is even, and so the number of sets in $S_{\ell}$ that are not subsets of $T$ is even as well, as required. 
+
+ Now suppose $4m+1\nmid\ell$ . In this case, the $4k+3$ elements of $T$ appear in $4k+3$ different pairs in $S\ell$ . Hence, no set in $S\ell$ is a subset of $T$ , so the number of sets in $S_{\ell}$ that are not subsets of $T$ is even in this case as well.
+∎ 
+
+ Let us represent a subset of the vertices of a regular $n$ -gon by a binary string of length $n$ , where a $0$ denotes a vertex not in the set, and a $1$ denotes a vertex in the set. For example, Seoane-Sepúlveda’s original construction is given by the string $\mathtt{011110111101111}$ . 
+
+ Figure 3. All-even sets that are subsets of $P_{13}$ . 
+
+ Binary string 
+ $n$ 
+ Size 
+ M 
+ Aux. 
+
+ 0001110110111 
+ $13$ 
+ $8$ 
+ $\{3,4,7\}$ 
+ $\{3,4\}$ 
+
+ 0010100111111 
+ $13$ 
+ $8$ 
+ $\{2,4,7\}$ 
+ $\{2,7\}$ 
+
+ 0010111011101 
+ $13$ 
+ $8$ 
+ $\{2,4,6\}$ 
+ $\{2,4\}$ 
+
+ 00001101111011 
+ $14$ 
+ $8$ 
+ $\{4,5,7\}$ 
+ $\{4,7\}$ 
+
+ 0101011111011111 
+ $16$ 
+ $12$ 
+ $\{1,3,6\}$ 
+ $\{1,6\}$ 
+
+ 000001001010010000011101010111 
+ $30$ 
+ $12$ 
+ $\{5,13,20\}$ 
+ $\{5,28\}$ 
+
+ 000100010001110100100010010111 
+ $30$ 
+ $12$ 
+ $\{3,7,18\}$ 
+ $\{3,22\}$ 
+
+ 0000100100111011011110001010111 
+ $31$ 
+ $16$ 
+ $\{4,7,11\}$ 
+ $\{4,7\}$ 
+
+ 000100101110001001011100010110111 
+ $33$ 
+ $16$ 
+ $\{3,6,10\}$ 
+ $\{3,8\}$ 
+
+ 00000010101001011101011001000101111 
+ $35$ 
+ $16$ 
+ $\{6,8,13\}$ 
+ $\{6,15\}$ 
+
+ 00000011000010010011100011101011111 
+ $35$ 
+ $16$ 
+ $\{6,7,15\}$ 
+ $\{6,12\}$ 
+
+ 00010001010010011000100100110111111 
+ $35$ 
+ $16$ 
+ $\{3,7,12\}$ 
+ $\{3,7\}$ 
+
+ Table 1. Some cyclotomic all-even sets. 
+
+ Table 1 presents some cyclotomic all-even sets, encoded as binary strings. For each set, the table presents a monotonically contagious triangle (column “M”), which proves that the set is height-rigid. Column “Aux.” pertains to Lemma 6.5 below. 
+
+ Figure 3 shows the first three sets in the table. 
+
+ These sets were found by computer search (see code in the ancillary files). They exhaust, up to symmetry, all cyclotomic all-even sets not of the form $P_{n}\setminus P_{k}$ up to $n=35$ . 
+
+ In addition, every cyclotomic all-even set generates an infinite family of such sets: 
+
+ Lemma 6.2 . 
+
+ Let $a\in\{0,1\}^{m}$ be a binary string representing an all-even subset $A\subset P_{m}$ . Then, for every $k\geq 0$ , the subset $B\subset P_{m(4k+1)}$ represented by the binary string $b=a^{4k+1}=\underbrace{aa\cdots a}_{4k+1\text{ times}}$ , is all-even as well. 
+
+ Proof. 
+
+ Let $I_{a}=\{i\in[m]:a_{i}=1\}$ be the set of indices corresponding to $A$ . Then the set of indices corresponding to $B$ is $I_{b}=\{i+jm:i\in I_{a},j\in[4k+1]\}$ . Let $n=m(4k+1)$ . For every $i\in[n]$ we have $i\in I_{b}$ if and only if $i\bmod m\in I_{a}$ . 
+
+ Given $\ell\in[m]$ , let $S_{\ell}$ be the set of sets $\{i,j\}$ with $i,j\in[m]$ and $i+j\equiv\ell\pmod{m}$ . By assumption, for every $\ell\in[m]$ , the set $\{s\in S_{\ell}:s\cap I_{a}\neq\emptyset\}$ has even size. 
+
+ Given a set of indices $\tau=\{i,j\}$ with $i,j\in[n]$ , let $\overline{\tau}=\{i\bmod m,j\bmod m\}$ . 
+
+ Given $\ell\in[n]$ , let $T_{\ell}$ be the set of sets $\{i,j\}$ with $i,j\in[n]$ and $i+j\equiv\ell\pmod{n}$ . We need to prove that for every $\ell\in[n]$ , the set $\{t\in T_{\ell}:t\cap I_{b}\neq\emptyset\}$ has even size. Hence, let $\ell\in[n]$ be given, and denote $\ell^{\prime}=\ell\bmod m$ . 
+
+ Suppose first that $m=2m^{\prime}+1$ is odd. Then $n$ is odd as well. Thus, $|T_{\ell}|=(n+1)/2$ , and $T_{\ell}$ contains $(n-1)/2$ pairs plus one singleton $\{j\}$ . Specifically, the elements of $T_{\ell}$ are exactly $\tau_{0},\ldots,\tau_{(n-1)/2}$ where each $\tau_{i}=\{(j-i)\bmod n,(j+i)\bmod n\}$ . Denote $\sigma_{i}=\{(j-i)\bmod m,(j+i)\bmod m\}$ for $0\leq i\leq m^{\prime}$ . Then the elements of $S_{\ell^{\prime}}$ are exactly $\sigma_{0},\ldots,\sigma_{m^{\prime}}$ . 
+
+ Now look at the sequence $\overline{\tau_{0}},\overline{\tau_{1}},\ldots,\overline{\tau_{(n-1)/2}}$ . This sequence equals 
+
+ $\displaystyle\sigma_{0},\ldots,\sigma_{m^{\prime}},\sigma_{m^{\prime}},\ldots,\sigma_{0},\ldots,\sigma_{m^{\prime}},\quad\cdots\quad\sigma_{m^{\prime}}.$ 
+
+ Here, $\sigma_{0}$ appears $2k+1$ times, and each one of $\sigma_{1},\ldots,\sigma_{m^{\prime}}$ appears $4k+1$ times. These multiplicities are all odd, so as far as parity is concerned, it is the same as if each one of $\sigma_{0},\ldots,\sigma_{m^{\prime}}$ appeared once. By assumption, an even number of them intersect $I_{a}$ . Hence, an even number of $\tau_{0},\ldots,\tau_{(n-1)/2}$ intersect $I_{b}$ , as desired. 
+
+ Now suppose $m=2m^{\prime}$ is even. Here there are two sub-cases, depending on whether $\ell$ is even or odd. If $\ell$ is even, then $T_{\ell}$ contains $n/2-1$ pairs plus two antipodal singletons. Let $\{j\}$ be one of the singletons. Then the elements of $T_{\ell}$ are exactly $\tau_{0},\ldots,\tau_{n/2}$ where $\tau_{i}=\{(j-i)\bmod n,(j+i)\bmod n\}$ for each $i$ . Denote $\sigma_{i}=\{(j-i)\bmod m,(j+i)\bmod m\}$ for $0\leq i\leq m^{\prime}$ . As before, the elements of $S_{\ell^{\prime}}$ are exactly $\sigma_{0},\ldots,\sigma_{m^{\prime}}$ .
+In this case, the sequence $\overline{\tau_{0}},\ldots,\overline{\tau_{n/2}}$ equals 
+
+ $\displaystyle\sigma_{0},\ldots,\sigma_{m^{\prime}},\ldots,\sigma_{0},\ldots,\sigma_{m^{\prime}},\quad\cdots\quad\sigma_{m^{\prime}}.$ 
+
+ Here, $\sigma_{0}$ and $\sigma_{m^{\prime}}$ appear $2k+1$ times each, and each one of $\sigma_{1},\ldots,\sigma_{m^{\prime}-1}$ appears $4k+1$ times. These multiplicities are all odd, so we argue as before. 
+
+ Finally, if $\ell$ is odd, then $T_{\ell}$ contains $n/2$ pairs and no singletons. Let $\{j,j+1\}$ be one of the pairs (there are two pairs of this form). Then the elements of $T_{\ell}$ are exactly $\tau_{0},\ldots,\tau_{n/2-1}$ where $\tau_{i}=\{(j-i)\bmod n,(j+1+i)\bmod n\}$ for each $i$ . Denote $\sigma_{i}=\{(j-i)\bmod m,(j+1+i)\bmod m\}$ for $0\leq i 
+
+ $\sigma_{0},\ldots,\sigma_{m^{\prime}-1},\sigma_{m^{\prime}-1},\ldots,\sigma_{0},\sigma_{0},\ldots,\sigma_{m^{\prime}-1},\quad\cdots\quad\sigma_{m^{\prime}-1}.$ 
+
+ In this case each $\sigma_{i}$ appears $4k+1$ times. These multiplicities are all odd, so we proceed as before.
+∎ 
+
+ 6.2. Sets with integer coordinates 
+
+ The following sets are all-even (see Figure 4 ), as our computer program (see ancillary files) verifies: 
+
+ Figure 4. Some integer-coordinate all-even sets. Top left: Sets $S_{8}$ (black points only) and $S_{10}$ (black and red points). Bottom left: Set $S_{10}^{\prime}$ . Right: Sets $S_{14}$ (black points), $S_{16}$ (black and blue points), and $S_{18}$ (black, blue, and red points). 
+
+ $\displaystyle S_{8}$ 
+ $\displaystyle=\{(0,-1),(3,-1),(-4,0),(0,0),(6,0),(-1,1),(2,1),(0,2)\},$ 
+
+ $\displaystyle S_{10}$ 
+ $\displaystyle=S_{8}\cup\{(-2,0),(4,0)\},$ 
+
+ $\displaystyle S_{10}^{\prime}$ 
+ $\displaystyle=\{(1,1),(7,1),(2,3),(4,3),(5,3),(6,3),(7,3),(4,4),(1,5),(7,5)\},$ 
+
+ $\displaystyle S_{14}$ 
+ $\displaystyle=\{(-5,-5),(5,-5),(-1,-2),(1,-2),(-2,-1),(-1,-1),(2,-1),(-2,1),$ 
+
+ $\displaystyle\qquad(-1,1),(2,1),(-1,2),(1,2),(-5,5),(5,5)\},$ 
+
+ $\displaystyle S_{16}$ 
+ $\displaystyle=S_{14}\cup\{(-3,-3),(3,3)\},$ 
+
+ $\displaystyle S_{18}$ 
+ $\displaystyle=S_{16}\cup\{(-3,3),(3,-3)\}.$ 
+
+ Figure 5. The all-even set $A_{k}$ (here $k=1$ ). 
+
+ Furthermore, the following set $A_{k}$ , of size $10k+10$ , is all-even for every $k\geq 1$ (see Figure 5 ): 
+
+ $\displaystyle A_{k}$ 
+ $\displaystyle=\{(3i-1,-1):-k\leq i\leq k+1\}$ 
+
+ $\displaystyle{}\cup\{(2i-1,0):-3k-2\leq i\leq 3k+3,i\neq 1\}$ 
+
+ $\displaystyle{}\cup\{(3i+1,1):-k-1\leq i\leq k\}$ 
+
+ $\displaystyle{}\cup\{(-1,2)\}.$ 
+
+ Lemma 6.3 . 
+
+ The set $A_{k}$ is all-even for every $k\geq 1$ . 
+
+ Proof. 
+
+ The set $A_{k}$ is covered by four horizontal lines, so we only need to address the non-horizontal directions. 
+
+ Consider the set $B=B_{-1}\cup B_{0}\cup B_{1}$ where: 
+
+ $\displaystyle B_{-1}$ 
+ $\displaystyle=\{(3i-1,-1):-k\leq i\leq k+1\},$ 
+
+ $\displaystyle B_{0}$ 
+ $\displaystyle=\{(2i-1,0):-3k-2\leq i\leq 3k+3\},$ 
+
+ $\displaystyle B_{1}$ 
+ $\displaystyle=\{(3i+1,1):-k-1\leq i\leq k\}.$ 
+
+ The set $B$ is centrally-symmetric around the origin. Hence, for every direction $U$ determined by $B$ , the number of lines with direction $U$ that cover $B$ is odd if and only if one of these lines passes through the origin. This happens exactly for the directions of lines that pass through a point of $B_{-1}$ and the opposite point of $B_{1}$ . The set of inverse-slopes of these directions is 
+
+ $H=\{-3k-2,-3k+1,-3k+4,\ldots,3k+1\}.$ 
+
+ Now, $A_{k}$ is obtained from $B$ by removing point $q=(1,0)$ and adding point $p=(-1,2)$ . 
+
+ Let $J$ be the set of inverse-slopes of non-horizontal directions that lose no line by the removal of $q$ . These are exactly the directions determined by $qr$ for some $r\in B_{-1}\cup B_{1}$ . Hence, 
+
+ $\displaystyle J$ 
+ $\displaystyle=\{-3k-1,-3k+2,\ldots,3k+2\}\cup\{-3k-3,-3k,\ldots,3k\}$ 
+
+ $\displaystyle=I\setminus H,$ 
+
+ where 
+
+ $I=\{-3k-3,-3k-2,-3k-1,\ldots,3k+2\}.$ 
+
+ Now let us see which non-horizontal directions gain no line by the addition of $p$ . These are exactly the directions determined by $pr$ for some $r\in B$ . It is easy to check that the case $r\in B_{0}$ covers the cases $r\in B_{-1}$ , $r\in B_{1}$ as well. Hence, the inverse-slopes of the directions that gain no line is exactly $I$ . 
+
+ In summary, let $t$ be the inverse-slope of a non-horizontal direction. 
+
+ • 
+
+ If $t\in H$ , then the number of lines covering $B$ was odd, and the removal of $q$ and the addition of $p$ caused the loss of one line. 
+
+ • 
+
+ If $t\in I\setminus H$ , then the number of lines covering $B$ was even, and the removal of $q$ and the addition of $p$ caused no changes. 
+
+ • 
+
+ If $t\notin I$ , then the number of lines covering $B$ was even, and the removal of $q$ and the addition of $p$ caused the loss of one line and the gain of one line. 
+
+ Hence, for every direction, the number of lines covering $A_{k}$ is even.
+∎ 
+
+ 6.3. Contagion properties of these sets 
+
+ All the all-even sets we have presented in this section satisfy the strongest contagion property $M$ (existence of a monotonically contagious triangle). Our computer program (see ancillary files) verifies that each of the sets, except for the infinite families given by Lemmas 6.1 , 6.2 , and 6.3 , has a monotonically contagious triangle. We now prove that the infinite families given by Lemmas 6.1 and 6.3 , as well as those given by applying Lemma 6.2 to the binary strings of Table 1 , satisfy property $M$ as well. 
+
+ Lemma 6.4 . 
+
+ Every cyclotomic set of the form $A=P_{km}/P_{k}$ , $m\geq 5$ , has a monotonically contagious triangle. 
+
+ Proof. 
+
+ Let $p_{i}=(\cos(2\pi i/n),\sin(2\pi i/n))$ , and note that $\{p_{1},p_{2},p_{3}\}\in A$ and that $A$ is not missing any consecutive pair $p_{i},p_{i+1}$ . We claim that, starting with the initial triangle $\{p_{1},p_{2},p_{3}\}$ , we can infect all subsequent points of $A$ in sequential order. Indeed, suppose we want to infect $p_{i}$ , $i\geq 4$ , and that we have already infected all previous points. If $p_{i-1}\in A$ , then we use $p_{1}p_{i}\parallel p_{2}p_{i-1}$ . And if $p_{i-1}\notin A$ , then $p_{i-2}\in A$ , so we use $p_{1}p_{i}\parallel p_{3}p_{i-2}$ .
+∎ 
+
+ Our next task is to prove that for every binary string $b$ listed in Table 1 and every $k$ , the cyclotomic set represented by $b^{4k+1}$ has a monotonically contagious triangle. 
+
+ For this, we define an auxiliary contagion rule for cyclotomic sets $A\subseteq P_{n}$ as follows: We start by taking an initial pair $U=\{p_{i},p_{j}\}$ for some $p_{i},p_{j}\in A$ . Whenever $p_{z}\in A\setminus U$ and there exist elements $p_{w},p_{x},p_{y}\in U$ with $w+x\equiv y+z\pmod{n}$ , where $w,x$ are not necessarily distinct , we let $U\leftarrow U\cup\{p_{z}\}$ . If we reach $U=A$ then we say that the initial pair $\{p_{i},p_{j}\}$ is auxiliary-contagious . 
+
+ There are two differences between this rule and the normal monotonic contagion rule: Here we start with a pair instead of a triple, and here we allow $w=x$ whereas in the normal rule this is disallowed. 
+
+ Lemma 6.5 . 
+
+ Let $p_{0},\ldots,p_{n-1}$ be the points of $P_{n}$ listed in the standard order. Suppose $\{p_{i},p_{j}\}$ is an auxiliary-contagious pair in the cyclotomic set $A\subseteq P_{n}$ . Let $b\in\{0,1\}^{n}$ be the binary string representing $A$ , and let $k\geq 2$ . Then $\{q_{i},q_{j},q_{i+n}\}$ is a monotonically contagious triangle in the cyclotomic set $B\subseteq P_{nk}$ corresponding to $b^{k}$ , where $q_{0},\ldots,q_{nk-1}$ are the points of $P_{nk}$ listed in the standard order. 
+
+ Proof. 
+
+ Start the contagion process of $B$ by infecting $q_{j+n},q_{j+2n},\ldots,q_{j+(k-1)n}$ via $q_{i+n}q_{j+un}\parallel q_{i}q_{j+(u+1)n}$ for $u=0,1,\ldots,k-2$ (indices are modulo $kn$ ). Using a similar approach, infect $q_{i+2n},q_{i+3n},\ldots,q_{i+(k-1)n}$ . In general, we can ensure that whenever some $q_{u}$ is infected, all $q_{u^{\prime}}$ with $u^{\prime}\equiv u\pmod{n}$ are infected as well. 
+
+ We emulate the auxiliary contagion process on $A$ . Whenever the auxiliary process uses $p_{w},p_{x},p_{y}\in A$ to infect $p_{z}\in A$ via $w+x\equiv y+z\pmod{n}$ (in which we could have $w=x$ ), we take some indices $w^{\prime},x^{\prime},y^{\prime}\in[nk]$ such that $w^{\prime}\equiv w\pmod{n}$ , $x^{\prime}\equiv x\pmod{n}$ , $y^{\prime}\equiv y\pmod{n}$ , $z^{\prime}\equiv z\pmod{n}$ , and such that $w^{\prime}\neq x^{\prime}$ (which is possible since $k\geq 2$ ) to infect $q_{z^{\prime}}$ via $q_{w^{\prime}}q_{x^{\prime}}\parallel q_{y^{\prime}}q_{z^{\prime}}$ . Then we infect all $q_{z^{\prime\prime}}$ with $z^{\prime\prime}\equiv z^{\prime}\pmod{n}$ , and we continue with the next step of the process on $A$ .
+∎ 
+
+ Since every binary string in Table 1 contains an auxiliary-contagious pair, as shown in the last column of the table, every cyclotomic set generated from these strings via Lemma 6.2 is monotonically contagious, as claimed. 
+
+ Lemma 6.6 . 
+
+ For every $k\geq 1$ , the set $A_{k}$ of Lemma 6.3 has a monotonically contagious triangle. 
+
+ Proof. 
+
+ The triangle $\{a,b,c\}$ with $a=(-1,2)$ , $b=(-2,1)$ , $c=(1,1)$ is monotonically contagious. Indeed, the direction $ab$ allows us to infect points $(-3,0)$ and $(-4,-1)$ . Then the horizontal direction $bc$ allows us to infect all the remaining points.
+∎ 
+
+ 7. Singly-determined directions and their significance 
+
+ Let $S\subset\mathbb{R}^{d}$ be a finite set. We say that $S$ singly-determines direction $\ell\in\mathbb{P}(\mathbb{R}^{d})$ if there exists a unique pair of points $p,q\in S$ that determine direction $\ell$ . 
+
+ Lemma 7.1 . 
+
+ If $S\subset\mathbb{R}^{d}$ singly-determines some direction $\ell$ , then $S$ has an odd line direction. 
+
+ Proof. 
+
+ We have already shown that if $|S|$ is odd then $S$ has an odd line direction. If $|S|$ is even, then the singly-determined direction $\ell$ is an odd line direction.
+∎ 
+
+ In particular, if $S\subset\mathbb{R}^{2}$ singly-determines some direction, then $S$ is not all-even, and if $S\subset\mathbb{R}^{3}$ singly-determines some direction, then $S$ is not line-all-even (and hence not all-even either). 
+
+ Lemma 7.2 . 
+
+ Let $S\subset\mathbb{R}^{2}$ be all-even. Then $n_{S}(\ell)\geq 4$ for all $\ell\in\mathbb{P}(\mathbb{R}^{2})$ . 
+
+ Proof. 
+
+ Suppose for a contradiction that there exists a direction $\ell\in\mathbb{P}(\mathbb{R}^{2})$ with $n_{S}(\ell)=2$ . Let $L_{1},L_{2}$ be the two lines with direction $\ell$ that cover $S$ . Let $u\in\mathbb{S}^{1}$ be one of the sub-directions parallel to $\ell$ . Let $p$ be the first point of $S\cap L_{1}$ according to sub-direction $u$ , and let $q$ be the last point of $S\cap L_{2}$ according to sub-direction $u$ . Then it is easy to check that the direction determined by $pq$ is a singly-determined direction. Hence, the claim follows by Lemma 7.1 .
+∎ 
+
+ Proposition 7.3 . 
+
+ Let $S\subset\mathbb{R}^{3}$ be all-even. Then $m_{S}(\ell)\geq 4$ for all $\ell\in\mathbb{P}(\mathbb{R}^{3})$ . 
+
+ Proof. 
+
+ Suppose for a contradiction that there exists a direction $\ell\in\mathbb{P}(\mathbb{R}^{3})$ with $m_{S}(\ell)=2$ . Let $\pi_{1}$ , $\pi_{2}$ be the two planes perpendicular to $\ell$ that cover $S$ . Let $u$ be a line direction perpendicular to $\ell$ . Suppose for simplicity that $\pi_{1}$ , $\pi_{2}$ are horizontal (parallel to the $xy$ -plane) and that $u$ is parallel to the $x$ -axis. Let $U_{1}$ be the lowest (in $y$ -coordinate) line with direction $u$ that contains a point of $S\cap\pi_{1}$ , and let $U_{2}$ be the highest (in $y$ -coordinate) line with direction $u$ that contains a point of $S\cap\pi_{2}$ . Let $p$ be the leftmost (smallest $x$ -coordinate) point of $S\cap U_{1}$ , and let $q$ be the rightmost (largest $x$ -coordinate) point of $S\cap U_{2}$ . It can be seen that the direction $pq$ is singly determined: Indeed, let $v$ be the vector $q-p$ . Any other vector $v^{\prime}=q^{\prime}-p^{\prime}$ , with $p^{\prime}\in S\cap\pi_{1}$ and $q^{\prime}\in S\cap\pi_{2}$ , will have the same $z$ -coordinate as $v$ , meaning $v_{z}=v^{\prime}_{z}$ . If $p^{\prime}\notin U_{1}$ or $q^{\prime}\notin U_{2}$ , then $v^{\prime}_{y} 7.1 .
+∎ 
+
+ 8. A six-line theorem 
+
+ In this section we prove the following: 
+
+ Theorem 8.1 . 
+
+ Let $A\subset\mathbb{R}^{2}$ be all-even, and suppose there exists a direction $\ell\in\mathbb{P}(\mathbb{R}^{2})$ for which $n_{A}(\ell)\leq 6$ . Then $A$ is height-rigid. 
+
+ Hence, if there exists any all-even set $A\subset\mathbb{R}^{2}$ that is not height-rigid, it must satisfy $n_{A}(\ell)\geq 8$ for all directions $\ell$ . Therefore, we must have $|A|\geq 10$ : If $|A|\leq 8$ then a secant direction $\ell$ would yield $n_{A}(\ell) 
+
+ The rest of this section proves Theorem 8.1 . 
+
+ Let $\ell$ be the assumed direction with $k=n_{A}(\ell)\leq 6$ , and let $L_{1},\ldots,L_{k}$ be the $k$ lines with direction $\ell$ that cover $A$ . By Lemma 7.2 we must have $k\geq 4$ , so $k\in\{4,6\}$ . 
+
+ Suppose for a contradiction that $A$ has an admissible lift $z$ such that the lifted set $\hat{A}\subset\mathbb{R}^{3}$ is not coplanar. Then $\hat{A}$ is covered by $k$ parallel but not coplanar lines $\hat{L}_{1},\ldots,\hat{L}_{k}$ . Let $\Pi\subset\mathbb{R}^{3}$ be a plane perpendicular to these lines, and let the points $p_{1},\ldots,p_{k}\in\Pi$ be the orthogonal projections of $\hat{L}_{1},\ldots,\hat{L}_{k}$ into $\Pi$ , respectively. Then $p_{1},\ldots,p_{k}$ are not collinear. 
+
+ Figure 6. A singly-determined direction in the plane $\Pi$ yields a singly-determined direction in the set $\hat{A}$ , which in turn yields a singly-determined direction in the original set $A$ . 
+
+ Suppose first that some direction $u=\operatorname{span}(p_{i}p_{j})$ within $\Pi$ is singly determined in $\{p_{1},\ldots,p_{k}\}$ . Going back to $\hat{A}$ , let $\hat{q}$ be the first point of $\hat{A}\cap\hat{L}_{i}$ , and let $\hat{r}$ be the last point of $\hat{A}\cap\hat{L}_{j}$ , where “first” and “last” are determined according to some arbitrary sub-direction of the direction of the lines $L_{i}$ . It is easy to see that the direction $\hat{u}$ determined by $\hat{q}\hat{r}$ is singly determined by $\hat{A}$ . Since the lift $z$ is admissible, the source points $q,r\in A$ of $\hat{q}$ , $\hat{r}$ determine a singly-determined direction in $A$ . But this contradicts Lemma 7.1 . See Figure 6 . 
+
+ Hence, suppose first that $k=4$ . As a simple case analysis shows, given four non-collinear points in the plane, there is always a direction that is singly determined by them. Hence, the assumption $k=4$ readily yields a contradiction. 
+
+ Now suppose $k=6$ . A computer-assisted enumeration, outlined in Appendix A below, shows that the only planar six-point sets that are non-collinear and do not have a singly-determined direction are the following, up to affine transformation: 
+
+ • 
+
+ The set $G=\{(\cos\frac{2\pi i}{7},\sin\frac{2\pi i}{7}):0 
+
+ • 
+
+ The set $H=\{(\cos\frac{\pi i}{3},\sin\frac{\pi i}{3}):0\leq i 
+
+ We now analyze each of these cases separately. 
+
+ 8.1. The regular heptagon without a vertex 
+
+ Let us work in a coordinate system $x^{\prime}$ , $y^{\prime}$ , $z^{\prime}$ , where the plane $\Pi$ is the $x^{\prime}y^{\prime}$ -plane, and the lines $\hat{L}_{1},\ldots,\hat{L}_{6}$ are parallel to the $z^{\prime}$ -axis. 
+
+ Figure 7. Figures for the case of the regular heptagon without a vertex. 
+
+ For concreteness, let $G=\{p_{1},\ldots,p_{6}\}$ where $p_{i}=(\cos\frac{2\pi i}{7},\sin\frac{2\pi i}{7},0)$ for $1\leq i\leq 6$ . See Figure 7 $(a)$ . Let $a=\|p_{2}p_{6}\|/\|p_{3}p_{5}\|=(\sin\frac{3\pi}{7})/(\sin\frac{2\pi}{7})\approx 1.246$ , and let $b=\|p_{3}p_{6}\|/\|p_{4}p_{5}\|=(\sin\frac{3\pi}{7})/(\sin\frac{\pi}{7})\approx 2.246$ . We have $b=a+1$ , since 
+
+ $b-a=\frac{\sin\frac{3\pi}{7}}{\sin\frac{\pi}{7}}-\frac{\sin\frac{3\pi}{7}}{\sin\frac{2\pi}{7}}=\frac{\sin\frac{3\pi}{7}\sin\frac{2\pi}{7}-\sin\frac{3\pi}{7}\sin\frac{\pi}{7}}{\sin\frac{\pi}{7}\sin\frac{2\pi}{7}}\\
+=\frac{\cos\frac{\pi}{7}-\cos\frac{5\pi}{7}-\cos\frac{2\pi}{7}+\cos\frac{4\pi}{7}}{\cos\frac{\pi}{7}-\cos\frac{3\pi}{7}}=1;$ 
+
+ where we have used the identities $\sin\alpha\sin\beta=\frac{1}{2}(\cos(\alpha-\beta)-\cos(\alpha+\beta))$ and $\cos\alpha=-\cos(\pi-\alpha)$ . 
+
+ Call a direction $u$ in $\Pi$ twice-determined in $G$ if $u$ is determined by $p_{i}p_{j}$ and by $p_{m}p_{n}$ , where $i,j,m,n$ are four distinct indices, and $u$ is not determined by any other pair of points of $G$ . 
+
+ For each $1\leq i\leq 6$ , let $\hat{q}_{i}$ , $\hat{r}_{i}$ be the lowest and highest points in $\hat{A}\cap\hat{L}_{i}$ , respectively (with respect to $z^{\prime}$ -coordinate); and let $w_{i}=\|\hat{q}_{i}\hat{r}_{i}\|$ . The distances $w_{i}$ satisfy the following property: 
+
+ Lemma 8.2 . 
+
+ Let $u$ be a direction twice-determined in $G$ , determined by $p_{i}p_{j}$ and by $p_{m}p_{n}$ . Then $w_{i}+w_{j}=c(w_{m}+w_{n})$ where $c=\|p_{i}p_{j}\|/\|p_{m}p_{n}\|$ . 
+
+ Proof. 
+
+ Consider the directions determined by $\hat{q}_{i}\hat{r}_{j}$ and $\hat{q}_{m}\hat{r}_{n}$ . Clearly, the direction $\hat{q}_{i}\hat{r}_{j}$ is singly-determined in $\hat{A}\cap(\hat{L}_{i}\cup\hat{L}_{j})$ . Similarly, the direction $\hat{q}_{m}\hat{r}_{n}$ is singly-determined in $\hat{A}\cap(\hat{L}_{m}\cup\hat{L}_{n})$ . Hence, these two directions must be equal: If, say $\hat{q}_{i}\hat{r}_{j}$ were steeper in the $z^{\prime}$ -direction than $\hat{q}_{m}\hat{r}_{n}$ , then $\hat{q}_{i}\hat{r}_{j}$ would be singly-determined in $\hat{A}$ . Conversely, if $\hat{q}_{m}\hat{r}_{n}$ were steeper than $\hat{q}_{i}\hat{r}_{j}$ , then $\hat{q}_{m}\hat{r}_{n}$ would be singly-determined in $\hat{A}$ . 
+
+ Similarly, the directions determined by $\hat{r}_{i}\hat{q}_{j}$ and $\hat{r}_{m}\hat{q}_{n}$ must be equal. 
+
+ In other words, $T_{1}=\hat{q}_{i}\hat{r}_{i}\hat{q}_{j}\hat{r}_{j}$ and $T_{2}=\hat{q}_{m}\hat{r}_{m}\hat{q}_{n}\hat{r}_{n}$ are crossed trapezoids, where each side of $T_{1}$ is parallel to one side of $T_{2}$ and vice versa; and the ratio between the heights of the trapezoids is $c$ . See Figure 7 $(b)$ . It follows that $w_{i}+w_{j}=c(w_{m}+w_{n})$ .
+∎ 
+
+ Lemma 8.2 can be applied to every direction determined by $G$ except for the direction determined by $p_{1}p_{6}\parallel p_{2}p_{5}\parallel p_{3}p_{4}$ . We obtain the following linear system of equations on $w_{1},\ldots,w_{6}$ : 
+
+ $\displaystyle w_{2}+w_{6}$ 
+ $\displaystyle=a(w_{3}+w_{5}),$ 
+
+ $\displaystyle w_{1}+w_{5}$ 
+ $\displaystyle=a(w_{2}+w_{4}),$ 
+
+ $\displaystyle w_{3}+w_{6}$ 
+ $\displaystyle=(a+1)(w_{4}+w_{5}),$ 
+
+ $\displaystyle w_{1}+w_{4}$ 
+ $\displaystyle=(a+1)(w_{2}+w_{3}),$ 
+
+ $\displaystyle w_{4}+w_{6}$ 
+ $\displaystyle=\frac{a+1}{a}(w_{1}+w_{2}),$ 
+
+ $\displaystyle w_{1}+w_{3}$ 
+ $\displaystyle=\frac{a+1}{a}(w_{5}+w_{6}).$ 
+
+ These equations yield: 
+
+ $\displaystyle w_{1}$ 
+ $\displaystyle=w_{6},$ 
+
+ $\displaystyle w_{3}$ 
+ $\displaystyle=w_{4}=w_{1}/a,$ 
+
+ (4) 
+
+ $\displaystyle w_{2}$ 
+ $\displaystyle=w_{5}=0.$ 
+
+ In particular, each one of $\hat{L}_{2}$ , $\hat{L}_{5}$ must contain a single point of $\hat{A}$ , namely $\hat{q}_{2}=\hat{r}_{2}$ and $\hat{q}_{5}=\hat{r}_{5}$ . 
+
+ Considering the twice-determined direction $p_{3}p_{5}\parallel p_{2}p_{6}$ , we conclude that the triangles $\hat{q}_{3}\hat{r}_{3}\hat{q}_{5}$ and $\hat{r}_{6}\hat{q}_{6}\hat{q}_{2}$ are antiparallel and similar, under a scaling factor of $a$ . Furthermore, the point set $\hat{A}\cap\hat{L}_{6}$ must be an inverted and scaled-up copy of the point set $\hat{A}\cap\hat{L}_{3}$ , with a scaling factor of $a$ , since otherwise there would be a singly-determined direction. See Figure 7 $(c)$ . 
+
+ Similarly, by considering the twice-determined direction $p_{2}p_{4}\parallel p_{1}p_{5}$ , we conclude that the triangles $\hat{q}_{2}\hat{q}_{4}\hat{r}_{4}$ and $\hat{q}_{5}\hat{r}_{1}\hat{q}_{1}$ are antiparallel and similar, under a scalar factor of $a$ . Furthermore, the point set $\hat{A}\cap\hat{L}_{1}$ must be an inverted and scaled-up copy of the point set $\hat{A}\cap\hat{L}_{4}$ , with scaling factor $a$ . 
+
+ Now we claim that $\hat{A}\cap\hat{L}_{3}$ must contain a single point, so $w_{3}=0$ . Indeed, assuming otherwise, let $\hat{q}^{\prime}_{3}$ be the second-lowest point of $\hat{A}\cap\hat{L}_{3}$ . Let $\delta=\|\hat{q}_{3}\hat{q}^{\prime}_{3}\|$ . We have already seen that the direction $\hat{q}_{3}\hat{r}_{6}$ is singly-determined in $\hat{A}\cap(\hat{L}_{3}\cup\hat{L}_{6})$ . The same must be true of the direction $\hat{q}^{\prime}_{3}\hat{r}_{6}$ , since $\hat{r}^{\prime}_{6}$ , the second-highest point of $\hat{A}\cap\hat{L}_{6}$ is at distance $a\delta$ from $\hat{r}_{6}$ , which is too far away to determine the same direction. 
+
+ Hence, the direction $\hat{q}^{\prime}_{3}\hat{r}_{6}$ must be determined a second time by some point in $\hat{A}\cap\hat{L}_{4}$ and $\hat{q}_{5}$ . This implies that the second-lowest point $\hat{q}^{\prime}_{4}$ of $\hat{A}\cap\hat{L}_{4}$ must satisfy $\|\hat{q}_{4}\hat{q}^{\prime}_{4}\|\leq\delta/b$ . See Figure 7 $(d)$ . 
+
+ But now, the same argument, this time applied to the twice-determined direction $p_{4}p_{1}\parallel p_{3}p_{2}$ , yields that the second point $\hat{q}^{\prime}_{3}$ of $\hat{A}\cap\hat{L}_{3}$ satisfies $\|\hat{q}_{3}\hat{q}^{\prime}_{3}\|\leq\|\hat{q}_{4}\hat{q}^{\prime}_{4}\|/b$ . Thus, $\delta\leq\delta/b^{2}$ . This contradiction proves that $\hat{A}\cap\hat{L}_{3}$ contains a single point, so $w_{3}=0$ . 
+
+ Equations ( 4 ) imply that $w_{1}=\cdots=w_{6}=0$ . 
+
+ Hence, $\hat{A}$ consists of just the six points $\hat{q}_{1},\ldots,\hat{q}_{6}$ . Finally, consider the directions $\hat{q}_{3}\hat{q}_{4}$ , $\hat{q}_{2}\hat{q}_{5}$ , $\hat{q}_{1}\hat{q}_{6}$ . If these three are the same direction, then this is an odd direction in $\hat{A}$ , contradicting the fact that $\hat{A}$ is line-all-even. Otherwise, one of these directions must be different from the other two, so it is singly-determined by $\hat{A}$ . 
+
+ 8.2. The regular hexagon 
+
+ As before, let us work in a coordinate system $x^{\prime}$ , $y^{\prime}$ , $z^{\prime}$ , where the plane $\Pi$ is the $x^{\prime}y^{\prime}$ -plane, and the lines $\hat{L}_{1},\ldots,\hat{L}_{6}$ are parallel to the $z^{\prime}$ -axis. 
+
+ Figure 8. The case of the regular hexagon. 
+
+ For concreteness let $H=\{p_{0},\ldots,p_{5}\}$ where $p_{i}=(\cos\frac{\pi i}{3},\sin\frac{\pi i}{3},0)$ for $0\leq i\leq 5$ . 
+
+ For each $0\leq i\leq 5$ , let $T_{i}\subset\mathbb{R}$ be the set of $z^{\prime}$ -coordinates of the points in $\hat{A}\cap\hat{L}_{i}$ . We will now encode each $T_{i}$ as a real-exponent polynomial, and we will exploit properties of the ring $\mathbb{F}_{2}[\mathbb{R}]$ of real-exponent polynomials with $0/1$ -coefficients modulo $2$ . (A similar technique is used, for example, in [ 8 ] , though there the coefficients are in $\mathbb{Z}$ and not in $\mathbb{F}_{2}$ .) 
+
+ Note that this ring is actually an integral domain, meaning if $F_{1},F_{2}\in\mathbb{F}_{2}[\mathbb{R}]$ are two polynomials that satisfy $F_{1}F_{2}=0$ , then one of $F_{1}$ , $F_{2}$ must be the zero polynomial. (Proof: Assuming a contradiction, consider the product of the highest term of each $F_{i}$ . This term cannot cancel out.) Hence, if $F_{1}\neq 0$ and $F_{1}F_{2}=F_{1}F_{3}$ , then $F_{2}=F_{3}$ . 
+
+ For each $0\leq i\leq 5$ , define the real-exponent polynomial $F_{i}(X)=\sum_{z\in T_{i}}X^{z}$ . Also define $F^{*}_{i}(X)=F_{i}(X^{-1})$ , and for $c\in\mathbb{R}$ , $c\neq 0$ , define $D_{c}F_{i}(X)=F_{i}(X^{c})$ . 
+
+ For example, if $T_{i}=\{1.5,2,3\}$ , then $F_{i}(X)=X^{1.5}+X^{2}+X^{3}$ , $F^{*}_{i}(X)=X^{-1.5}+X^{-2}+X^{-3}$ , and $D_{1.1}F_{i}(X)=X^{1.65}+X^{2.2}+X^{3.3}$ . 
+
+ These polynomials satisfy the following property: Consider a planar sub-direction $u$ within the plane $\Pi$ determined by two points $p_{i}p_{j}$ . Let $J_{u}=\{(i_{1},j_{1}),\ldots,(i_{k},j_{k})\}$ be the set of all pairs of indices such that $p_{i_{m}}p_{j_{m}}$ determine sub-direction $u$ . Now consider a spatial sub-direction $\hat{u}$ determined by two points $q\in\hat{A}\cap\hat{L}_{i}$ , $q^{\prime}\in\hat{A}\cap\hat{L}_{j}$ , $(i,j)\in J_{u}$ . By which other pairs of points $r,r^{\prime}\in\hat{A}$ is the same sub-direction $\hat{u}$ determined? One possibility is to have $r\in\hat{L}_{i}$ and $r^{\prime}\in\hat{L}_{j}$ . In this case, the $z$ -coordinates of the points must have the same difference: $r^{\prime}_{z}-r_{z}=q^{\prime}_{z}-q_{z}$ . Another possibility is to have $r\in\hat{L}_{i^{\prime}}$ , $r^{\prime}\in\hat{L}_{j^{\prime}}$ for some other pair $(i^{\prime},j^{\prime})\in J_{u}$ . In this case, the $z$ -coordinates must satisfy $r^{\prime}_{z}-r_{z}=c(q^{\prime}_{z}-q_{z})$ where $c=\|p_{i^{\prime}}p_{j^{\prime}}\|/\|p_{i}p_{j}\|$ . Since $\hat{A}$ is line-all-even and has an even number of points, and since no three points $p_{i}$ lie on a line, there must be an even number of pairs of points of $\hat{A}$ that determine sub-direction $\hat{u}$ . This must be true for every spatial sub-direction $\hat{u}$ that is a lifting of $u$ . 
+
+ As a consequence, for every sub-direction $u$ within $\Pi$ , the polynomials $F_{i}(X)$ must satisfy 
+
+ $\sum_{(i,j)\in J_{u}}D_{1/|p_{i}p_{j}|}(F^{*}_{i}F_{j})=0,$ 
+
+ where we work in $\mathbb{F}_{2}[\mathbb{R}]$ , meaning the coefficients are modulo $2$ . 
+
+ In particular, we must have 
+
+ $\displaystyle F^{*}_{1}F_{3}$ 
+ $\displaystyle=F^{*}_{0}F_{4},$ 
+
+ (5) 
+
+ $\displaystyle F^{*}_{2}F_{4}$ 
+ $\displaystyle=F^{*}_{1}F_{5},$ 
+
+ (6) 
+
+ $\displaystyle F^{*}_{2}F_{3}+D_{1/2}(F^{*}_{1}F_{4})+F^{*}_{0}F_{5}$ 
+ $\displaystyle=0$ 
+
+ (7) 
+
+ Multiplying ( 5 ) by $F^{*}_{2}$ , substituting ( 6 ), and canceling out $F^{*}_{1}$ (which is not the zero polynomial), we get 
+
+ $F^{*}_{2}F_{3}=F^{*}_{0}F_{5}.$ 
+
+ Substituting this latter equation into ( 7 ) we get $D_{1/2}(F^{*}_{1}F_{4})=0$ , which implies $F^{*}_{1}F_{4}=0$ . Hence, $F^{*}_{1}=0$ or $F_{4}=0$ , contradiction. 
+
+ Together with Appendix A , this concludes the proof of Theorem 8.1 . 
+
+ 9. Concluding remarks and open problems 
+
+ By Theorem  3.3 , the strong conjecture (Conjecture 2.1 ) is equivalent
+to the assertion that every planar all-even set is height-rigid.
+The results above suggest several ways to approach this assertion:
+contagion from small rigid subsets, analysis of the rigidity matrix,
+and restrictions arising from configurations supported on few parallel
+lines. We conclude with questions prompted by these approaches and by
+the constructions of Section  6 . 
+
+ Contagion and height-rigidity 
+
+ The finite examples and the explicitly analysed infinite families of
+Section  6.3 admit monotonically
+contagious triangles, and hence satisfy the strongest condition in the
+hierarchy of Section  5 . This suggests the following
+strengthening of the strong conjecture. 
+
+ Conjecture 9.1 . 
+
+ Every planar all-even set $A$ has a monotonically contagious triangle. 
+
+ An affirmative answer would show that every planar all-even set admits
+a particularly simple certificate of height-rigidity: starting from
+three non-collinear points, the remaining points can be added one at a
+time using parallelisms with previously determined secants.
+By Theorem  3.3 and
+Proposition  2.2 , this would also settle the strong
+conjecture and answer Seoane-Sepúlveda’s original question. 
+
+ The hierarchy provides weaker possible sufficient conditions for the
+strong conjecture. One may ask whether every planar all-even set
+satisfies $C$ , or, more generally, whether there is an absolute integer
+ $k\geq 3$ such that every such set satisfies $P_{k}$ . The latter asks
+whether height-rigidity can always be certified by propagation through
+rigid subsets of uniformly bounded size. The separation examples in
+Section  5.4 show that these
+distinctions matter for general planar point sets. It remains open
+whether any of these separations can occur among all-even sets. 
+
+ The algebraic approach 
+
+ Section  4 expresses both all-evenness and
+height-rigidity in terms of the rigidity matrix. For an all-even set
+ $A$ of size $n$ , every secant-direction block $R_{\ell}(A)$ has odd rank,
+while height-rigidity is equivalent to 
+
+ $\operatorname{rank}R(A)=n-3.$ 
+
+ The difficulty is to pass from the parity of the individual directional
+ranks to this global rank statement. The directional row spaces may
+intersect, so their dimensions cannot simply be added. A successful
+argument must therefore use the compatibility imposed by their common
+geometric origin. 
+
+ This suggests studying how the parallelism relations of a planar
+configuration constrain the dependencies between its directional row
+spaces. The reconstruction results of
+Section  4 show that the full row space retains
+the secant-direction blocks and the occupied-line partitions.
+Thus the algebraic formulation preserves the data defining
+all-evenness; the remaining task is to understand why those data
+should force the space of admissible heights to consist only of affine
+functions. A direct argument of this kind could establish the strong
+conjecture without resolving the stronger contagion questions. 
+
+ Constructions and contagion 
+
+ The cyclotomic and integral classes considered in
+Section  6 provide natural settings in which to
+study the rigidity conjectures. Establishing height-rigidity for every
+cyclotomic all-even set, or for every integral all-even set, would
+already give substantial special cases of the strong conjecture.
+In each class, one may also ask whether the stronger property $M$ 
+always holds. 
+
+ The repetition construction raises a more specific question.
+Lemma  6.2 shows that repeating the binary word of
+a cyclotomic all-even set $4k+1$ times preserves all-evenness.
+Does this operation also preserve $M$ whenever the original set
+satisfies $M$ ? Lemma  6.5 establishes this
+conclusion under the additional hypothesis that the original set has
+an auxiliary-contagious pair; in fact, that hypothesis ensures $M$ 
+after any repetition with at least two copies. The remaining question
+is whether the auxiliary-pair hypothesis can be replaced by $M$ for
+the all-even repetitions considered here. 
+
+ Beyond six parallel lines 
+
+ Theorem  8.1 establishes height-rigidity when an all-even set
+is supported on at most six parallel lines, with no bound on its
+cardinality. Consequently, every planar all-even set $A$ that is not
+height-rigid must satisfy 
+
+ $n_{A}(\ell)\geq 8\qquad\text{for every }\ell\in\mathbb{P}(\mathbb{R}^{2}).$ 
+
+ Problem 9.2 . 
+
+ Is every planar all-even set $A$ satisfying $n_{A}(\ell)\leq 8$ for some
+direction $\ell$ height-rigid? More generally, extend
+Theorem  8.1 to larger even bounds on the number of occupied
+parallel lines. 
+
+ The proof of Theorem  8.1 combines information about the
+projected configuration with restrictions on the point sets carried
+by the parallel lines of an admissible lift. A singly-determined
+direction in the projected configuration is immediately excluded.
+For six non-collinear projected points, Appendix  A 
+reduces the remaining possibilities to two affine types, which are
+then treated using extremal points and polynomial identities. 
+
+ At eight projected points, a new feature appears: the configurations
+with no singly-determined direction already include planar all-even
+sets, as the eight-point examples of Section  6 
+demonstrate. The aim is to identify conditions on the point sets
+carried by the parallel lines that force the lifted set to be
+coplanar, preferably without a separate analysis of every projected
+configuration. 
+
+ The encoding by real-exponent polynomials over $\mathbb{F}_{2}$ in
+Section  8.2 offers one possible ingredient.
+It translates parity constraints into identities in an integral
+domain, allowing cancellation. The pair-count identities used there
+rely on the absence of collinear triples in the projected
+configuration. Extending the method to configurations with collinear
+triples therefore requires an encoding that accounts for the
+contribution of lines containing more than two points. Such an
+extension may help treat larger projected configurations.
+An extension of Theorem  8.1 to every even bound would
+settle the strong conjecture, since for each all-even set $A$ one
+may take the bound to be $|A|$ . 
+
+ Acknowledgements 
+
+ We thank Francisco Santos for personal conversations. 
+
+ We used an LLM for computational exploration, algebraic checks, and editorial assistance. Some of the mathematical ideas and research directions emerged through extended discussions with the model. The authors take full responsibility for the mathematical content and its presentation. 
+
+ References 
+
+ [CDD+12] 
+ D. Charlton, E. D. Demaine, M. L. Demaine, V. Dujmović, P. Morin, and R. Uehara (2012) 
+
+ Ghost chimneys .
+
+ Internat. J. Comput. Geom. Appl. 22 ( 3 ), pp. 207–214 .
+
+ External Links: ISSN 0218-1959,1793-6357 ,
+ Document ,
+ Link ,
+ MathReview Entry 
+
+ Cited by: §1 .
+
+ [GP80] 
+ J. E. Goodman and R. Pollack (1980) 
+
+ On the combinatorial classification of nondegenerate configurations in the plane .
+
+ Journal of Combinatorial Theory, Series A 29 ( 2 ), pp. 220–235 .
+
+ External Links: Document 
+
+ Cited by: Appendix A .
+
+ [GP93] 
+ J. E. Goodman and R. Pollack (1993) 
+
+ Allowable sequences and order types in discrete and computational geometry .
+
+ In New Trends in Discrete and Computational Geometry , J. Pach (Ed.) ,
+
+ Algorithms and Combinatorics , Vol. 10 , pp. 103–134 .
+
+ External Links: Document 
+
+ Cited by: Appendix A .
+
+ [GGL+13] 
+ S. J. Gortler, C. Gotsman, L. Liu, and D. P. Thurston (2013) 
+
+ On affine rigidity .
+
+ J. Comput. Geom. 4 ( 1 ), pp. 160–181 .
+
+ External Links: ISSN 1920-180X ,
+ Document ,
+ Link ,
+ MathReview (Brigitte Servatius) 
+
+ Cited by: §4 .
+
+ [JAM86] 
+ R. E. Jamison (1986) 
+
+ Few slopes without collinearity .
+
+ Discrete Math. 60 , pp. 199–206 .
+
+ External Links: ISSN 0012-365X,1872-681X ,
+ Document ,
+ Link ,
+ MathReview (L. M. Kelly) 
+
+ Cited by: §6 .
+
+ [PP24] 
+ A. Padrol and E. Philippe (2024) 
+
+ Sweeps, polytopes, oriented matroids, and allowable graphs of permutations .
+
+ Combinatorica 44 ( 1 ), pp. 63–123 .
+
+ Cited by: Appendix A .
+
+ [PIL20] 
+ C. Pilatte (2020) 
+
+ On the sets of $n$ points forming $n+1$ directions .
+
+ Electron. J. Combin. 27 ( 1 ), pp. Paper No. 1.24, 9 .
+
+ External Links: ISSN 1077-8926 ,
+ Document ,
+ Link ,
+ MathReview (Uma kant Sahoo) 
+
+ Cited by: §6 .
+
+ [RS82] 
+ J. Rosenblatt and P. D. Seymour (1982) 
+
+ The structure of homometric sets .
+
+ SIAM Journal on Algebraic and Discrete Methods 3 ( 3 ), pp. 343–350 .
+
+ External Links: Document 
+
+ Cited by: §8.2 .
+
+ [SKI90] 
+ S. S. Skiena (1990) 
+
+ Counting $k$ -projections of a point set .
+
+ J. Combin. Theory Ser. A 55 ( 1 ), pp. 153–160 .
+
+ External Links: ISSN 0097-3165,1096-0899 ,
+ Document ,
+ Link ,
+ MathReview (L. M. Kelly) 
+
+ Cited by: §1 .
+
+ [UNG82] 
+ P. Ungar (1982) 
+
+ $2N$ noncollinear points determine at least $2N$ directions .
+
+ J. Combin. Theory Ser. A 33 ( 3 ), pp. 343–347 .
+
+ External Links: ISSN 0097-3165,1096-0899 ,
+ Document ,
+ Link ,
+ MathReview Entry 
+
+ Cited by: §6 .
+
+ Appendix A Classification of six-point sets with no singly-determined direction 
+
+ In this section we give the computer-assisted proof that the sets $G$ and $H$ of Section 8 (the regular heptagon without a vertex and the regular hexagon) are, up to affine transformation, the only planar, non-collinear six-point sets without a singly-determined direction. In particular, since neither $G$ nor $H$ are all-even, this implies that there exist no planar all-even sets of size $6$ . 
+
+ We first use the Goodman–Pollack allowable-sequence framework (see e.g.  [ 2 , 6 , 3 ] ) to obtain a computer-generated list of candidates, and then we show that the only candidates that are geometrically realizable are the above-mentioned sets $G$ and $H$ . 
+
+ Let $A\subset\mathbb{R}^{2}$ be an $n$ point set, and suppose $A$ is oriented in such a way that no two points have the same $x$ -coordinate. Number the points of $A$ as $0,\ldots,n-1$ by increasing $x$ -coordinate. Now let us see what happens to the $x$ -order of the points as $A$ turns counterclockwise $180$ degrees. For each $0\leq\alpha\leq\pi$ , let $A(\alpha)$ be a copy of $A$ rotated counterclockwise by $\alpha$ radians. If $\alpha$ is generic (no two points of $A(\alpha)$ have the same $x$ -coordinate), then let $\sigma(\alpha)\in S_{n}$ be the permutation of the points of $A(\alpha)$ listed by increasing $x$ -coordinate. Hence, as $\alpha$ increases from $0$ to $\pi$ , $\sigma(\alpha)$ undergoes a finite number of discrete changes, with $\sigma(0)=(0,\ldots,n-1)$ and $\sigma(\pi)=(n-1,\ldots,0)$ . 
+
+ The following properties are easily established: 
+
+ • 
+
+ Every combinatorial change at a critical angle $\alpha$ consists of a simultaneous reversal of one or more adjacent blocks in the permutation. These blocks are determined by the distribution of points along the lines that become vertical at angle $\alpha$ . 
+
+ • 
+
+ Whenever a block is reversed, the elements were in increasing order before the reversal, and are in decreasing order after the reversal. This is because every pair of given points exchange order exactly once throughout the half-turn rotation. 
+
+ • 
+
+ Hence, the number of inversions in the permutation $\sigma$ starts at $0$ , increases at each combinatorial change, and ends up at $\binom{n}{2}$ . 
+
+ For each combinatorial change between $\sigma(\alpha-\varepsilon)$ and $\sigma(\alpha+\varepsilon)$ at critical angle $\alpha$ , there corresponds a flip vector 
+
+ $p_{A}(\alpha)=((\ell_{0},r_{0}),\ldots,(\ell_{k-1},r_{k-1})),$ 
+
+ (8) 
+
+ with $0\leq\ell_{0} 
+
+ The flip-vector sequence $P_{A}=p_{A}(\alpha_{0}),\ldots,p_{A}(\alpha_{m-1})$ , where $0 
+
+ $\begin{split}P_{B}&=p_{A}(\alpha_{i}),\ldots,p_{A}(\alpha_{m-1}),\overline{p_{A}(\alpha_{0})},\ldots,\overline{p_{A}(\alpha_{i-1})}\qquad\text{or}\\
+P_{B}&=\overline{p_{A}(\alpha_{i})},\ldots,\overline{p_{A}(\alpha_{m-1})},p_{A}(\alpha_{0}),\ldots,p_{A}(\alpha_{i-1})\end{split}$ 
+
+ (9) 
+
+ for some $i$ . Here $\overline{p_{A}(\alpha)}$ denotes the mirrored flip vector 
+
+ $\overline{p_{A}(\alpha)}=((n-1-r_{k-1},n-1-\ell_{k-1}),\ldots,(n-1-r_{0},n-1-\ell_{0}))$ 
+
+ for $p_{A}(\alpha)$ as in ( 8 ). 
+
+ Similarly, if $B$ is a mirror image of $A$ under a vertical axis of symmetry, then 
+
+ $P_{B}=p_{A}(\alpha_{m-1}),\ldots,p_{A}(\alpha_{0}).$ 
+
+ (10) 
+
+ We can use this approach to find all $6$ -point planar sets that have no singly-determined direction. If $A$ has no singly-determined direction, then no flip vector $p_{A}(\alpha)$ will be of the form $((\ell_{1},\ell_{1}+1))$ . A computer enumeration (see code in ancillary files) shows that there are $57$ possible ways to reach $(5,\ldots,0)$ starting from $(0,\ldots,5)$ and following the above-mentioned constraints: at each step inverting more than a single pair, and only inverting blocks that were in increasing order before the inversion. 
+
+ 0. 
+ (05) 
+
+ 1. 
+ (01,23),(12,34),(01,23,45),(12,34),(23,45),(02,34) 
+
+ 2. 
+ (12,34),(01,23,45),(12,34),(01,23,45),(12,34),(01,23,45) 
+
+ 3. 
+ (13),(01,34),(23,45),(12,34),(01,23),(12,34),(01,45) 
+
+ 4. 
+ (01,23),(12,34),(01,23,45),(12,34),(01,23),(12,45),(01,34) 
+
+ Table 2. Flip-vector sequences produced by the enumeration program. For readability, we omitted inner parentheses and commas. 
+
+ 0. 
+
+ [abcdef] fedcba 
+
+ 1. 
+
+ [ab][cd]ef b[ad][ce]f [bd][ae][cf] d[be][af]c de[bf][ac] [def][bc]a fedcba 
+
+ 2. 
+
+ a[bc][de]f [ac][be][df] c[ae][bf]d [ce][af][bd] e[cf][ad]b [ef][cd][ab] fedcba 
+
+ 3. 
+
+ a[bcd]ef [ad]c[be]f da[ce][bf] d[ae][cf]b [de][af]cb e[df][ac]b [ef]dc[ab] fedcba 
+
+ 4. 
+
+ [ab][cd]ef b[ad][ce]f [bd][ae][cf] d[be][af]c [de][bf]ac e[df]b[ac] [ef]d[bc]a fedcba 
+
+ Table 3. A more convenient representation of the flip-vector sequences in Table 2 . 
+
+ These $57$ cases correspond to $5$ possible flip-vector sequences $P_{A}$ , up to the transformations in ( 9 ) and ( 10 ). See Tables 2 and 3 . 
+
+ Sequence $0$ corresponds to a set of six points on a line. 
+
+ Figure 9. $(a)$ Proof that sequence $1$ is unrealizable. $(b)$ Proof that sequence $3$ is unrealizable. $(c)$ Proof that sequence $2$ can only be realized as an affine copy of a regular hexagon. 
+
+ Lemma A.1 . 
+
+ Sequence $1$ is unrealizable. 
+
+ Proof. 
+
+ Without loss of generality let $b=(1,0)$ , $d=(0,0)$ , $e=(0,1)$ (as any three non-collinear points can be set arbitrarily by an affine transformation). Then relations [def][bc]a and [bd][ae][cf] imply $a=(x,1)$ , $c=(1,y)$ , $f=(0,y)$ for some $x>1$ and $y>1$ . Then relation d[be][af]c implies $x=y-1$ . But then $ad$ cannot be parallel to $ce$ , contradicting relation b[ad][ce]f . See Figure 9 $(a)$ .
+∎ 
+
+ Lemma A.2 . 
+
+ Sequence $3$ is unrealizable. 
+
+ Proof. 
+
+ Without loss of generality let $a=(0,0)$ , $b=(1,0)$ , $c=(1,1)$ . Then the relations a[bcd]ef , [ef]dc[ab] , e[df][ac]b imply $d=(1,y)$ , $e=(x,z)$ , $f=(z-y+1,z)$ for some $x$ , $y$ , $z$ . Then the relations [ad]c[be]f , da[ce][bf] , d[ae][cf]b , [de][af]cb yield, respectively, the following equations: 
+
+ $\displaystyle y(x-1)$ 
+ $\displaystyle=z,$ 
+
+ $\displaystyle(z-1)(z-y)$ 
+ $\displaystyle=z(x-1),$ 
+
+ $\displaystyle z(z-y)$ 
+ $\displaystyle=(z-1)x,$ 
+
+ $\displaystyle(z-y)(z-y+1)$ 
+ $\displaystyle=z(x-1).$ 
+
+ But then a software package yields that the only solution to these equations is $x=y=z=0$ , which makes $e$ coincide with $a$ . See Figure 9 $(b)$ .
+∎ 
+
+ Lemma A.3 . 
+
+ Sequence $2$ can only be realized by an affine copy of a regular hexagon. 
+
+ Proof. 
+
+ Without loss of generality let $a=(0,0)$ , $b=(1,0)$ , $c=(1,1)$ . Then relations a[bc][de]f , [ef][cd][ab] , [ac][be][df] yield $d=(x,1)$ , $e=(x,x-1)$ , $f=(2x-2,x-1)$ for some $x$ . Then relation c[ae][bf]d yields $x=3$ . See Figure 9 $(c)$ .
+∎ 
+
+ Lemma A.4 . 
+
+ Sequence $4$ can only be realized by an affine copy of a regular heptagon without a vertex. 
+
+ Figure 10. Realizing sequence $4$ . 
+
+ Proof. 
+
+ It is easily verified that $G$ is a realization of sequence $4$ , with $(a,b,c,d,e,f)=(p_{5},p_{4},p_{6},p_{3},p_{2},p_{1})$ . We now show that sequence $4$ has a unique realization. 
+
+ Without loss of generality let $a=(0,0)$ , $b=(0,1)$ , $c=(1,0)$ . Then relations [ab][cd]ef , e[df]b[ac] , [ef]d[bc]a yield $d=(1,y)$ , $e=(z,y-z+x)$ , $f=(x,y)$ for some $x,y,z$ . Then relations b[ad][ce]f , [bd][ae][cf] , d[be][af]c , [de][bf]ac yield the equations 
+
+ $\displaystyle y(z-1)$ 
+ $\displaystyle=y-z+x,$ 
+
+ $\displaystyle(y-1)z$ 
+ $\displaystyle=y-z+x,$ 
+
+ $\displaystyle(y-1)(x-1)$ 
+ $\displaystyle=y,$ 
+
+ $\displaystyle(y-z+x-1)x$ 
+ $\displaystyle=yz,$ 
+
+ $\displaystyle(x-z)x$ 
+ $\displaystyle=(y-1)(z-1).$ 
+
+ A software package yields that this system has $3$ distinct solutions, in which $x$ , $y$ , and $z$ satisfy 
+
+ $\displaystyle x^{3}-4x^{2}+3x+1$ 
+ $\displaystyle=0,$ 
+
+ $\displaystyle y^{3}-2y^{2}-y+1$ 
+ $\displaystyle=0,$ 
+
+ $\displaystyle z^{3}-2z^{2}-z+1$ 
+ $\displaystyle=0.$ 
+
+ These solutions are plotted in Figure 10 . But only the rightmost solution respects the order of the points given by the relations.
+∎ 
+
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+
+ L
+ A 
+ T
+ E 
+
+ xml 
+
+ .
+
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+
+ Click the "Report Issue" ( 
+
+ ) button, located in the page header. 
+
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+

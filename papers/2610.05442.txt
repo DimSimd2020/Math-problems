@@ -1,0 +1,2169 @@
+Asymptotic equivalence and exact values for
+second-order Zarankiewicz numbers
+Nikita Lebedev
+October 2026
+Abstract
+The recursive-line and signed Zarankiewicz numbers maximize the number of squares in
+augmentations of a maximum C4-free base, subject to two sufficient irreducibility criteria.
+The count includes one square per base cell and one per selected pair of unused cells.
+We compare these parameters with the second-order number, which uses irreducibility
+itself. Every maximum m × n base admits a recursive-line augmentation with at least
+mn/2 −C max(m, n) squares, for an absolute constant C. Combining this bound with a
+two-column extension of known fixed-width families, we show that all three parameters
+are asymptotically equivalent, uniformly as the larger dimension tends to infinity.
+For individual displays, a transfer graph shows that once the signed closure identifies
+every selected pair, the signed criterion is equivalent to irreducibility. We determine the
+second-order number for every six-column rectangle and give eventual exact formulas for
+all three numbers at widths seven, nine and eleven. We also prove signed and recursive-line
+equality at 8 × 7 and, together with earlier values, whenever the shorter side is at most six,
+except possibly at 14 × 4. The exact-value results are computer-assisted, using exhaustive
+enumeration, checked propositional refutations and symbolic certificates with a proved
+lifting argument for arbitrary lengths.
+1
+Introduction and main results
+An ordinary C4-free matrix can be augmented by pairing unused cells, each pair representing
+the square of a binomial in bilinear monomials. The problem is to maximize the displayed
+number of squares while ensuring that no representation by fewer bilinear squares exists.
+L¨ofberg and Qi introduced the second-order number z2 and the sufficient recursive criteria
+defining zRL and zSL [8]. Their hierarchy is
+zRL(m, n) ≤zSL(m, n) ≤z2(m, n) ≤BSR(m, n).
+(1)
+The first three parameters require a maximum ordinary singleton base; BSR ranges over all
+SOS biquadratic forms. The author’s earlier work [7] concerns augmentations under stronger
+compatibility conditions. Here we study the signed and recursive-line comparison posed in [3],
+together with its relation to z2.
+Three levels must be distinguished: acceptance of an individual display, the optimum on
+a prescribed maximum base, and the optimum when the base may also vary. The criteria
+can differ at the first two levels even where the optimized parameters agree. Section 5.2
+explains the display-level obstruction, and Proposition 9.8 gives a fixed-base example. Our
+first result treats every maximum base. For such a base F, write R(F) and S(F) for its largest
+recursive-line and signed added-pair counts, with F fixed and the added pairs free.
+1
+arXiv:2610.05442v1  [math.CO]  4 Oct 2026
+
+
+--- PAGE ---
+
+Theorem 1.1 (Uniform half density). There is an absolute constant C such that every
+maximum m × n base F satisfies
+z(m, n) + R(F) ≥mn
+2
+−C max(m, n).
+In particular, uniformly over dimensions and maximum bases as min(m, n) →∞, both R(F)
+and S(F) equal (1/2 + o(1))mn, and
+zX(m, n) =
+ 1
+2 + o(1)
+
+mn
+(X ∈{RL, SL, 2}).
+For all dimensions, the same constant gives
+S(F) −R(F) ≤z(m, n)
+2
++ C max(m, n),
+z2(m, n) −zRL(m, n) ≤z(m, n)
+2
++ C max(m, n).
+The construction organizes long column fans by a matching in a linear set system. Section 3
+proves the theorem using that matching lemma and degree estimates for ordinary maximum
+bases. Along the odd-prime incidence subsequence, half density is already implicit in [8,
+Corollary 6.4]; the theorem covers every growing rectangle and every prescribed maximum
+base.
+A separate extension treats fixed widths. Put
+U(m, n) =
+mn + z(m, n)
+2
+
+,
+Un(m) =
+$
+(n + 1)m +
+n
+2
+
+2
+%
+.
+(2)
+The expressions agree in the ordinary terminal range m ≥
+n
+2
+
+[4].
+Theorem 1.2 (Fixed-width deficit). For every fixed n ≥3 and X ∈{RL, SL, 2},
+zX(m, n) = n + 1
+2
+m + On(1)
+(m −→∞).
+(3)
+More precisely, an explicit construction has 0 ≤Un(m) −zRL(m, n) ≤n3/6 + O(n2) for all
+sufficiently large m at each width.
+The cell cap gives the leading upper bound; the extension supplies the matching lower bound.
+The constant here depends on n. This fixed-width statement is distinct from Theorem 1.1,
+where both dimensions grow and the estimate is uniform.
+Corollary 1.3 (Unrestricted asymptotic comparison). For positive integers m, n, uniformly
+as max(m, n) →∞,
+zSL(m, n)
+zRL(m, n) −→1,
+z2(m, n)
+zRL(m, n) −→1.
+Proof. A counterexample sequence either has a subsequence with min(m, n) →∞, contra-
+dicting Theorem 1.1, or has a subsequence with a fixed shorter side. The latter contradicts
+Theorem 1.2, after transposition; widths one and two have the known exact equalities [8].
+The ratio limit is a leading-order statement, not exact equality. The extension in Section 4
+allows arbitrary input displays and proves the fixed-width theorem without the specialized
+constructions used later in the paper.
+For individual displays, Theorem 5.1 proves that both criteria are exact for one added
+pair on an inclusion-maximal base. Theorems 5.4 and 5.5 characterize the opposite end of the
+closure: once the signed closure identifies all selected pairs, signed acceptance is equivalent to
+irreducibility. The identification hypothesis cannot be dropped.
+Our finite and constructive results give exact equality in the following ranges.
+2
+
+
+--- PAGE ---
+
+Theorem 1.4 (Complete six-column values). For every integer m ≥2,
+zRL(m, 6) = zSL(m, 6) = z2(m, 6) =
+
+
+
+
+
+
+
+
+
+
+
+7,
+m = 2,
+4m,
+3 ≤m ≤7,
+⌊(15m + 15)/4⌋,
+8 ≤m ≤14,
+⌊(7m + 15)/2⌋,
+m ≥15.
+(4)
+At m = 1 all six cells are fixed, so the common value is 6. The new actual upper bounds
+at 5 × 6, 6 × 6 and 7 × 6 are 20, 24, 28. The recursive values and witnesses at the latter two
+sizes are already in [3]. At 8 ≤m ≤16, the constructions of [3] attain the cell cap. Section 7
+supplies the all-length continuation, starting with their Figure 4 witness. Theorem 6.2 also
+gives zRL(7, 7) = zSL(7, 7) = z2(7, 7) = 33.
+Theorem 9.3 proves
+zRL(11, 5) = zSL(11, 5) = 37,
+zRL(8, 7) = zSL(8, 7) = 38.
+These are signed upper bounds: they leave z2(11, 5) ∈[37, 38] and z2(8, 7) ∈[38, 39]. The
+11 × 5 equality, combined with the earlier finite values and the following constructions, implies
+zRL = zSL whenever the shorter side is at most six, except possibly at 14 × 4 and its transpose
+(Corollary 9.7).
+Theorem 1.5 (Odd-width exact formulas). All three parameters have the following values;
+the width-five formula is established in [13, Theorem 5.4 and Corollary 5.5].
+n
+row range
+zRL(m, n) = zSL(m, n) = z2(m, n)
+5
+m ≥12
+3m + 5
+7
+m ≥19
+4m + 10
+9
+m ≥36
+5m + 18
+11
+m ≥53
+6m + 27.
+The thresholds are least for all three parameters at widths seven, nine and eleven. At width
+five, twelve is least for zRL and zSL; whether z2(11, 5) = 38 remains open.
+Section 8 presents a common one-row construction for widths seven, nine and eleven. Chen,
+L¨ofberg and Qi [1, Theorem 5.3] determine all three parameters on the incidence slice m =
+n
+2
+
+for the orders listed there, including z2(21, 7) = 94 and z2(36, 9) = 198. These agree with
+Theorem 1.5, which determines the parameters for all m ≥19 at width seven and all m ≥36 at
+width nine. At width eleven it gives zRL(55, 11) = zSL(55, 11) = z2(55, 11) = 357, confirming
+the n = 11 value in [1, Conjecture 4.10] by a different witness.
+The uniform density and structural results have written proofs. The fixed-width argument
+starts from the previously established width-three and width-four families. Our exact-value
+results are computer-assisted: the finite exclusions use checked refutations or independent
+exhaustive enumerations, and the infinite exact families use symbolic certificate tables together
+with the lifting argument in Lemma 7.1. Appendix A identifies the data and verification
+methods.
+2
+Configurations, coefficient rules and ordinary bounds
+Write urc = xryc for a cell of an m × n rectangle. A configuration consists of a singleton set
+F and a matching D of unordered pairs of distinct cells outside F. All selected supports are
+disjoint. Its displayed polynomial and length are
+PF,D =
+X
+a∈F
+u2
+a +
+X
+{a,b}∈D
+(ua + ub)2,
+N = |F| + |D|.
+(5)
+3
+
+
+--- PAGE ---
+
+We call the display irreducible when its minimum real bilinear SOS length sos(PF,D) equals N.
+A limited configuration has a C4-free singleton set of size z(m, n). The definitions of z2, zRL
+and zSL are those of [8, Definitions 3.1, 4.11, 7.3]. In particular, zRL is exactly the parameter
+of [8, Definition 4.11]: its closure RW3+ already includes the complementary-pair rule of [8,
+Definition 4.5]. Hole grounds are the unoccupied-companion case of the rectangle-transfer
+rule in [8, Definition 4.1], also used in [8, Lemma 4.8]. Transport along identified classes and
+simultaneous complementary identifications are rules of the same closure. Throughout, a
+maximum base has maximum cardinality z(m, n); it is therefore also inclusion-maximal.
+In any Gram representation of (5), let va be the coefficient vector at cell a. An occupied
+cell has ∥va∥= 1, and a hole has va = 0. Put δab = 1 when {a, b} ∈D and zero otherwise.
+Distinct cells on one row or column satisfy ⟨va, vb⟩= δab. For the two diagonals {a, b} and
+{c, d} of a genuine rectangle,
+⟨va, vb⟩+ ⟨vc, vd⟩= δab + δcd.
+(6)
+A deviation means ⟨va, vb⟩−δab. Accordingly, zero deviations on either diagonal transfer to
+the other. If a rectangle has a hole, its diagonal through that hole has zero inner product
+and zero prescription, so both deviations vanish. This hole ground follows directly from
+the coefficient equations. If δab = 1, its zero deviation identifies the two unit vectors. Two
+selected complementary diagonals are both identified: their deviations sum to zero and each is
+nonpositive by Cauchy–Schwarz. These are the line, rectangle, saturation and complementary-
+pair rules of RW3+. A certificate is complete if all selected pairs are identified and the N
+distinct selected classes are pairwise orthogonal. It then forces rank at least N in every Gram
+representation.
+The signed rule RW3± additionally considers the graph of class-pair deviations. Rectangle
+edges reverse signs. A component is forced to zero if it has a known zero, an odd sign cycle, or
+unresolved selected-pair inequalities in both parity classes. One then contracts newly identified
+pairs and repeats. We use its established soundness, not a converse. In particular, failure of
+either criterion is not itself reducibility.
+Lemma 2.1 (Ordinary terminal bases and the cell cap). For m ≥
+n
+2
+
+,
+z(m, n) = m +
+n
+2
+
+.
+(7)
+Every extremal base in this range has one degree-two row for each column pair and otherwise
+degree-one rows. If m <
+n
+2
+
+, then z(m, n) ≤m +
+n
+2
+
+−1. For every limited simple display,
+N ≤U(m, n).
+Proof. If dr are the singleton row degrees, then
+|F| −m =
+X
+r
+(dr −1) ≤
+X
+r
+dr
+2
+
+≤
+n
+2
+
+.
+Equality requires each dr to be one or two and every column pair to occur once. The indicated
+incidence rows and additional singleton rows attain the bound. If m <
+n
+2
+
+, equality in the
+same upper bound would require
+n
+2
+
+degree-two rows, which is impossible. This is the classical
+terminal formula [4]; the equality description is also recorded in [14, Lemma 4.6]. If H is the
+number of holes, simplicity gives
+|F| + 2|D| + H = mn,
+N = mn + |F| −H
+2
+.
+(8)
+This proves the cap, as in [8, Proposition 3.2].
+4
+
+
+--- PAGE ---
+
+Lemma 2.2 (Ordinary six-column values). For 6 ≤m ≤14, the ordinary value is z(m, 6) =
+⌊(3m + 15)/2⌋.
+Proof. Pair counting and
+d
+2
+
+≥2d −3 give the upper bound. For the lower bound put
+t = ⌊(15 −m)/2⌋and take the first t triples in 012, 034, 135, 245 as singleton row supports,
+with zero-based column indices. Their column pairs are disjoint. Add m−t unused column-pair
+rows; there are enough since m+2t ≤15. This C4-free support has 3t+2(m−t) = ⌊(3m + 15)/2⌋
+cells.
+Lemma 2.3 (Complete-square heredity). Every subfamily of the displayed squares of an
+irreducible SOS is irreducible. Deleting complete squares (singletons or pairs) also preserves
+RW3+ admissibility on the retained coefficient system. Deleting selected pairs, whose cells
+become holes, preserves RW3± admissibility.
+Proof. A shorter SOS for the subfamily, together with the omitted squares, would shorten
+the full display. For the recursive assertion, replay a retained derivation in order. A removed
+companion cell becomes a hole; otherwise its rectangle prescription is unchanged. Identifications
+stay within complete selected supports. If one of two complementary selected pairs is removed,
+the other acquires a hole ground.
+For RW3±, let D′ ⊆D be the retained pairs. We show by induction over the rounds of the
+closure of D that its identifications of retained pairs, and its forced vertices between retained
+classes, are also obtained for D′. So assume this holds before some round.
+Then the classes of D′ on retained cells are at least as coarse as those of D. Map each
+vertex of D between retained classes to the vertex of D′ containing it, or to nothing if its two
+classes have merged in D′; delete vertices involving a removed class. Under this map:
+• an edge of D goes to an edge of D′, or to a ground of D′. The latter happens when the other
+diagonal of its rectangle contains a removed cell, now a hole, or lies in a class merged in D′;
+• line grounds, hole grounds and identified-diagonal grounds persist.
+Now take a forced component C of D. It breaks into pieces, each either the whole of C
+or joined within C to a deleted or merged vertex. A piece of the second kind is grounded
+in D′. The whole of C keeps its ground, its odd closed walk, or its two opposite selected
+inequalities, since those pairs are retained and unresolved in D′. So every forced vertex of D
+between retained classes is forced in D′. If opposite-parity vertices acquire the same image,
+their connecting path becomes an odd closed walk. Thus each retained image lies in a forced
+component of the new graph, and the induction proceeds.
+At the terminal state of D, every retained pair is identified and every two retained classes
+are certified orthogonal, so D′ satisfies RW3±.
+When restricting rows or columns, we delete every complete square that meets a deleted
+cell. A surviving half is not converted into a new singleton. A numerical limited bound on the
+retained rectangle is used only after verifying that its singleton base remains maximum.
+3
+Uniform half density
+We first give a construction that retains an arbitrary C4-free base. The only interaction
+condition concerns a matching of columns: no fixed row may contain two of its edges. A
+rainbow matching will supply this condition in the asymptotic argument.
+Lemma 3.1 (Column-fan gluing). Let J be a matching of columns of a C4-free base F, such
+that each row of F contains at most one edge of J. For ab ∈J, let Hab be the rows missing
+both a, b, and suppose |Hab| ≥2. There is at most one row z fixed in both columns. If it exists,
+5
+
+
+--- PAGE ---
+
+color each row of Hab by its common fixed column with z, giving separate colors to rows with
+no such column. Suppose Hab can be ordered without equal consecutive colors. If no z exists,
+use any ordering. Then
+R(F) ≥
+X
+ab∈J
+(|Hab| −1).
+Here R(F) denotes the pair optimum on this base even when F is not maximum.
+Proof. Write an ordering as q0, . . . , qL and select At = {(qt, a), (qt+1, b)} for 0 ≤t < L. The
+two endpoint cells (q0, b), (qL, a) are holes. Different fans use disjoint column sets. First
+normalize every chain backwards: the terminal a-hole starts the induction. Once At+1 is
+identified, its representative (qt+2, b) shares column b with the other companion (qt, b) of At.
+This is a column ground, or a hole ground if that companion is absent. No product proved
+later is used.
+For a foreign column, let Yk denote its coefficient at qk.
+A row grounds AtYk when
+k = t, t + 1. When k < t, an a-rectangle transfers the target to AkYt. When k > t + 1, a
+b-rectangle gives Ak−1Yt+1; this is a row ground for k = t + 2, and otherwise an a-rectangle
+gives At+1Yk−1. The gap decreases by two. Thus every pair is orthogonal to every foreign
+coefficient on its path.
+Pairs of one fan share a column. For a pair P from another fan, the previous paragraph
+applies if one of its rows lies on this path. Otherwise both rows of P lie outside it, where
+columns a, b contain only fixed cells or holes. C4-freeness supplies a hole in that two-by-two
+block; choosing the corresponding representatives grounds the product. All pair/pair products
+are therefore proved.
+Consider a fixed cell (y, d). Path rows and own fan columns are already covered. If an
+exterior row y misses a or b, that cell is still a genuine hole: other fans use other columns.
+It directly grounds the target. Only the common fixed row z remains. For a fixed (z, d)
+outside a, b, the ordering gives an endpoint row r of the pair with (r, d) /∈F. Use the rectangle
+through this endpoint and (z, d). Its companion at (r, d) is a hole or a pair Q in another fan.
+In the latter case z misses that fan’s other column, since z contains at most one edge of J.
+Since z is fixed in d, it lies outside that fan’s path. Its missing cell in the other column is
+therefore a genuine hole. Use Q’s representative in that column—available because all fans
+were normalized first—to ground its product with (z, a) or (z, b). This is a direct hole ground,
+so the common-root cases introduce no circular dependency.
+Finally, a rectangle between two fixed cells has a nonfixed companion by C4-freeness. Its
+deviation is zero by a hole or a pair/fixed or pair/pair product already proved. The two
+companions cannot be one selected pair: that pair’s opposite corners lie on rows missing
+both of its columns and therefore cannot be the original two fixed cells. Line products are
+immediate. These are all the recursive-line rules, and every singleton has been retained.
+The coloring in the lemma is well-defined by C4-freeness. A multiset can be ordered
+without equal consecutive colors whenever its largest color class has size at most half the total,
+rounded up: list the colors in decreasing multiplicity and fill alternate positions first, then the
+remaining positions. Thus the lemma applies if every column incident with the common row z
+has degree o(|Hab|), uniformly over the selected edges.
+3.1
+Choosing column pairs
+We use the following matching lemma. Its proof uses Tutte’s theorem and the de Bruijn–Erd˝os
+incidence theorem.
+6
+
+
+--- PAGE ---
+
+Lemma 3.2 (Packing blocks in a linear set system). Let a set of N points be partitioned into
+parts P, and let L be a family of subsets of size at least two. Distinct members of L meet in
+at most one point, and each meets every part in at most one point. For q ≥1, there are q
+disjoint pairs, none inside a part and at most one inside each member of L, if and only if
+N ≥2q,
+|P| ≤N −q (P ∈P),
+|L| ≤N −q + 1 (L ∈L).
+Proof. Necessity follows by counting points outside a part or a member of L. First suppose
+N = 2q. For each L, add two adjacent vertices and join both to every point of L. Join two
+original points directly precisely when they lie in different parts and in no common member of
+L. A perfect matching of this graph gives the required pairs: the two vertices of L either match
+each other or match two points of L. The intersection assumptions make these assignments
+unambiguous.
+Apply Tutte’s theorem [11]. Delete a vertex set S, containing h original points, both
+added vertices of r members of L, and one added vertex of s others. Thus |S| = h + 2r + s.
+Components with no original point contribute at most s odd components. If the number c of
+components containing points is at most h + 2r, Tutte’s inequality follows. Assume c > h + 2r.
+If c = 1, then h = r = 0. For s > 0, every remaining added vertex still has a point
+neighbor, so there is at most one odd component, at most |S|. For s = 0, the graph has even
+order and its only point-containing component is even. If r = 0 and c ≥2, any two points
+in different components must belong to the same part: a common member of L would still
+have an added vertex joining them. All remaining points therefore belong to one part, giving
+c ≤2q −h ≤q ≤h, a contradiction.
+It remains that r ≥1 and c ≥3. Choose one point from each component. Every pair of
+representatives belongs to exactly one part or one of the r removed members of L. If the
+representatives are not all in one such set, the de Bruijn–Erd˝os incidence theorem [5] requires at
+least c sets. There are at most r+⌊c/2⌋, since the parts are disjoint. This contradicts c > h+2r.
+Thus every choice of representatives is contained in one set. Keeping two representatives and
+varying a third shows that all remaining points lie in that same set. A part gives c ≤h as
+above. A member of L gives 2q −h ≤q + 1, hence c ≤2q −h ≤h + 2 ≤h + 2r, again a
+contradiction. Tutte’s theorem applies.
+For general N ≥2q, add N −2q dummy points as one new part, meeting no member of L.
+There are 2(N −q) points, and the balanced case applies with q replaced by N −q. Delete
+the pairs meeting dummy points. The remaining q pairs have the required properties.
+3.2
+Below a fixed quadratic scale
+The first range in Theorem 1.1. Orient m ≥n, put M = |F| = z(m, n), and fix ε = 1/100,
+c0 = ε2. For all sufficiently large m, uniformly over 1 ≤n ≤m,
+M ≥(1 −ε)n√m.
+(9)
+Indeed choose a prime t = (1 −o(1))√m with t2 + t + 1 ≤m, and keep min(n, t2 + t + 1)
+columns of its incidence matrix. The ratio of this support’s size to n√m tends to one uniformly:
+if the plane has fewer than n columns, use n ≤m. The prime number theorem and incidence
+construction suffice [6, 9].
+Suppose n ≤m ≤c0n2 and n is sufficiently large. Pair counting gives M ≤n√m + m ≤
+2εn2. For row degrees dr and µ = M/m, using (9),
+V :=
+X
+r
+(dr −µ)2 ≤n(n −1) + M −M2
+m ≤4εn2,
+µ ≤√n + 1 ≤2εn.
+7
+
+
+--- PAGE ---
+
+Consequently maxr dr ≤(2ε + 2√ε)n < n/2. Apply Lemma 3.2 to the n columns, with
+singleton parts and with fixed-row neighborhoods of size at least two as L. These sets are
+distinct and meet pairwise in at most one column, by C4-freeness. With q = ⌊n/2⌋, all capacity
+conditions hold, including dr ≤n −q + 1. We obtain q disjoint column pairs with at most one
+inside each fixed row.
+A column of degree E has at most E + n −1 fixed cells in its incident rows. Applying pair
+counting to the remaining rows gives M ≤m + n −1 + n
+√
+m −E. Therefore
+p
+1 −E/m ≥1 −ε −
+√m
+n
+−
+1
+√m ≥1 −3ε,
+E ≤6εm < m/5.
+For every matched pair ab, its common-hole set has at least 3m/5 rows, and every ordering
+color class has at most m/5 rows (including fresh singleton classes for large m). Lemma 3.1
+applies. Writing ea for a column degree, disjointness of the matched columns gives
+M + R(F) ≥M +
+X
+ab∈J
+(|Hab| −1) ≥|J|(m −1).
+(10)
+Here |Hab| = m −ea −eb + |NF (a) ∩NF (b)|, and the sum of all matched column degrees is at
+most M. Thus M + R(F) ≥⌊n/2⌋(m −1) ≥mn/2 −m.
+3.3
+The quadratic and larger ranges
+The following elementary replacement bounds row degrees when the number of rows is at least
+a fixed multiple of n2.
+Lemma 3.3. For each c > 0, the row degrees of every maximum m × n base with m ≥cn2
+are bounded by a constant depending only on c, for all sufficiently large n.
+Proof. Pair counting gives M/m ≤1 + 1/√c. Choose an integer K ≥2(1 + 1/√c). At least
+m/2 ≥n rows have degree at most K, for sufficiently large n; these differ from the high row
+used below. Suppose a row has degree a > 2
+K+1
+2
+2 + 1 and put k = K + 1. Remove that row
+and a low-degree rows. Let A be its a columns; every surviving row meets A at most once.
+There are a + 1 k-subsets of A with no repeated pair. Construct them greedily: after
+at most a choices there are at most a
+k
+2
+
+forbidden pairs, and a uniformly chosen k-subset
+contains fewer than one of them in expectation, since
+a
+k
+2
+2
+a
+2
+
+< 1.
+It therefore avoids every forbidden pair for some choice. Insert these a + 1 blocks in the freed
+rows. The result is C4-free. At most a + aK = ak cells were removed, but (a + 1)k were
+inserted, contradicting the maximum cardinality of F.
+Completion of Theorem 1.1. First assume m ≥cn2 for fixed c > 0 and sufficiently large n. By
+Lemma 3.3, choose an integer D ≥2, with D = Oc(1), bounding all row degrees. Color each
+column pair by its unique common fixed row, or give it a fresh color when none exists. Set
+ε = 1/5. Call a column heavy if its degree exceeds εm. Since M = Oc(m), there are Oc(1)
+heavy columns. Omit these vertices from the column graph. Mark as forbidden each edge
+whose common fixed row meets a heavy column. For one heavy column h, C4-freeness gives
+X
+z∼h
+dz −1
+2
+
+≤D −2
+2
+X
+z∼h
+(dz −1) ≤(D −2)(n −1)
+2
+.
+8
+
+
+--- PAGE ---
+
+Thus only Oc(n) edges are forbidden.
+Omit one further vertex if necessary so the number N = n −Oc(1) of remaining columns is
+even. This parity deletion does not enlarge the set of forbidden row colors. Choose a uniform
+perfect matching of the complete graph on these vertices, with N ≥4. A given edge is selected
+with probability 1/(N −1), so the expected number of forbidden matching edges is Oc(1).
+Two disjoint edges are selected together with probability 1/((N −1)(N −3)). Each row color
+has at most B =
+D
+2
+
+edges, and
+X
+row colors i
+bi
+2
+
+≤B −1
+2
+n
+2
+
+= Oc(n2).
+Thus the expected number of equal-color pairs of matching edges is Oc(1); intersecting edges
+cannot both be selected, and fresh colors never collide. Some matching has total cost Oc(1).
+Delete its forbidden edges and all but one edge of each repeated color. A color appearing r
+times costs at most r −1 ≤
+r
+2
+
+deletions. We obtain a rainbow matching of n/2 −Oc(1) edges.
+For each retained matching edge ab, both columns have degree at most m/5, and their
+common fixed row, if any, meets no heavy column. Hence |Hab| ≥3m/5, while every ordering
+color class has size at most m/5. Lemma 3.1 and the exact summation (10) give
+M + R(F) ≥|J|(m −1) ≥mn
+2
+−Oc(m).
+(11)
+The constants depend only on c, uniformly in m ≥cn2 and in F.
+Take the fixed c = c0 = 10−4 from the first range. Together, the two arguments give
+M + R(F) ≥mn/2 −Cm for some absolute C, for all m ≥n ≥n0. Increasing C to at
+least n0/2 covers n < n0 as well, since the claimed lower bound is then nonpositive. Every
+line, rectangle and normalization rule is invariant under exchanging rows and columns, so
+transposition gives the stated bound for all dimensions.
+The cell caps S(F) ≤(mn−M)/2 and z2(m, n) ≤(mn+M)/2, together with zRL(m, n) ≥
+M + R(F), give both comparison bounds. Finally M/(mn) ≤1/n + 1/√m →0 when both
+dimensions grow. The lower bound just proved and the cell cap therefore give the uniform
+half-density limits.
+4
+A universal two-column extension
+The exact-width constructions in Sections 7 and 8 use special interfaces.
+The following
+extension works for an arbitrary simple input, at the cost of a bounded number of holes at
+each fixed width.
+Theorem 4.1 (Short path extension). Let P be any simple display on m ≥1 rows and n ≥1
+columns. Add columns A, B and pairs
+Qk = {(k −1, A), (k, B)},
+1 ≤k ≤m −1,
+leaving (0, B), (m −1, A) empty. The new polynomial P + satisfies sos(P +) = sos(P) + m −1.
+Irreducibility, RW3+ and RW3± each hold before the extension if and only if they hold afterward.
+If one also adds 2n + 1 fresh two-singleton rows, one for each column pair involving A or
+B, let f, d, N, H count the singletons, pairs, displayed squares and holes. The exact changes
+are
+m′ = m + 2n + 1,
+n′ = n + 2,
+f′ = f + 4n + 2,
+d′ = d + m −1,
+N′ = N + m + 4n + 1,
+H′ = H + 2n2 + n + 2.
+(12)
+9
+
+
+--- PAGE ---
+
+The minimum SOS length increases by m + 4n + 1. A maximum terminal singleton base
+remains maximum, and m′ −
+n+2
+2
+
+= m −
+n
+2
+
+.
+Proof. For m ≥2, the first pair normalizes through (0, B), and the ordinary wave normalizes
+every Qk. Distinct new classes share a column and are orthogonal. Consider any old coefficient
+Xl,c, including an unresolved half. A same-row ground handles k = l. Otherwise the B, c
+rectangle gives
+⟨Qk, Xl,c⟩←→⟨Xk,c, Bl⟩.
+If l = 0 or Xk,c is a hole, it is grounded. Otherwise Bl = Ql, whose outgoing representative is
+(l −1, A). If k = l −1, this is a row ground. In every other case a second rectangle gives
+⟨Qk, Xl,c⟩←→⟨Ak, Xl−1,c⟩= ⟨Qk+1, Xl−1,c⟩,
+(13)
+unless k = m −1, when Ak is a hole. The index move (k, l) 7→(k + 1, l −1) reaches a hole
+or a row ground. No old identification is assumed. Cases with coincident rows use the line
+rule instead. Thus the new chain is orthogonal to every old coefficient in every feasible Gram
+representation.
+The additional singleton rows are sparse. A singleton in a new column is orthogonal to
+the chain by a common column. One in an old column uses the other new column, a hole in
+that row. Its products with old coefficients are line/hole grounds; the sole possible exception
+transfers to a just-established new-singleton/chain product. The new two-cell row supports
+are distinct, so their singleton set is C4-free and their mutual products are likewise grounded.
+After merging each new pair, every feasible Gram matrix is the direct sum of an old
+feasible block and an identity block of the asserted size. Conversely such a direct sum always
+represents the new polynomial. This proves the rank increments and irreducibility equivalence.
+All the new identities are RW3+ inferences. An old/old rectangle stays wholly old, and no
+new pair gives an old cell another representative; consequently new closure cannot repair an
+old uncertified component, for either criterion. The converses follow. The case m = 1 has no
+chain pairs and is included. Finally the new singleton rows represent exactly the new column
+pairs, proving the maximum-base assertion and the counts.
+Proof of (3). Start at width b = 3 for odd n, using the prior exact family zRL(r, 3) = 2r for
+r ≥3 [8]; it has three holes. For even n start at b = 4, using [2] for r ≥15, with zero or one
+hole. Repeated application of Theorem 4.1 reaches every target row count satisfying
+m ≥
+n
+2
+
+(n odd),
+m ≥
+n
+2
+
++ 9
+(n even).
+The hole count is at most
+hb +
+X
+w=b,b+2,...,n−2
+(2w2 + w + 2),
+h3 = 3,
+h4 = 1.
+(14)
+It is independent of m and equals n3/3 + O(n2). Equation (8) bounds the deficit from Un(m)
+by half this quantity, with the appropriate integer rounding. The prior cap and hierarchy
+prove (3) for all three parameters.
+The fixed-width gaps z2 −zRL and zSL −zRL are consequently bounded as m grows, but
+the argument permits a nonzero bounded gap. The individual-configuration equivalence in
+Theorem 4.1 does not convert arbitrary optimized extremizers into one another.
+10
+
+
+--- PAGE ---
+
+5
+Exactness at the first and final stages
+5.1
+One pair on a maximal singleton base
+An inclusion-maximal C4-free base need not be maximum. Nevertheless, maximality already
+makes the one-pair sufficient criteria exact.
+Theorem 5.1 (One-pair completeness). Let F be inclusion-maximal and C4-free in the full
+rectangle, and let a, b /∈F be distinct. The display with singleton base F and one selected pair
+{a, b} is irreducible if and only if it satisfies RW3+, if and only if it satisfies RW3±.
+Proof. Write a = (r, c), b = (s, d). On a C4-free base, the unary recursive test has the following
+two geometric conditions:
+(a) If the pair is nondegenerate, its companion cells (r, d), (s, c) are not both fixed.
+(b) There is no fixed cell (t, e), with t /∈{r, s} and e /∈{c, d}, for which (r, e), (s, e), (t, c), (t, d)
+are all fixed.
+Repeated corners in a degenerate pair are counted only once. Under (a), the pair normalizes
+by a line or hole. Under (b), every pair/fixed product has a line or companion-hole ground.
+The remaining fixed/fixed products then follow from C4-freeness and (6). Thus (a),(b) imply
+RW3+.
+Every failure has an actual shortening. In a nondegenerate fork set
+E = xryc + xsyd,
+f = xtye,
+g = xrye, h = xtyc, j = xsye, k = xtyd.
+These six displayed forms satisfy Ef = gh + jk, and
+E2 + f2 + g2 + h2 + j2 + k2 = (E + f)2 + (g −h)2 + (j −k)2.
+(15)
+For a degenerate fork there are five distinct forms with Ef = g(h + k), and a four-square
+replacement is
+
+E + f
+√
+2
+2
++ f2
+2 +
+
+g −h + k
+√
+2
+2
++ (h −k)2
+2
+.
+(16)
+Suppose (a) fails. Let u = (r, d), v = (s, c) be fixed. Since uaub = uuuv,
+u2
+u + u2
+v + (ua + ub)2 = u2
+a + u2
+b + (uu + uv)2.
+(17)
+Put F ′ = (F \ {u, v}) ∪{a, b}. If F ′ contains a C4, its four singleton squares reduce to two
+by the rectangle identity. Otherwise, maximality of F supplies a fixed rectangle completed
+by adding a. It must contain u or v, since otherwise it survives in F ′, and cannot contain
+both, since its fourth corner would be b. It therefore produces, possibly after transposition, a
+five-square subsum
+(Au + Bv)2 + (Av)2 + (Bu)2 + (Cu)2 + (Cv)2.
+(18)
+Here A, B, C are three row variables and u, v two column variables. Its explicit four-square
+replacement is
+ 
+Au + B +
+√
+3C
+2
+v
+!2
++
+ √
+3B −C
+2
+v
+!2
++
+ 
+Av + B −
+√
+3C
+2
+u
+!2
++
+ √
+3B + C
+2
+u
+!2
+.
+(19)
+Expansion gives exactly (18). Every replacement is bilinear and shortens a genuine displayed
+subfamily. Thus failure of (a) or (b) is reducibility. Soundness RW3+ ⇒RW3± ⇒irreducibility
+completes the equivalence.
+11
+
+
+--- PAGE ---
+
+The strip obstruction itself is prior: the known two-column bound already implies that five
+displayed squares in a 3 × 2 strip are reducible [8, Appendix B.1]. Formula (19) makes the
+local certificate explicit. The additional point in Theorem 5.1 is that maximality forces one of
+the shortening configurations whenever unary normalization fails.
+Corollary 5.2. In an irreducible limited configuration, every individual selected pair, together
+with the entire singleton base, satisfies both unary tests.
+Proof. A maximum base is inclusion-maximal. Apply Lemma 2.3 and Theorem 5.1 to each
+one-pair subfamily.
+This is a necessary preprocessing condition, not joint sufficiency for several pairs. The
+maximality hypothesis also cannot be dropped: on 2 × 2, the three-square display (x1y1 +
+x2y2)2 + (x1y2)2 + (x2y1)2 is irreducible but fails the signed test on its nonmaximal two-cell
+singleton base. Its Gram matrices have blocks ( 1 t
+t 1 ) and
+1
+1−t
+1−t
+1
+
+; positivity is 0 ≤t ≤1,
+with minimum rank three.
+5.2
+The final transfer graph
+This section makes precise how the two criteria relate once every selected pair has been
+identified. We show that, from that point on, the orthogonality phase of RW3± is exact: it
+fails exactly when the displayed forms satisfy a nontrivial quadratic relation. We use only
+simplicity: no cell lies in two displayed squares. The base need not be C4-free or maximum.
+The rules of RW3+ and RW3±, and their soundness proofs in [8], use only simplicity, although
+they are stated there for limited graphs.
+5.2.1
+The graph and its relations
+Let (F, D) be a simple display. Its classes are the displayed squares’ supports: the singletons
+of F and the pairs of D. For a class X put fX = P
+a∈X ua. Thus
+PF,D =
+X
+X
+f2
+X
+and
+N = |F| + |D|.
+Definition 5.3. The final transfer graph Γ(D) is defined as follows.
+• Vertices are the unordered pairs {X, Y } of distinct classes. A cross pair of {X, Y } is a pair
+of cells x ∈X, y ∈Y .
+• A vertex is grounded if some cross pair
+(i) lies in one row or one column, or
+(ii) spans a genuine rectangle whose other diagonal contains a hole or is a pair of D.
+• Edges: each genuine rectangle with all four corners occupied, whose two diagonals are cross
+pairs of vertices v and w, gives an edge vw. It is a loop when v = w.
+A component is grounded if it contains a grounded vertex. It is bipartite if it has no closed
+walk of odd length.
+Every loop is at a grounded vertex.
+Suppose the two diagonals {(r, c), (s, d)} and
+{(r, d), (s, c)} of one rectangle give the same vertex. Then two corners in one row, or in
+one column, belong to the same class. Another cross pair of that vertex then lies in one line,
+so the vertex is grounded by (i).
+12
+
+
+--- PAGE ---
+
+Theorem 5.4. Let C = (CXY ) be a real symmetric matrix indexed by classes.
+Then
+P
+X,Y CXY fXfY vanishes identically if and only if C has zero diagonal and the function
+h({X, Y }) = CXY satisfies:
+• h vanishes at grounded vertices;
+• h(v) = −h(w) along every edge vw.
+The space of such relations therefore has dimension equal to the number of ungrounded bipartite
+components of Γ(D).
+If such a component exists, then sos(PF,D) ≤N −1.
+Proof. We compare coefficients of the biquadratic monomials.
+• Squares u2
+a. This monomial occurs only in f2
+X for the class X of a, with coefficient CXX.
+Hence CXX = 0.
+• Line monomials x2
+rycyd and xrxsy2
+c. Each arises from a single cell pair, and when its cells
+lie in distinct classes the coefficient is 2h(v). This is condition (i).
+• Rectangle monomials xrxsycyd. Each arises exactly from the two diagonals of one rectangle.
+A diagonal contributes 2h of its vertex when both cells are occupied and in distinct classes,
+and nothing otherwise (a hole, or a single class, where CXX = 0). So the coefficient vanishes
+exactly when h(v) + h(w) = 0 along an edge, or h(v) = 0 under ground (ii).
+On a component, these conditions force h ≡0 unless the component is ungrounded and
+bipartite. On such a component the solutions are the multiples of its ±1 colouring.
+Now take such a colouring H. It is symmetric, nonzero, has zero diagonal and trace, and
+satisfies fTHf ≡0. With λ = λmax(H) > 0, the matrix W = I −H/λ is positive semidefinite
+of rank at most N −1, and PF,D = fTWf. Factoring W gives at most N −1 bilinear squares;
+this is the rank step of [14, Lemma 2.13].
+5.2.2
+Completeness after identification
+In any SOS representation of PF,D, the coefficient equations of Section 2 hold for the cell
+vectors. Every rule of RW3+ and RW3± is a deduction from these equations, together with
+the Cauchy–Schwarz inequality for the unit vectors of a selected pair. We say that a criterion
+identifies D if its closure resolves every selected pair.
+Theorem 5.5. Let (F, D) be simple.
+(a) If (F, D) satisfies RW3±, then Γ(D) has no ungrounded bipartite component.
+(b) If RW3± identifies D and Γ(D) has no ungrounded bipartite component, then (F, D)
+satisfies RW3±.
+(c) If (F, D) satisfies RW3+, then every component of Γ(D) is grounded. Conversely, if
+RW3+ identifies D and every component is grounded, then (F, D) satisfies RW3+.
+In particular, if RW3± identifies D, the following are equivalent:
+• (F, D) satisfies RW3±;
+• Γ(D) has no ungrounded bipartite component;
+• PF,D is irreducible.
+Proof. (a). Let K be an ungrounded bipartite component with colouring H, and take 0 < t ≤
+1/λmax(H). Then I −tH is positive semidefinite with unit diagonal; write I −tH = BTB
+with columns wX. Put va = wX for each a ∈X, and vh = 0 at holes. Since fTHf ≡0, these
+vectors come from the SOS representation
+PF,D =
+X
+i
+P
+a(va)iua
+2.
+13
+
+
+--- PAGE ---
+
+For x ∈X and y ∈Y with {X, Y } ∈K, we get ⟨vx, vy⟩= −tHXY̸ = 0. But an accepting
+closure certifies ⟨vx, vy⟩= 0 in every representation.
+(b). Once every pair is resolved, the current classes are the displayed supports. The signed
+transfer graph of that stage then contains all grounds and edges of Γ(D):
+• the line rule gives ground (i);
+• transfer from a hole, or from an identified pair’s diagonal, gives ground (ii);
+• the rectangle identities give the sign-reversing edges, since all prescriptions between distinct
+final classes vanish.
+Grounded components are forced by propagation, and every other component has an odd cycle.
+So every pair of classes is certified orthogonal.
+(c). Every certified orthogonality p ⊥q, with p, q in distinct final classes X, Y , lies in a
+grounded component of Γ(D). We prove this by induction over the RW3+ derivation.
+• Line rule. This gives ground (i).
+• Saturation. This stays within the same vertex, because identifications merge only the two
+cells of a selected pair.
+• Complementary-pair rule. This only identifies pairs and produces no orthogonality.
+• Rectangle transfer from the other diagonal {r, s}.
+– If that diagonal contains a hole, or is an identified pair, we get ground (ii).
+– If r ⊥s was certified, then δ({r, s}) = 0, so {r, s} is not a selected pair and r, s lie
+in distinct classes. The rectangle is an edge to their vertex, which lies in a grounded
+component by induction.
+Acceptance certifies every vertex. The converse is as in (b), without odd cycles. Saturation
+moves a certificate between the cross pairs of one vertex, and rectangle transfer carries it along
+an edge.
+For the final equivalence: (a) and (b) give the first equivalence; Theorem 5.4 and the
+soundness of RW3± [8, Theorem 7.2] give the second.
+Remark 5.6. The identification hypothesis is necessary. Consider the 4 × 4 display T of [14,
+(40)]: the four diagonal cells as singletons, plus the six pairs F + of [14, (38)].
+• A direct check shows that all 15 components of Γ are grounded. By Theorem 5.4 there is no
+product relation, in agreement with [14, Proposition 5.4].
+• The display has no holes, no degenerate pairs and no complementary pairs, so neither closure
+identifies any pair.
+• Yet T is a sum of nine squares [14, Theorem 5.3].
+As Xu and Yan remark after their Proposition 5.4, shorter representations may use forms
+outside the displayed span. Identification is what excludes them here.
+Related work. The proof of [14, Proposition 5.4] already observes that relations have zero
+diagonal and correspond to the kernel of the product map for one display. [8, Remark 7.8]
+describes the Gram perturbation mechanism. In their formulation, [1, Proposition 2.3] shows
+that after an identification prefix, grounding of every component suffices for RW3+; this is the
+converse half of Theorem 5.5(c). Here we add the necessity direction, the description of all
+product relations (Theorem 5.4), and the equivalence of RW3± with irreducibility when the
+signed closure identifies D.
+Relation to [8, Remark 7.8]. That remark declines a converse for ungrounded bipartite
+signed components. The remark remains appropriate whenever identification is incomplete,
+including at fixed points with unresolved pairs. Theorem 5.4 gives the converse at the final
+round.
+Consequence for the comparison. If RW3+ identifies D, then (F, D) satisfies RW3± but not
+RW3+ exactly when Γ(D) has an ungrounded odd component and no ungrounded bipartite
+14
+
+
+--- PAGE ---
+
+one. The 15 × 6 witness of [8, Theorem 7.5] and the display of Proposition 5.7 are of this kind;
+the latter’s three odd components have sizes 5, 13 and 3. In any other signed-only display,
+RW3+ fails to identify some pair.
+Before any identification. Consider a hole-free display. Before any identification, every
+current class has one cell, so each vertex has a single cross pair and at most one rectangle.
+The only pairs either rule can then resolve are degenerate and complementary pairs, and the
+two closures agree.
+5.3
+A signed-only full display
+Proposition 5.7 (Full occupancy does not make the criteria agree). There is a full-support
+16 × 4 display of length 43 = U(16, 4) on a maximum singleton base which satisfies RW3± but
+not RW3+.
+Proof. Number cells by a = 4r + c, with indices starting at zero. The singleton row supports
+are (writing 01 for {0, 1}, and similarly)
+01, 02, 03, 12, 13, 23, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3.
+Take the following unordered pairs:
+(2, 3), (5, 60), (7, 49), (9, 62), (10, 57), (12, 21), (15, 29),
+(16, 50), (18, 61), (24, 31), (25, 48), (27, 28), (32, 38), (33, 40),
+(34, 36), (37, 46), (41, 56), (44, 45), (20, 54), (42, 52), (53, 58).
+The 22 singletons form a maximum base by Lemma 2.1. Every other cell occurs exactly once,
+so the length is 43 = U(16, 4).
+Here the distinction is entirely in orthogonality: every selected pair normalizes recursively.
+Packet F16 gives a 31-step normalization sequence and a checker. After these identifications,
+form the graph on the
+43
+2
+
+= 903 products of distinct selected classes. Line products are
+grounded; rectangle equations reverse signs along edges. A direct inventory gives exactly three
+components without a zero ground, of sizes 5, 13, 3. Each contains a triangle. For example,
+writing A = [53, 58], B = [42, 52], C = [41, 56] for three paired classes and [a] for a singleton
+class, one triangle has vertices
+[0]A,
+[1]B,
+[2, 3]C.
+Its rectangle witnesses are (0, 13; 0, 1), (0, 10; 1, 2) and (0, 14; 0, 2), where (r, s; c, d) denotes
+rows r, s and columns c, d. Each product denotes the inner product of the corresponding class
+vectors. The signed rule grounds all three odd components. The recursive rules cannot enter
+them. The F16 reader reconstructs the entire product graph and checks all three triangles,
+proving the two outcomes.
+This example does not separate the optimized values, even on this base.
+Replacing
+(20, 54), (42, 52), (53, 58) by (20, 42), (52, 58), (53, 54) recovers the recursive length-43 construc-
+tion of [2, Figure 2]. Thus full occupancy does not justify keeping the pairing unchanged when
+converting a signed display to a recursive one.
+6
+Finite SOS upper bounds
+Theorem 6.1. For these three rectangles, zRL = zSL = z2, with
+z2(5, 6) = 20,
+z2(6, 6) = 24,
+z2(7, 6) = 28.
+15
+
+
+--- PAGE ---
+
+We describe the three logically separate parts of the proof: coverage of the mathematical
+domain, validity of every reduction, and the final propositional contradiction. Full coordinate
+and clause data are kept in the companion files indexed in Appendix A.
+6.1
+Maximum bases and lower witnesses
+Pair counting and
+d
+2
+
+≥2d−3 give ordinary maxima 14, 16, 18. The first is most easily classified
+after transposition to 6 × 5. Equality forces two degree-three rows and four degree-two rows.
+The triples meet once, say {a, b, c} and {a, d, e}; the remaining rows are exactly bd, be, cd, ce.
+There are 5 · 3 = 15 row-unordered bases on labeled columns, all isomorphic.
+At 6 × 6, the only pair-count-compatible profiles at total 16 are 3422, 4 3223, and 351. The
+last is impossible because each column lies in at most two triple rows. In the middle profile,
+both triples must contain the two columns outside the degree-four row, creating a C4. For 3422,
+every column lies in exactly two of the four triples. The columns identify with the six edges of
+K4 and the triple rows with its stars. The two pair rows choose two of its three opposite-edge
+pairs. This gives 30 · 3 = 90 row-unordered labeled bases and one isomorphism class.
+At 7 × 6, equality forces 3423. The same four triple rows occur, and all three opposite-edge
+pairs are required. There are 30 row-unordered labeled bases, again one isomorphism class.
+Exhaustive row-mask enumeration and all column permutations independently check these
+classifications and provide maps to the three canonical inputs.
+The lower displays have (|F|, |D|, H) = (14, 6, 4), (16, 8, 4), (18, 10, 4). The last two are the
+published Figure 2 witnesses of [3]; the first is an explicit additional construction. Actual-cell
+certificates use respectively 227, 345 and 468 inferences and certify all 190, 276 and 378 pairs
+of selected classes. Thus their displayed lengths are 20, 24 and 28 by soundness.
+The cell caps are 22, 26 and 30. By complete-square heredity, excluding irreducible totals
+21, 25 and 29 also excludes the respective next total: delete one complete pair square from a
+hypothetical irreducible display. The maximum singleton base remains unchanged.
+6.2
+Exact shortening certificates
+The input data enumerate every unary choice and every disjoint binary choice not already
+excluded. Theorem 5.1 explains why unary filtering on a maximum base can be exact. The
+frozen exclusions additionally carry explicit polynomial identities, rather than relying on a
+Boolean criterion label. Retained choices need not all be irreducible; completeness requires
+that no irreducible choice be removed without proof.
+We use explicit identities and coefficient-preserving rank reductions. First, an explicit
+SOS with fewer squares is checked by expanding every quartic coefficient over Z or Q(
+√
+3).
+Second, a nonzero zero-diagonal symmetric matrix H with fT Hf = 0, where f is the vector
+of displayed forms, gives a rank reduction. Since tr H = 0, its largest eigenvalue λ is positive,
+and I −H/λ is singular PSD. Thus fT (I −H/λ)f = fT f has fewer squares. This uses an
+exact coefficient identity, not a numerical eigenvalue decision.
+Fourteen further reducible subdisplays have explicit positive-rational-weight identities of
+the form
+N
+X
+j=1
+f2
+j =
+N−1
+X
+i=1
+αiℓ2
+i ,
+αi ∈Q>0,
+ℓi ∈Q[x1, . . . , xm, y1, . . . , yn](1,1).
+(20)
+Here the subscript denotes bilinear forms. Clearing denominators reduces verification to integer
+coefficient expansion; each √αiℓi is a real bilinear form. There is one additional core at 5 × 6,
+three at 6 × 6 and ten at 7 × 6. Each identity names the complete original singleton and pair
+16
+
+
+--- PAGE ---
+
+supports, so a source hash and a checked coordinate map identify exactly which reducible
+subfamily is excluded. The accompanying explicit-core manifest binds all fourteen identities
+to these original sources.
+A literal ten-to-nine reduction.
+For the first additional 6 × 6 core, the reduction also has
+a simple explicit form. Write wj = x⌊j/6⌋yj mod 6 with zero-based indices, put p = w12 + w35,
+and let
+L =
+X
+j∈{0,2,17,20,23,24,29}
+w2
+j + (w5 + w32)2 + p2 + (w14 + w18)2.
+The rectangle identities give
+2L = (w0 −w14 + w23)2 + (w0 −w29)2 + (w5 −w14 −w18)2
++ (w5 + w24 + w32)2 + (w29 −w18)2 + (w32 −w23 −w24)2
++ (w2 −w20)2 + (w2 + p + w17 + w20)2 + (w17 −p)2.
+(21)
+Dividing these nine forms by
+√
+2 shortens the ten-square display L. Restoring the nine singleton
+squares at 1, 6, 9, 10, 13, 15, 22, 31, 34 gives an explicit 19-to-18 reduction of the same core. Its
+verification needs only integer coefficient expansion.
+Restoring the omitted displayed squares transports a shortening of a complete subfamily to
+every completion containing it. Row/column substitutions are checked on the full polynomial.
+A local square 6 × 6 identity may also be transposed before embedding in six rows of a 7 × 6
+rectangle; this is not a transposition of the whole nonsquare board.
+6.3
+Guarded row deletion and propositional coverage
+The 7 × 6 canonical base has three degree-two rows. Deleting one leaves a maximum 6 × 6
+base with 16 singleton cells; deleting two leaves a maximum 5 × 6 base with 14. Let t count
+distinct selected pairs touching the deleted union. From a hypothetical irreducible 29-square
+display, the retained lengths are 27 −t or 25 −t. The already proved smaller cases give
+t ≥3
+or
+t ≥5,
+respectively.
+(22)
+A pair meeting both deleted rows is counted once. If H is the number of holes in the union
+and I the number of pairs wholly inside it, cell coverage gives t = 4 −H −I or t = 8 −H −I.
+Therefore the respective constraints are H + I ≤1 and H + I ≤3. Every retained singleton
+base and its embedding is checked; deleting arbitrary degree-three rows would not justify the
+same limited bounds.
+For each target, a Boolean variable chooses each allowed pair and one variable marks
+each possible hole. Pair conflicts enforce disjointness; cell clauses enforce either a hole or
+an incident selected pair, and pair/hole conflicts exclude both. All negative triples of hole
+variables, together with a positive clause omitting each hole variable in turn, express exactly
+two holes. Hence the selected pair count is forced to be seven, nine or eleven. A verified
+reducible subfamily contributes the clause that not all its pairs may be chosen.
+Rectangle
+Target
+Pair variables
+Hole variables
+Clauses
+Additional
+explicit cores
+5 × 6
+21
+58
+16
+1,416
+1
+6 × 6
+25
+90
+20
+3,070
+3
+7 × 6
+29
+138
+24
+8,395
+10
+17
+
+
+--- PAGE ---
+
+There are no auxiliary variables or symmetry restrictions on the matching search. Symmetries
+are used only to transport valid reductions. The 7 × 6 total comprises 4,526 matching clauses,
+609 guarded deletion clauses and 3,260 reduction images.1 The mathematical input check
+reconstructs every clause. Separate DRAT certificates are then checked against the exact final
+formulas [12]. Thus every irreducible target would give a satisfying assignment, whereas each
+formula is unsatisfiable. This proves the required three exclusions and, with the base and
+lower certificates, Theorem 6.1.
+6.4
+The seven-by-seven square
+Theorem 6.2. zRL(7, 7) = zSL(7, 7) = z2(7, 7) = 33.
+Proof. Pair counting and
+d
+2
+
+≥2d −3 give |F| ≤21. Equality forces seven degree-three rows
+covering every column pair once. Up to column relabeling, the triples through column 0 are
+012, 034, 056. The remaining triples through column 1 may then be taken as 135, 146, forcing
+the remaining triples 236, 245. Thus the Fano base is the unique maximum base up to row and
+column permutations. A 21-singleton, 12-pair witness on this base has an actual-cell recursive
+certificate, giving the lower value 33.
+A target of 34 squares has 13 pairs and two holes among the 28 free cells. Of the 378
+possible individual pairs, the 210 omitted choices have verified SOS shortenings. The complete
+matching formula represents all remaining choices with 168 pair variables and 28 hole variables.
+The additional cuts use exact polynomial reductions and verified row/column substitutions.
+There is also an acyclic use of z2(6, 6) = 24: deleting the row and column of any fixed incidence
+leaves a maximum 16-cell base. Retain exactly the displayed squares whose complete supports
+avoid that row and column. This sub-sum is irreducible by heredity. If T distinct selected
+pairs meet the deleted region, its length is 29 −T, so T ≥5. Only these incidence deletions
+are used; a nonincident deletion would leave a smaller singleton base and would not justify the
+same bound.
+The complete 196-variable, 15,666-clause formula is reconstructed from these conditions,
+without symmetry restrictions on matchings, and has a separately checked DRAT refutation.
+The ordinary classification transports this exclusion to every maximum base. The cell cap
+is 35, and complete-square heredity excludes a hypothetical irreducible 35-square display by
+deleting one pair square. Hence z2(7, 7) ≤33, completing the proof. The source coordinates,
+the reductions, input audit and proof check are indexed in packet F7.
+6.5
+Further four- and five-column upper bounds
+Theorem 6.3. The three parameters have the following common values:
+(m, n)
+(7, 5)
+(8, 5)
+(10, 5)
+(9, 4)
+(10, 4)
+zRL(m, n) = zSL(m, n) = z2(m, n)
+24
+27
+34
+24
+27.
+Proof. Since zRL ≤zSL ≤z2, it suffices to give recursive-line lower displays and upper bounds
+for z2. The actual upper bounds use the complete-matching method of this section: each
+excluded local pattern has a shorter real SOS, while inherited bounds are applied only to
+complete selected squares on a maximum base of the smaller rectangle. No rejected recursive
+or signed certificate is an upper-bound premise. Each target exceeds the asserted value by one:
+1These are 8,395 clause lines and 8,383 distinct clauses. Twelve hole/pair conflicts are repeated between the
+matching and deletion lists; repetitions do not affect satisfiability.
+18
+
+
+--- PAGE ---
+
+Rectangle
+Maximum bases
+|F|
+Target pairs
+Target holes
+Target length
+7 × 5
+4
+15
+10
+0
+25
+8 × 5
+1
+17
+11
+1
+28
+10 × 5
+1
+20
+15
+0
+35
+9 × 4
+3
+15
+10
+1
+25
+10 × 4
+5
+16
+12
+0
+28
+Here “maximum bases” counts row/column isomorphism classes. Their coverage is elemen-
+tary. On five columns, pair counting gives the upper bounds 15, 17, 20. At seven rows, either
+two triple rows use all three pairs in each triple, leaving four pair rows and one singleton row,
+or one triple is accompanied by six of the seven remaining column pairs. The triples in the
+first case meet in one column; the singleton is anchored either there or in an outer column.
+In the second case the omitted pair lies either outside the triple or crosses it. These are four
+types, with 145 row multisets on labeled columns in total. At eight rows the base is one triple
+and all seven remaining pair rows; at ten rows it is all ten pair rows. Larger row degrees are
+excluded by the same pair budget and C4-freeness.
+For four columns every maximum base consists of the six pair rows and singleton rows.
+At nine rows the anchor multiplicities are (3, 0, 0, 0), (2, 1, 0, 0) and (1, 1, 1, 0). At ten rows
+they are (4, 0, 0, 0), (3, 1, 0, 0), (2, 2, 0, 0), (2, 1, 1, 0) and (1, 1, 1, 1). Thus the table covers every
+maximum base.
+For each type, every pairing with the stated hole count either appears in the matching
+domain or is excluded by a verified local reduction. The local exclusions are checked by
+exact coefficient identities or certified lower-rank real Gram matrices. The identities use
+integers, positive rational weights or Q(
+√
+3). For the real Gram matrices, exact rational bounds
+keep the principal block positive definite and make an invertible-preconditioned Schur map
+a strict contraction of a closed box into itself. Its fixed point has zero Schur complement,
+giving a positive-semidefinite matrix of the smaller principal rank. The checks use exact LDL
+decompositions and rational arithmetic; rationality of the final matrix entries is not assumed.
+The maximum-retaining seven-row, five-column deletion clauses use z2(6, 5) = 20 (Theorem 6.1,
+transposed). The four-column inputs also use z2(6, 4) = 16 from [8, Corollary 4.23] and
+z2(7, 4) = 19, z2(8, 4) = 21 from [14, Theorems 4.2 and 4.4]; the ten-row input uses the
+nine-row bound only after that separate proof is complete. Only the 10 × 5 formula uses
+lexicographic constraints: all 120 column permutations, with their induced permutations of the
+pair rows, act on its matching variables. A hypothetical irreducible display and every image
+under this group satisfy every matching clause and every reduction clause: each reduction
+is certified independently of the lex constraints. The lexicographically least image therefore
+satisfies both the reduction clauses and the inclusive lex comparisons; the reduction-clause list
+need not itself be invariant. Independent input reconstruction and complete clausal refutations
+exclude every target in the table. The lower certificates and corresponding exact upper-bound
+packets are indexed in Appendix A. The four-column recursive values were already known
+from [2]; here the new conclusion is their actual-SOS optimality.
+The value z2(10, 5) = 34 also answers the five-column case of [1, Section 8, Open Problem 1].
+7
+A uniform six-column construction
+The remaining part of Theorem 1.4 is a construction for every m ≥15. All coordinates in the
+following recipes are zero-based. Start from the 15 × 6 witness in [3, Figure 4], preserving its
+30 singleton cells. Replace four of its selected pairs by chains:
+19
+
+
+--- PAGE ---
+
+Track
+Left cell
+Right cell
+Outgoing/incoming columns
+Singleton column
+0
+(10, 3)
+(12, 4)
+(3, 4)
+5
+1
+(0, 2)
+(8, 5)
+(2, 5)
+1
+2
+(4, 0)
+(13, 2)
+(0, 2)
+3
+3
+(10, 1)
+(11, 4)
+(1, 4)
+0
+Write these columns as (ai, bi) and the new row on track i in block k as ui(k) = 15+4(k−1)+i.
+With ui(0) and ui(t + 1) the actual endpoint rows, select
+Qi(k) = {(ui(k), ai), (ui(k + 1), bi)},
+0 ≤k ≤t.
+(23)
+In each block, place its four singletons at the listed columns and same-column bridges between
+track pairs 01, 02, 03, 12, 13, 23 in columns 0, 1, 2, 4, 3, 5, respectively. The normalized block is
+0
+1
+2
+3
+4
+5
+0
+B01
+B02
+B03
+Q0(k)
+Q0(k −1)
+S0
+1
+B01
+S1
+Q1(k)
+B13
+B12
+Q1(k −1)
+2
+Q2(k)
+B02
+Q2(k −1)
+S2
+B12
+B23
+3
+S3
+Q3(k)
+B03
+B13
+Q3(k −1)
+B23
+(24)
+where bridge and singleton indices k are suppressed. Every cell is occupied exactly once, and
+every added singleton row has degree one.
+7.1
+Uniform certificate principles
+We make explicit what permits a finite certificate to establish an arbitrary-length family. A
+chain whose consecutive pairs use fixed outgoing and incoming columns has the following
+wave property: once one selected pair is identified, its representative in the outgoing column
+grounds the companion of the next selected diagonal. One rectangle identifies that diagonal.
+Reverse propagation uses the incoming column. At either end the argument uses the actual
+core cell, not a fictitious extra module row.
+A finite collar consists of the core and a fixed number of first and last blocks. A cell paired
+with one outside the collar retains its full-family class and is not treated as a hole.
+Lemma 7.1 (Lifting symbolic certificates). Consider a family of finite displays indexed by an
+integer t ≥t0. A finite list of record templates certifies the family if the following conditions
+hold on every template’s entire integer domain:
+(i) Each record specifies cells and classes by affine integer expressions in t and local indices.
+Cell expressions evaluate to cells of the display, and class indices refer to its prescribed
+classes. Occupancy, membership, coincidences and distinctions hold throughout the
+domain. Every rectangle used has distinct rows and columns.
+(ii) Each instantiated record is a valid line, hole, rectangle, complementary-pair or saturation
+inference from Section 2, or an application of an already proved lemma. Each noninitial
+premise is the conclusion of an earlier instantiated record in an explicit well-founded
+order.
+(iii) The conclusions cover all selected-pair identifications and all orthogonality relations
+between distinct final classes.
+Then every display in the family satisfies RW3+.
+Proof. Fix t ≥t0. Condition (i) makes every instantiated record a statement about this finite
+display. Well-founded induction using (ii) proves each record from the coefficient rules or the
+cited lemma. Condition (iii) gives the terminal conditions of RW3+. Since t was arbitrary, the
+conclusion holds throughout the family.
+20
+
+
+--- PAGE ---
+
+In the certificates below, the domain checks are exact integer equalities, inequalities and
+case splits. The orders are given by successive normalization stages, decreasing distances
+between indices, or distances to a verified boundary. For mixed products, a graph vertex
+specifies a core class and a module type; an edge specifies a genuine rectangle and an integer
+shift of the module index. A path terminates at a known ground or an already certified
+boundary class. A closed walk with nonzero total shift can be iterated only after checking that
+every exit reaches such a boundary. The written recurrences below handle the exceptional
+components; the remaining record tables and domain checks are in the companion. This is a
+symbolic computer-assisted proof, not an inference from a finite sample of lengths.
+7.2
+Normalization and all-index orthogonality
+For the 15 + 4t residue, four core/end-block certificates initiate the chains in order 1, 2, 3, 0,
+using 44, 28, 13 and 19 primitive facts. The wave argument completes each track before it
+is used in the next stage. A further 118-fact certificate identifies the 26 retained core pairs.
+Bridges identify by the column rule. These windows are constant as coefficient systems for all
+t ≥3.
+After normalization, seven short symbolic rectangle words establish the boundary-chain
+families
+Q1(0) ⊥Q0(k),
+Q0(t) ⊥Q2(k)
+(0 ≤k ≤t),
+Q1(0) ⊥Q3(t),
+Q2(t) ⊥Q3(t).
+They terminate at actual line grounds and use no core orthogonality conclusion. The module
+certificate then combines inward index transfers, near-diagonal windows, boundary/interior
+paths and a two-end window. Its verified domains cover every pair of module classes for
+every t ≥17. The inward steps strictly decrease the distance between block indices; the
+bounded-distance and endpoint cases are separate finite templates.
+There are 56 old nonport classes and 14 module phase types. Of the 784 mixed states,
+782 have paths of at most ten transfers, with block shifts in [−2, 3], to a line or a previously
+established module ground. These paths apply for 3 ≤k ≤t −3. The two exceptions have a
+common recurrence. Write F = v1,0 for the singleton coefficient vector and E = v1,1 = v1,4 for
+the normalized coefficient vector of the retained core pair. With
+Xk = ⟨F, Q3(k)⟩,
+Yk = ⟨E, S3(k)⟩,
+a fixed three-rectangle word gives X0 = 0, and the block gives
+Xk−1 = −Yk = Xk
+(1 ≤k ≤t).
+(25)
+Hence both entire exceptional families vanish. A core plus first-five and last-five block patch
+covers the remaining old/old and boundary targets. Its 6,282 facts cover 5,684 required targets;
+its affine geometry is valid for t ≥11. For t ≥17 the interior and boundary ranges cover every
+index. Irrelevant cut-pair variables are not assumed zero. Every one of the 17 shorter lengths
+is checked separately.
+7.3
+The other three residues
+For the 17 + 4t family, add two core rows with singleton column 0 and the five pairs
+(15, 1)(15, 2),
+(15, 3)(15, 4),
+(16, 1)(16, 5),
+(15, 5)(16, 3),
+(16, 2)(16, 4).
+The module now starts after row 16, with the same original four ports. No added pair crosses
+to the old core. The two-row subsystem has its own seven-form certificate. The enlarged
+21
+
+
+--- PAGE ---
+
+mixed graph has 882 states, 880 ordinary paths and exactly the same two exceptions (25). Its
+core/boundary patch and the same index coverage complete this residue.
+To either odd residue, attach one row with singleton in column 1, a hole in column 0, and
+pairs in columns (2, 5) and (3, 4). The finite boundary certificates move this last row to core
+position 15 or 17 and shift the module rows accordingly. This row permutation preserves every
+selected support; it is not an additional attachment. For the 16 + 4t family, 40 intrinsic phase
+paths ground the ordinary new/old products. If the new singleton is F ′ and its (2, 5) pair is
+A′, the two exceptions satisfy
+⟨F ′, Q1(k −1)⟩= −⟨A′, S1(k)⟩= ⟨F ′, Q1(k)⟩.
+The actual right endpoint supplies a seed through the retained pair with cells (8, 1), (9, 2),
+which shares column 2 with A′. A boundary patch uses this seed and only already proved
+facts of the 15 + 4t family, so the argument is not circular.
+For 18 + 4t, the 17 + 4t subsystem, the 16 + 4t subsystem, and the fixed three-row extra
+subsystem jointly cover every selected class pair. No selected support is cut, so their certificates
+embed. The four residue counts are
+m
+|F|
+|D|
+H
+N
+15 + 4t
+30 + 4t
+30 + 10t
+0
+60 + 14t
+16 + 4t
+31 + 4t
+32 + 10t
+1
+63 + 14t
+17 + 4t
+32 + 4t
+35 + 10t
+0
+67 + 14t
+18 + 4t
+33 + 4t
+37 + 10t
+1
+70 + 14t
+The uniform proofs apply for t ≥17, and the 68 shorter configurations are covered by finite
+certificates. In every case |F| = m + 15 and the display attains U6(m). This proves the infinite
+part of Theorem 1.4.
+For m = 2, 3, 4, transposition and the prior two-column identity, three-column theorem
+and 6 × 4 equality give 7, 12, 16 [8]. Theorem 6.1 supplies m = 5, 6, 7. For 8 ≤m ≤14, [3,
+Corollary 4.2] gives the actual cap, which, by Lemma 2.2, simplifies to ⌊(15m + 15)/4⌋. All
+parts of Theorem 1.4 now follow.
+The least eventual threshold for equality to the cell cap U(m, 6) is 8: at m = 7 the common
+value is 28 and the cap is 30. The formula ⌊(7m + 15)/2⌋starts at m = 14, where the value is
+56; at m = 13 it gives 53 instead of 52.
+8
+The odd-width families
+The width-five formula in Theorem 1.5 follows from [13, Theorem 5.4 and Corollary 5.5] and
+the parameter hierarchy. The remaining three families share a one-row module. Their finite
+interfaces are interpreted using the certificate principles of Section 7.1.
+A related distance-reducing rectangle argument is given in [13, Lemma 4.2].
+Lemma 8.1 (Parallel one-row chains). In real module rows k = 1, . . . , t, t ≥1, place Qi(k + 1)
+in column ai and Qi(k) in column bi, for disjoint column pairs (ai, bi). An optional singleton
+S(k) occupies one further column. The first and last classes have their other representatives
+in the core, in columns ai and bi, respectively. After the target tracks normalize, all distinct
+module classes are recursively orthogonal.
+Proof. Classes on the same track share a column.
+For distinct tracks, put U(q, p) =
+⟨Qi(q), Qj(p)⟩. Equal or adjacent indices have a common module row; the case q = p = t + 1
+uses outgoing representatives in row t. If q > p + 1, an outgoing/incoming rectangle gives
+U(q, p) ←→U(p + 1, q −1),
+(26)
+22
+
+
+--- PAGE ---
+
+reducing the absolute gap by two. The symmetric move handles p > q + 1. The larger index
+uses its outgoing representative first, so every row lies in 1, . . . , t, even at the upper endpoint.
+For Qi(q)S(p), the row grounds are q = p, p + 1; an incoming swap handles q < p, followed
+where needed by the same gap reduction. Distinct singleton classes share a column. Only
+tracks appearing in the target are needed, so the lemma is available during staged normalization
+without presuming other tracks.
+8.1
+Widths seven and nine
+For widths seven and nine, the cores and new row patterns are as follows. An entry (ai, bi)
+specifies the outgoing/incoming columns, and s the singleton column.
+n
+Core rows
+Core (|F|, |D|, H)
+s
+Track columns
+N after t rows
+7
+25
+(46, 64, 1)
+0
+(1, 2), (3, 4), (5, 6)
+110 + 4t
+9
+36
+(72, 126, 0)
+0
+(3, 5), (2, 4), (6, 1), (8, 7)
+198 + 5t
+The full core lists and port indices are in the corresponding data packets. Replacing each port
+by its chain preserves every other pair. Each new row is full and has one singleton, so the
+bases attain m +
+n
+2
+
+and their hole counts stay 1, 0. The resulting lengths are the width-seven
+and width-nine rows of Theorem 1.5.
+For t ≥5, retain the core and the first two and last two module rows. The cut classes
+Qi(3) and Qi(t −1) are distinct and occupied. Staged finite certificates, with Lemma 8.1 used
+only after its target tracks normalize, identify the whole core and all chains. The remaining
+mixed graphs have the following complete counts.
+n
+Core-represented classes
+Mixed vertices
+Components
+7
+113
+452
+20
+9
+202
+1,010
+30
+Splitting a port gives its two cells distinct classes, both with core representatives. At both
+widths, every component has a grounded spanning tree. The width-nine collar uses 64 staged
+transports, each on two consecutive real rows with verified net shift one and only previously
+normalized target tracks. The resulting repetitions are valid throughout the module.
+Each lifted mixed path either reaches its declared ground or reaches an actual first/last
+chain class, where the established core clique or the normalized diagonal prescription applies.
+The affine collar checks exclude accidental coincidences of omitted mates over the full domain
+t ≥5, including its boundary t = 5. At each width, the five cases 0 ≤t < 5 are separately
+certified.
+At width seven, separate actual-cell certificates cover rows 19 through 24. Their maximum
+singleton counts are 39, 40, 42, 43, 44 and 45, and their displayed lengths are 4m+10. Ordinary
+optimality follows from 2|F| −3m ≤21 at row 19, the strict subterminal bound of Lemma 2.1
+at row 20, and the terminal formula thereafter. Together with the uniform family from row
+25, this proves the claimed range. At row 18 the degree bound gives |F| ≤37 and hence
+z2(18, 7) ≤81 < 82, proving the least linear threshold 19. At width nine the new 36-row
+core starts the uniform family directly. At row 35, Lemma 2.1 gives |F| ≤70 and therefore
+z2(35, 9) ≤192 < 193. Its least linear threshold is consequently 36.
+8.2
+Eleven columns
+The direct 55 × 11 core has 110 singletons, 247 pairs and the single hole (19, 9).
+The
+outgoing/incoming column pairs of Q0, . . . , Q4 are (1, 6), (8, 3), (7, 9), (5, 10), (4, 2), with sin-
+23
+
+
+--- PAGE ---
+
+gleton column 0.
+Adding t one-row modules gives |F| = 110 + t, |D| = 247 + 5t and
+N = 357 + 6t = 6m + 27 at m = 55 + t.
+The staged collar preserves the genuine hole and all occupied cut mates. The staged proof
+uses 66 unit-shift transports and establishes normalization and the 362-class source clique
+before mixed closure. Twenty-six mixed components have direct grounds. The remaining two
+use the normalized coefficient vectors
+F3 = v6,0,
+D3 = v6,5 = v6,10,
+F4 = v7,0,
+D4 = v7,2 = v7,4.
+Here each Dj is the class of an actual same-row selected pair. Rectangles in core row 6 or 7
+and the real module row 54 + k give
+⟨Fj, Qj(k)⟩= −⟨Dj, S(k)⟩= ⟨Fj, Qj(k + 1)⟩,
+j = 3, 4,
+1 ≤k ≤t.
+(27)
+The initial classes are Q3(1) = v11,5 and Q4(1) = v43,4.
+They are distinct from F3, F4,
+respectively, so the previously proved source clique supplies both zero seeds.
+Induction
+exhausts these two components, including the terminal chain index t + 1. These recurrences
+handle the two exceptional components. Exact affine checks cover all t ≥5, and the five shorter
+cases are separately certified. The maximum base and cell cap prove equality for every m ≥55.
+Two additional full displays at m = 53, 54 have (|F|, |D|, H) = (107, 238, 0), (108, 243, 0) and
+lengths 345, 351. Their bases consist of one triple row and the 52 pair rows not covered by
+that triple, with one extra singleton row at m = 54. Their pair budgets give 2|F| −3m ≤55,
+proving ordinary optimality. Explicit coefficient certificates establish RW3+ for both displays
+and bridge the range to the uniform family from m = 55. At m = 52, the same bound gives
+|F| ≤105 and hence z2(52, 11) ≤338 < 339 = 6 · 52 + 27. Thus 53 is the least threshold.
+Packets O11 and O11 BRIDGE contain the uniform proof and the two finite certificates.
+9
+Signed exclusions and small-width equality
+9.1
+Four columns
+Proposition 9.1. One has zRL(11, 4) = zSL(11, 4) = 29 and zRL(12, 4) = zSL(12, 4) = 32.
+Proof. For m ≥6, pair counting gives z(m, 4) = m + 6. Equality forces six rows containing the
+six distinct column pairs and m −6 singleton rows. The nonincreasing quadruples of anchor
+multiplicities classify all maximum bases up to row and column permutations. There are six
+types at eleven rows and nine at twelve rows. The respective cell caps are 30 and 33. Complete
+signed enumeration excludes both targets:
+Grid
+Maximum-base types
+Target pairs
+Search states
+11 × 4
+6
+13
+189,363,352
+12 × 4
+9
+15
+379,946,285
+Every base is exhausted, with one hole in the eleven-row target and none in the twelve-row
+target. The per-base inputs and counts are recorded in S4.
+The search branches on a remaining cell: either it is a hole if the remaining budget permits,
+or it is paired with each possible partner. Failed signed subfamilies are excluded by complete-
+pair heredity. Deleting a complete displayed form grounds all rectangle deviations incident with
+its removed cells, so the signed derivation on retained cells replays. A matching-component
+bound rejects only insufficient remaining capacity. The only symmetry reduction swaps two
+24
+
+
+--- PAGE ---
+
+wholly untouched rows with identical fixed supports, while fixing the pivot, selected pairs and
+chosen holes. Thus every branch omission preserves a representative of every completion.
+The independent reader matches the node and depth counts of the archived signed union-
+find search. It instead rebuilds a parity graph, colors its components by breadth-first search,
+and grounds components containing a zero, an odd cycle, or opposite selected inequalities.
+Only a grounded selected-pair deviation enables its identification equations. The algorithms
+use the signed criterion throughout; a recursive-line rejection is never a pruning condition.
+The source audit, complete inputs, calibration cases and termination logs are in packet S4.
+The recursive lower values 29 and 32 were already obtained in [2]. Explicit twelve- and
+fourteen-pair witnesses are also replayed by a separate actual-cell rule reader in S4. The
+hierarchy gives the asserted equalities. These are signed upper bounds. The actual-SOS
+intervals remain 29 ≤z2(11, 4) ≤30 and 32 ≤z2(12, 4) ≤33.
+Corollary 9.2. For every m ≥1 other than possibly m = 14, zRL(m, 4) = zSL(m, 4).
+Proof. At one row every cell is fixed. The exact values for two through eight rows are in [8, 14];
+Theorem 6.3 covers nine and ten rows, and Proposition 9.1 covers eleven and twelve. At thirteen
+rows and every m ≥15, the recursive constructions in [2, Table 1 and Theorem 1.1] attain the
+common cell cap. At fourteen rows, the remaining interval is 37 ≤zRL ≤zSL ≤38.
+9.2
+Signed exclusions at 11 × 5 and 8 × 7
+Theorem 9.3. One has
+zRL(11, 5) = zSL(11, 5) = 37,
+zRL(8, 7) = zSL(8, 7) = 38.
+Lemma 9.4. One has z(11, 5) = 21, and the maximum base is unique up to row and column
+permutations: ten rows carry the ten column pairs once each, and one row is a singleton. One
+has z(8, 7) = 22, and there are exactly two classes of maximum bases:
+• type A replaces one triple of a Fano triple system by two of its three pairs;
+• type B adds one singleton row to a Fano triple system.
+Proof. With row degrees dr, C4-freeness gives P
+r
+dr
+2
+
+≤
+n
+2
+
+.
+• 11 × 5. Since 11 ≥
+5
+2
+
+, Lemma 2.1 gives |F| ≤21 and forces ten rows of degree two, one on
+each column pair, and one row of degree one. Column permutations are transitive on the
+singleton’s column.
+• 8 × 7. The inequality 2d ≤3 +
+d
+2
+
+gives 2|F| ≤24 + 21, so |F| ≤22. At |F| = 22,
+P
+r(dr −2)(dr −3)/2 ≤1, so every row has degree two or three, with at most one row of
+degree one or four. This leaves the degree profiles 22 36, 1 37 and 23 34 4.
+In the last profile, each triple meets the degree-four row in at most one column, since the base
+has no C4. So each of the four degree-three rows contains at least two of the three columns
+outside the degree-four row, and hence a pair of them. Two triples share at most one column,
+so these four pairs are distinct. Only three such pairs exist, so this profile is impossible.
+For 1 37, the seven triples cover all 21 column pairs, so they form a Fano system. The
+remaining row is a singleton, which gives type B.
+For 22 36, the three column pairs missed by the six triples have even degree at every point,
+so they form a triangle. Adding that triangle completes a Fano system, and the two pair rows
+are two of its edges, which gives type A.
+The Fano system is unique up to relabelling: its three triples through one point may
+be labelled 012, 034, 056; choosing the triple through 1, 3 as 135 forces the remaining triples
+25
+
+
+--- PAGE ---
+
+146, 236, 245. Its automorphism group is transitive on points and on incident point–triple flags.
+Hence each type is a single class.
+Proof of Theorem 9.3. Lower bounds. Explicit recursive-line displays of lengths 37 and 38 on
+maximum bases were checked by the reference closure and an independent C++ closure in the
+recorded audit. The portable replay in packet X115/X87 rechecks them with the reference
+closure.
+Reduction to hole-free displays. We have
+U(11, 5) = ⌊(55 + 21)/2⌋= 38,
+U(8, 7) = ⌊(56 + 22)/2⌋= 39.
+In both cases mn + z(m, n) is even. So by the cell count mn = |F| + 2|D| + H, a display of
+length U has no hole. It therefore suffices to show that none of the three maximum bases of
+Lemma 9.4 carries a hole-free display satisfying RW3±.
+Heredity. Suppose (F, D) satisfies RW3± and S ⊆D. Then the display (F, S), in which
+the cells of D \ S become holes, also satisfies RW3± (Lemma 2.3). We use this in two ways:
+• every pair of a signed display is a candidate, that is, a pair whose one-pair display is accepted;
+• a set S of candidates whose display (F, S) fails RW3± cannot lie in a signed display. Such
+an S is a cut.
+Region domains. Fix a set R of rows:
+• at 11 × 5, the four pair rows through the singleton’s column;
+• on type A, its two pair rows;
+• on type B, the three triples through the singleton’s column.
+The pattern of a display is its set of pairs with both cells in R. By heredity it is itself an
+accepted display on candidates. An exhaustive enumeration of all partial matchings of the free
+cells of R lists every such pattern. Every accepted pattern (4,968, 1,449 and 353 of them) is
+mapped onto one of 229, 190 and 18 listed representatives by a base automorphism preserving
+R. Each map is checked to preserve the base.
+Propositional encoding. For a base, take one variable xP for each candidate pair P, and
+the following clauses:
+• exactly one selected pair meets each free cell;
+• for every cut S found, the clause W
+P∈S ¬xP .
+Call this formula B. For each representative d, let Ld be the unit literals fixing the region
+pattern to d. A hole-free signed display, moved by an automorphism so that its pattern is a
+representative, satisfies B ∧Ld for that d. The formulas contain no symmetry-breaking clauses;
+the identical-row swap of Proposition 9.1 has no instance on these bases. Hence it suffices
+to refute B ∧Ld for every representative d. The final formula adds selector clauses: a new
+variable sd for each d, the clauses sd ⇒Ld, and W
+d sd.
+The cuts were generated by counterexample-guided search. Their provenance is irrelevant
+to the proof, because every cut is re-checked.
+Refutations. Each refuted formula is a subset of B∧Ld: the unit clauses Ld, the propagating
+clauses, and the clauses of B not satisfied by unit propagation from Ld. The checker verifies
+this subset relation line by line.
+For a few domains the refutation is split on the partner of one free cell c outside R. Since
+B contains the clause W
+P∋c xP , refuting B ∧Ld ∧xP for every candidate P ∋c refutes B ∧Ld.
+Every refutation is a CaDiCaL LRAT proof. It is accepted by cake lpr, a formally verified
+checker [10], and separately by the LRAT checker of the drat-trim distribution.
+Audit. Every clause of each final formula is classified:
+• exactly-one clauses are rebuilt from the candidate list, and selectors from the representative
+list;
+26
+
+
+--- PAGE ---
+
+• every other clause must be a negative clause on candidates, and its pair set is re-checked as
+a failed display, by the C++ closure and by the reference closure;
+• every excluded non-candidate pair is re-checked;
+• the region literals are rebuilt from the representatives.
+The coverage enumeration and the candidate/non-candidate split were repeated with the
+reference closure. In addition, a random sample of 34 domains and split cases, at least eight
+for each base, was refuted again by kissat, and drat-trim accepted all 34 DRAT proofs.
+The counts are as follows.
+Base
+Candidates
+Domains
+Cut clauses
+Split domains
+Split cell cases
+11 × 5
+387
+229
+5,168,225
+4
+4 × 21
+8 × 7 type A
+326
+190
+946,334
+1
+16
+8 × 7 type B
+312
+18
+589,720
+1
+15
+The cut counts refer to the final formula of each base. At 11 × 5 and on type A, 213 and 189
+domains respectively were refuted from an earlier formula of the same kind, which was audited
+in the same way (3,956,309 and 946,270 cut clauses).
+No hole-free signed display of length U(m, n) therefore exists, so zSL(11, 5) ≤37 and
+zSL(8, 7) ≤38. The hierarchy completes the proof.
+Remark 9.5. These are upper bounds for the signed criterion, not for the actual square
+length. The actual values remain in the intervals 37 ≤z2(11, 5) ≤38 and 38 ≤z2(8, 7) ≤39.
+Together with the other finite values and the width-five formula of Xi and Chang [13],
+Theorem 9.3 completes the width-five comparison (Corollary 9.7). At 8 × 7 the common value
+38 lies one below the cell cap U(8, 7) = 39.
+At 14 × 4 the remaining interval 37 ≤zRL(14, 4) ≤zSL(14, 4) ≤38 is the subject of
+Problem 5.1 in [2].
+Proposition 9.6. One has zRL(9, 5) = zSL(9, 5) = z2(9, 5) = 31.
+Proof. Lemma 2.1 gives z(9, 5) ≤18. The following display has 18 singleton cells and 13 pairs,
+and its singleton set is C4-free. Equal numbers form one selected pair; bullets are singletons
+and the circle is a hole. Packet BOUNDARY checks its recursive-line closure.
+0
+1
+2
+3
+4
+0
+•
+•
+1
+4
+5
+1
+•
+3
+•
+7
+4
+2
+•
+1
+2
+•
+9
+3
+•
+6
+8
+12
+•
+4
+9
+•
+•
+12
+10
+5
+11
+•
+13
+•
+2
+6
+13
+•
+11
+8
+•
+7
+10
+5
+•
+•
+◦
+8
+6
+7
+•
+3
+•
+The base is maximum and U(9, 5) = ⌊(45 + 18)/2⌋= 31, so the hierarchy proves the assertion.
+Corollary 9.7. For every m ≥1, zRL(m, 5) = zSL(m, 5). Consequently zRL(m, n) = zSL(m, n)
+for every rectangle with min(m, n) ≤6, except possibly 14 × 4 and 4 × 14.
+27
+
+
+--- PAGE ---
+
+Proof. Both criteria are invariant under transposition. At width five, rows one through four
+follow from the one-, two- and three-column values and the 5 × 4 equality in [8, 14]. At five
+rows the common value is 17 [8, 14]; at six rows it is 20 by Theorem 6.1 and transposition.
+Theorem 6.3 gives 24, 27, 34 at rows seven, eight and ten. Proposition 9.6 gives 31 at nine
+rows. Eleven rows are covered by Theorem 9.3, and every m ≥12 by Theorem 1.5. Widths
+one to three are in [8], width four is Corollary 9.2, and width six is Theorem 1.4. This covers
+every rectangle with a side at most six, with the stated exception.
+9.3
+A fixed-base gap
+Proposition 9.8. There is a maximum 7 × 5 base F with R(F) = 8 and S(F) = 9, although
+zRL(7, 5) = zSL(7, 5) = 24.
+Proof. Take the 7 × 5 base with row supports
+012,
+034,
+13,
+14,
+23,
+24,
+1.
+It has 15 singletons and is ordinary maximum by pair counting. Figure 1 displays an eight-
+pair recursive witness and a nine-pair signed witness; packet FIXED BASE NINE contains their
+certificates.
+A complete recursive-line exclusion fixes each of the 190 possible two-hole sets and exhausts
+every pairing of the other 18 free cells. Only rejection of a recursive-line subfamily prunes the
+search, which is valid by complete-pair heredity. An independent physical-cell reader exhausts
+764,150 prefixes and 2,617,789 closure calls, finding no nine-pair recursive display. Every larger
+recursive display would contain such a subfamily. Thus R(F) = 8. The signed lower witness
+and the actual bound z2(7, 5) = 24 prove S(F) = 9. Another maximum base at 7 × 5 admits
+nine recursive pairs, so this example is consistent with the global equality in Theorem 6.3.
+0
+1
+2
+3
+4
+0
+•
+•
+•
+6
+◦
+1
+•
+◦
+7
+•
+•
+2
+◦
+•
+◦
+•
+5
+3
+5
+•
+4
+1
+•
+4
+3
+7
+•
+•
+6
+5
+4
+1
+•
+2
+•
+6
+2
+•
+8
+8
+3
+0
+1
+2
+3
+4
+0
+•
+•
+•
+7
+◦
+1
+•
+1
+3
+•
+•
+2
+3
+•
+4
+•
+7
+3
+◦
+•
+6
+5
+•
+4
+5
+2
+•
+•
+1
+5
+6
+8
+•
+8
+•
+6
+2
+•
+9
+9
+4
+Figure 1: The same maximum singleton base at 7 × 5. Left: eight recursive-line pairs. Right:
+nine signed pairs. Each bullet is a distinct singleton, each circle is a hole, and equal numbers
+within one grid form a selected pair. The right grid is signed admissible; no recursive-line
+display on this base has nine pairs.
+A
+Certificates and verification scope
+The manuscript gives the structural proofs and mathematical reductions for the computer-
+assisted results. The infinite exact families also use external symbolic record tables satisfying
+Lemma 7.1; the finite tables and their exact domain checks are essential supporting evidence.
+The component map is:
+28
+
+
+--- PAGE ---
+
+Component
+Claims supported
+FINITE SIX
+Theorem 6.1: actual six-column upper bounds
+SIX FAMILY
+All-length six-column construction
+FINITE FIVE, FINITE FOUR
+Theorem 6.3
+F7
+The 7 × 7 equality
+S4
+Signed exclusions at 11 × 4 and 12 × 4
+BOUNDARY
+The 9 × 5 witness
+FIXED BASE NINE
+Proposition 9.8
+F16
+Proposition 5.7
+O5 EXTENSION
+Shared one-row certificate readers for O7
+O7, O9
+Odd-width families at seven and nine
+O11, O11 BRIDGE
+Width eleven and its two boundary cases
+X115/X87
+Theorem 9.3
+The finite SOS upper bounds use explicit identities and checked clausal refutations. The S4
+exclusions and the fixed-base recursive exclusion use independent exhaustive implementations
+rather than separate clausal refutations; reproducing those bounds requires rerunning the
+enumerations. Signed exclusions use failed signed subdisplays and Lemma 2.3; they are not
+actual-SOS exclusions. X115/X87 contains the formulas, domain representatives, coverage
+records and complete audit receipts described in Section 9.2. Its readers regenerate LRAT
+proofs rather than storing all traces.
+The supporting archives are deposited on Zenodo at https://doi.org/10.5281/zenodo.
+23124764.
+The main companion is focused evidence.zip, with SHA-256
+f68d42718c764764d27233ab6e0ad5d0411a2aeeaab5a3de8998c44104f6c714
+The X115/X87 packet is signed exclusions evidence.zip, with SHA-256
+bb43da8af5d939f2d476c6c74bf70730fcf1441a1c79ef6bc767659374663d53
+The README gives per-component replay commands, dependencies and tool requirements.
+Integrity checks verify bytes only; sampled replay is not full proof regeneration.
+The general density, two-column extension and transfer-graph results have written proofs.
+Auxiliary finite checks do not establish their infinite ranges. Lean sources formalize the
+coefficient/graph equivalence in Theorem 5.4 and the existence of a nonzero product relation
+exactly when an ungrounded bipartite component exists. The formal statement uses occupied
+classes and vanishing for all real row and column vectors; the geometric bridge is proved
+by finite-sum identities. The dimension count, SOS rank consequence, closure algorithms
+and computational bounds remain outside the formalization. An abstract chain-propagation
+induction is also included; its geometric premises remain assumptions. The Lean toolchain
+and mathlib revision are pinned.
+Acknowledgment.
+The author thanks Liqun Qi for helpful correspondence.
+AI assistance and responsibility.
+AI tools assisted exploratory computations, software
+development and draft preparation. The author is responsible for the mathematical claims,
+exposition and supporting data.
+References
+[1] Yannan Chen, Johan L¨ofberg, and Liqun Qi. Exact second-order Zarankiewicz numbers for
+complete-graph incidence families. arXiv:2609.25974v2, 2026. URL
+https://arxiv.org/abs/2609.25974v2. Version 2, 25 September 2026.
+29
+
+
+--- PAGE ---
+
+[2] Zhiwei Chen and Yannan Chen. Recursive-line Zarankiewicz numbers with four columns.
+arXiv:2609.11093v2, 2026. URL https://arxiv.org/abs/2609.11093v2. Version 2, 13
+September 2026.
+[3] Zhiwei Chen, Yannan Chen, and Liqun Qi. Is the signed Zarankiewicz number the same as the
+recursive-line Zarankiewicz number? arXiv:2609.20071v1, 2026. URL
+https://arxiv.org/abs/2609.20071v1. Version 1, 17 September 2026.
+[4] K. ˇCul´ık. Teilweise l¨osung eines verallgemeinerten problems von K. Zarankiewicz. Annales
+Polonici Mathematici, 3:165–168, 1956. doi: 10.4064/ap-3-1-165-168. URL
+https://www.impan.pl/get/doi/10.4064/ap-3-1-165-168.
+[5] N. G. de Bruijn and P. Erd˝os. On a combinatorial problem. Proceedings of the Koninklijke
+Nederlandse Akademie van Wetenschappen, 51:1277–1279, 1948. URL
+https://users.renyi.hu/~p_erdos/1948-01.pdf.
+[6] J. Hadamard. Sur la distribution des z´eros de la fonction ζ(s) et ses cons´equences arithm´etiques.
+Bulletin de la Soci´et´e Math´ematique de France, 24:199–220, 1896. doi: 10.24033/bsmf.545. URL
+https://numdam.org/articles/10.24033/bsmf.545/.
+[7] Nikita Lebedev. Density and separation for augmented Zarankiewicz numbers.
+arXiv:2609.16555v1, 2026. URL https://arxiv.org/abs/2609.16555v1. Version 1, 15
+September 2026.
+[8] Johan L¨ofberg and Liqun Qi. Second order Zarankiewicz number. arXiv:2608.30555v3, 2026. URL
+https://arxiv.org/abs/2608.30555v3. Version 3, 13 September 2026.
+[9] James Singer. A theorem in finite projective geometry and some applications to number theory.
+Transactions of the American Mathematical Society, 43(3):377–385, 1938. doi: 10.2307/1990067.
+URL https://www.jstor.org/stable/1990067.
+[10] Yong Kiam Tan, Marijn J. H. Heule, and Magnus O. Myreen. cake lpr: Verified propagation
+redundancy checking in CakeML. In Tools and Algorithms for the Construction and Analysis of
+Systems, volume 12652 of Lecture Notes in Computer Science, pages 223–241. Springer, 2021. doi:
+10.1007/978-3-030-72013-1 12. URL https://cakeml.org/tacas21.pdf.
+[11] W. T. Tutte. The factorization of linear graphs. Journal of the London Mathematical Society, 22
+(2):107–111, 1947. doi: 10.1112/jlms/s1-22.2.107. URL
+https://doi.org/10.1112/jlms/s1-22.2.107.
+[12] Nathan Wetzler, Marijn J. H. Heule, and Warren A. Hunt, Jr. DRAT-trim: Efficient checking and
+trimming using expressive clausal proofs. In Carsten Sinz and Uwe Egly, editors, Theory and
+Applications of Satisfiability Testing – SAT 2014, volume 8561 of Lecture Notes in Computer
+Science, pages 422–429. Springer, 2014. doi: 10.1007/978-3-319-09284-3 31. URL
+https://www.cs.cmu.edu/~mheule/publications/drat-trim.pdf.
+[13] Min Xi and Jingya Chang. A twelve-row seed and a one-row extension for five-column
+recursive-line Zarankiewicz numbers. arXiv:2609.33191v1, 2026. URL
+https://arxiv.org/abs/2609.33191v1. Version 1, 27 September 2026.
+[14] Yi Xu and Xihong Yan. Exact values, extremal classifications, and sum-of-squares reductions for
+second-order Zarankiewicz numbers. arXiv:2609.18429v1, 2026. URL
+https://arxiv.org/abs/2609.18429v1. Version 1, 16 September 2026.
+30
