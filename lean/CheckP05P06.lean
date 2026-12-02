@@ -54,3 +54,6 @@ import Math22
 #print axioms Math22.P05.branchDegrees_eq_of_cayleySpectrum_eq_triangleFree
 #print axioms Math22.P05.isTree_and_branchDegrees_eq_of_cayleySpectrum_eq
 #print axioms Math22.P05.pathGraph_iso_of_cayleySpectrum_eq
+
+#print axioms Math22.P05.spider_iso_of_cayleySpectrum_eq_unconditional
+#print axioms Math22.P05.hTreeReducedDifference_ne_zero

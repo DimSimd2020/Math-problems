@@ -19,3 +19,6 @@ import Math22.P05_SpectralConnectivity
 import Math22.P05_TreeToSpider
 
 import Math22.P05_LowCumulantsAndRigidity
+
+import Math22.P05_LowCumulantsReconstruction
+import Math22.P05_HTreeCancellation
