@@ -41,3 +41,9 @@ import Math22
 #print axioms Math22.P05.HTreePairings.pairSum_AB
 #print axioms Math22.P05.HTreePairings.pairSum_AC
 #print axioms Math22.P05.HTreePairings.pairSum_BC
+
+#print axioms Math22.P05.HTreePairings.hPathProfile_secondDiff
+#print axioms Math22.P05.cayleySpectrum_count_edges_eq_card_connectedComponent
+#print axioms Math22.P05.transpositionCayley_connected_iff_preconnected
+#print axioms Math22.P05.cayleySpectrum_eq_of_iso
+#print axioms Math22.P05.tree_of_branchDegrees_singleton_iso_spider
