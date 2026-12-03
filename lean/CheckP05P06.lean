@@ -126,3 +126,12 @@ import Math22
 #print axioms Math22.P06.squareDegreeSum_inst_independent
 #print axioms Math22.P06.signedGlue_p2_difference
 #print axioms Math22.P06.signedGlue_p2_distinct
+
+#print axioms Math22.P06.canonicalSquareDegreeSum
+#print axioms Math22.P06.squareDegreeSum_eq_canonical
+#print axioms Math22.P06.padded_squareDegreeSum_difference
+#print axioms Math22.P06.padded_p2_difference
+#print axioms Math22.P06.padded_p2_distinct
+#print axioms Math22.P06.degPowerSum_two_eq_of_iso
+#print axioms Math22.P06.exists_connected_prime_order_p2_distinct
+#print axioms Math22.P06.exists_connected_prime_order_p2_exact
