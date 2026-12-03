@@ -135,3 +135,10 @@ import Math22
 #print axioms Math22.P06.degPowerSum_two_eq_of_iso
 #print axioms Math22.P06.exists_connected_prime_order_p2_distinct
 #print axioms Math22.P06.exists_connected_prime_order_p2_exact
+
+#print axioms Math22.P05.HTree.walk_rank_le
+#print axioms Math22.P05.HTree.dist_leftHub_eq_rank
+#print axioms Math22.P05.HTree.rank_diff_le_dist
+#print axioms Math22.P05.HTree.dist_same_arm
+#print axioms Math22.P05.HTree.dist_bridge
+#print axioms Math22.P05.HTree.dist_two_hubs

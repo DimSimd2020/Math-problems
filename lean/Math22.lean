@@ -47,3 +47,5 @@ import Math22.P06_DegreeInstIndependence
 import Math22.P06_SignedP2
 
 import Math22.P06_IsoP2
+
+import Math22.P05_HTreeRankDistance
