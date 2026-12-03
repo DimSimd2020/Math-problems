@@ -115,3 +115,14 @@ import Math22
 #print axioms Math22.P06.ActualSignedGlue.positiveGraph_connected
 #print axioms Math22.P06.ActualSignedGlue.equalOrder
 #print axioms Math22.P06.PrimePaddedGlue.exists_connected_prime_order_pair
+
+#print axioms Math22.P06.signedCumulant_eq_weighted_shapeCounts
+#print axioms Math22.P06.signedCumulant_eq_zero_of_shapeCounts
+#print axioms Math22.P06.signedCumulant_ne_zero_of_single_shape
+#print axioms Math22.P06.exists_prime_order_graphs_over_fin
+#print axioms Math22.P06.HeterogeneousWedge.nonrootDegree
+#print axioms Math22.P06.HeterogeneousWedge.squareDegreeSum_glue_correction
+#print axioms Math22.P06.HeterogeneousWedge.squareDegreeSum_eq_degPowerSum_two
+#print axioms Math22.P06.squareDegreeSum_inst_independent
+#print axioms Math22.P06.signedGlue_p2_difference
+#print axioms Math22.P06.signedGlue_p2_distinct

@@ -42,3 +42,6 @@ import Math22.P05_HTreePathGraphBase
 import Math22.P06_PrimePadding
 
 import Math22.P06_PrimePaddedGlue
+
+import Math22.P06_DegreeInstIndependence
+import Math22.P06_SignedP2
