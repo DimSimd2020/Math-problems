@@ -103,3 +103,15 @@ import Math22
 #print axioms Math22.P06.RootedWedge.vertexCard
 #print axioms Math22.P06.RootedWedge.rootDegree
 #print axioms Math22.P06.exists_prime_padding
+
+#print axioms Math22.P06.HeterogeneousWedge.connected
+#print axioms Math22.P06.HeterogeneousWedge.vertexCard
+#print axioms Math22.P06.HeterogeneousWedge.rootDegree
+#print axioms Math22.P06.HeterogeneousWedge.image_avoiding_root_single_branch
+#print axioms Math22.P06.connected_hom_dist_le_edges
+#print axioms Math22.P06.glued_copy_touches_root_local
+#print axioms Math22.P06.signedMultiplicity_positive_of_nonzero
+#print axioms Math22.P06.signedGlue_equal_order_from_invariants
+#print axioms Math22.P06.ActualSignedGlue.positiveGraph_connected
+#print axioms Math22.P06.ActualSignedGlue.equalOrder
+#print axioms Math22.P06.PrimePaddedGlue.exists_connected_prime_order_pair

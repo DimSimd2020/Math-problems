@@ -40,3 +40,5 @@ import Math22.P05_HTreeGraph
 
 import Math22.P05_HTreePathGraphBase
 import Math22.P06_PrimePadding
+
+import Math22.P06_PrimePaddedGlue
